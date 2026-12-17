@@ -1,45 +1,49 @@
 # Vocab Master — IELTS
 
-A Python (Flask + SQLite) site for learning IELTS vocabulary in a fixed order, from easy to hard.
+**Live:** https://akramulhoque1320.github.io/vocab-master/
 
-- **20,000 words** in total. The **first 15,000 are a 2-month course** (the target can be changed in ⚙ Settings).
+An IELTS vocabulary trainer. Words come in a fixed order, from easy to hard, each with its Bangla meaning.
+
+- **20,000 words** in total. The **first 15,000 are a 2-month course**; you can change the target in ⚙ Settings.
 - Levels: **A1 → A2 → B1 → B2 → C1 → C2 (Pro)**, plus 5,000 **Bonus** words.
 - Each set has 20 words:
-  1. **Learn**: Bangla meaning, 🔊 pronunciation, definition, example, synonyms.
-  2. **Test 1**: you see English and type Bangla, or see Bangla and type English. You need 95% to pass, and the next set opens only after you pass.
-  3. **Test 2**: synonym MCQ on the words you got right.
+  1. **Learn**: words are shown one at a time with Bangla, 🔊 pronunciation, definition, an example and synonyms. You can swipe on a phone.
+  2. **Test 1**: Part 1 shows English and you type Bangla. Part 2 shows Bangla and you type English. You need 95% to unlock the next set.
+  3. **Test 2**: synonym questions on the words you got right.
   4. **Review**: words come back after 1 → 3 → 7 → 14 → 30 → 60 days.
-- **Weekly Exam**: on day 7, up to 100 questions drawn from the words you learned that week.
-- Dashboard: daily target, how far behind you are, streak, XP, and progress per level.
+- **Weekly Exam**: on day 7, up to 100 questions from the words you learned that week.
+- **🏆 Leaderboard**: you sign in with your name, and learners are compared by XP, words learned, exam scores and streak.
+- Works on a phone (bottom tab bar) and on a computer.
 
-## Running it
+## Two versions
 
-```
-run.bat
-```
-
-or
-
-```
-.venv\Scripts\python app.py
-```
-
-Then open http://localhost:5000 in your browser.
+| | `docs/` (GitHub Pages) | `app.py` (Flask) |
+|---|---|---|
+| Runs | in the browser, no server | Python on your computer (`run.bat`) |
+| Progress | `localStorage` in that browser (backup and restore in ⚙) | SQLite `vocab.db` |
+| Leaderboard | people who use the same device | everyone using the server (`run_phone.bat` for the same Wi-Fi) |
 
 ## Data
 
-- `build_data.py` builds `data/words.json` from these sources:
-  - frequency ranking: [wordfreq](https://github.com/rspeer/wordfreq)
-  - definitions, examples and synonyms: WordNet (NLTK)
-  - hand-written Bangla for the beginner words: `data/bn_*.txt`
-  - your own PDF: `data/cambridge_raw.jsonl`
-- If a word has no Bangla meaning, it is translated automatically the first time you open it. You can correct it on the word's page.
-- `tools/ocr_pdf.py` reads the table pages of your own PDF with EasyOCR. The output is personal and stays out of git (see `.gitignore`).
+`build_data.py` builds the word list from these sources:
 
-## First-time setup
+- frequency ranking: [wordfreq](https://github.com/rspeer/wordfreq)
+- definitions, examples and synonyms: WordNet (Princeton, via NLTK)
+- hand-written Bangla meanings: `data/bn_*.txt`
+
+`tools/export_static.py` writes the public data in `docs/data/`.
+
+Words without a Bangla meaning are translated automatically the first time they are shown. You can correct them on the word page.
+
+The Flask version can also merge vocabulary OCR'd from a PDF the learner owns (`tools/ocr_pdf.py`). That data is personal: it is gitignored and never exported to `docs/`.
+
+## Local setup
 
 ```
 python -m venv .venv
 .venv\Scripts\pip install -r requirements.txt
 .venv\Scripts\python build_data.py
+run.bat
 ```
+
+`run.bat` serves the app at http://localhost:5000. To rebuild the public site data, run `.venv\Scripts\python tools\export_static.py`.

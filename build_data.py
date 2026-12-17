@@ -176,10 +176,10 @@ def wn_info(w, common):
     return pos, definition, example, out[:5]
 
 
-def main():
+def main(out_path=None, use_cambridge=True):
     raw = top_n_list("en", 80000)
     vocab = {w for w in raw if w.isalpha() and w.isascii()}
-    cam = load_cambridge(vocab)
+    cam = load_cambridge(vocab) if use_cambridge else {}
     cam = {w: v for w, v in cam.items() if w not in BLOCK}
 
     seen, freq_words = set(cam), []
@@ -236,12 +236,13 @@ def main():
             "source": "cambridge" if c else "",
         })
     os.makedirs(os.path.join(HERE, "data"), exist_ok=True)
-    with open(os.path.join(HERE, "data", "words.json"), "w", encoding="utf-8") as f:
+    with open(out_path or os.path.join(HERE, "data", "words.json"), "w", encoding="utf-8") as f:
         json.dump(out, f, ensure_ascii=False)
     have_bn = sum(1 for x in out if x["bn"])
     have_syn = sum(1 for x in out if x["syn"])
     in_course_bn = sum(1 for x in out[:COURSE] if x["bn"])
     print(f"words={len(out)} cambridge={len(cam)} bangla={have_bn} (course {in_course_bn}/{COURSE}) synonyms={have_syn}")
+    return out
 
 
 if __name__ == "__main__":

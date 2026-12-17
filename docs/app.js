@@ -1,0 +1,621 @@
+/* Vocab Master — static (GitHub Pages) version.
+   All learner data lives in this browser's localStorage; several names can share one device. */
+(() => {
+  "use strict";
+  // ------------------------------------------------------------ constants
+  const SET_SIZE = 20, PASS = 95, CHUNK = 500;
+  const SRS = [1, 3, 7, 14, 30, 60];
+  const LEVELS = [["A1", "Beginner", 1000], ["A2", "Elementary", 2500], ["B1", "Intermediate", 5000],
+    ["B2", "Upper-Intermediate", 8000], ["C1", "Advanced", 11500], ["C2", "Pro", 15000], ["BONUS", "Extra", 20000]];
+  const LEVEL_NAME = Object.fromEntries(LEVELS.map(l => [l[0], l[1]]));
+  const DEF_WORDS = 15000, DEF_DAYS = 60;
+
+  const $ = (s, r = document) => r.querySelector(s);
+  const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+  const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+  const shuffle = a => { for (let i = a.length - 1; i > 0; i--) { const j = Math.random() * (i + 1) | 0; [a[i], a[j]] = [a[j], a[i]]; } return a; };
+  const fmt = n => Number(n || 0).toLocaleString("en-US");
+  const iso = d => { const z = new Date(d); z.setMinutes(z.getMinutes() - z.getTimezoneOffset()); return z.toISOString().slice(0, 10); };
+  const today = () => iso(new Date());
+  const addDays = (s, n) => { const d = new Date(s + "T00:00:00"); d.setDate(d.getDate() + n); return iso(d); };
+  const daysBetween = (a, b) => Math.round((new Date(b + "T00:00:00") - new Date(a + "T00:00:00")) / 864e5);
+  const levelOf = serial => (LEVELS.find(l => serial <= l[2]) || LEVELS[LEVELS.length - 1])[0];
+  const levelRange = code => { const i = LEVELS.findIndex(l => l[0] === code); return [i ? LEVELS[i - 1][2] + 1 : 1, LEVELS[i][2]]; };
+
+  // ------------------------------------------------------------ storage
+  const LS = {
+    get: (k, d) => { try { return JSON.parse(localStorage.getItem(k)) ?? d; } catch (_) { return d; } },
+    set: (k, v) => localStorage.setItem(k, JSON.stringify(v)),
+  };
+  let users = LS.get("vm.users", {});          // name -> profile
+  let meName = LS.get("vm.me", null);
+  const bnCache = LS.get("vm.bn", {});         // word -> Bangla (auto-translated or user-edited)
+  const saveUsers = () => LS.set("vm.users", users);
+  const me = () => users[meName];
+  function newProfile(name) {
+    return { name, created: today(), start: today(), targetWords: DEF_WORDS, targetDays: DEF_DAYS,
+      progress: {}, sets: {}, exams: [], activity: {} };
+  }
+
+  // ------------------------------------------------------------ word data
+  let INDEX = null;               // [[word, bn], ...]; serial = position + 1
+  const chunks = {};
+  let wordSerial = null;
+  async function loadIndex() {
+    if (INDEX) return;
+    INDEX = await (await fetch("data/index.json")).json();
+    wordSerial = new Map(INDEX.map((w, i) => [w[0], i + 1]));
+  }
+  async function chunk(k) {
+    if (!chunks[k]) chunks[k] = fetch(`data/c${String(k).padStart(2, "0")}.json`).then(r => r.json());
+    return chunks[k];
+  }
+  async function word(serial) {
+    const c = await chunk(Math.floor((serial - 1) / CHUNK));
+    const r = c[(serial - 1) % CHUNK];
+    return { id: serial, serial, word: r[0], pos: r[1], bn: bnCache[r[0]] || r[2], def: r[3], example: r[4], syn: r[5] || [],
+      level: levelOf(serial) };
+  }
+  const words = serials => Promise.all(serials.map(word));
+  const totalSets = () => Math.ceil(INDEX.length / SET_SIZE);
+  const setSerials = n => { const a = []; for (let s = (n - 1) * SET_SIZE + 1; s <= Math.min(n * SET_SIZE, INDEX.length); s++) a.push(s); return a; };
+
+  async function translate(w) {
+    if (w.bn) return w.bn;
+    if (bnCache[w.word]) return (w.bn = bnCache[w.word]);
+    try {
+      const r = await (await fetch("https://api.mymemory.translated.net/get?langpair=en|bn&q=" + encodeURIComponent(w.word))).json();
+      const t = (r.responseData && r.responseData.translatedText || "").trim();
+      if (t && t.toLowerCase() !== w.word) { bnCache[w.word] = t; LS.set("vm.bn", bnCache); w.bn = t; w.auto = true; }
+    } catch (_) {}
+    return w.bn || "";
+  }
+
+  // ------------------------------------------------------------ learner stats
+  function nextSet(p = me()) { let n = 1; while (p.sets[n]) n++; return n; }
+  const xpTotal = p => Object.values(p.activity).reduce((a, b) => a + b, 0);
+  function addXp(x) { const p = me(), d = today(); p.activity[d] = (p.activity[d] || 0) + x; }
+  function streak(p = me()) {
+    let d = today(), s = 0;
+    if (!p.activity[d]) d = addDays(d, -1);
+    while (p.activity[d] > 0) { s++; d = addDays(d, -1); }
+    return s;
+  }
+  function plan(p = me()) {
+    const day_no = Math.max(1, daysBetween(p.start, today()) + 1);
+    const week = Math.floor((day_no - 1) / 7) + 1;
+    const per_day = Math.ceil(p.targetWords / p.targetDays);
+    const learnedDays = Object.values(p.progress).map(x => x.l).filter(Boolean);
+    const learned = learnedDays.length;
+    const should = Math.min(p.targetWords, per_day * day_no);
+    const week_start = addDays(p.start, (week - 1) * 7);
+    return { day_no, week, per_day, sets_per_day: Math.ceil(per_day / SET_SIZE), learned,
+      today_learned: learnedDays.filter(d => d === today()).length, should, behind: Math.max(0, should - learned),
+      week_start, week_end: addDays(week_start, 6), exam_day: today() >= addDays(week_start, 6) };
+  }
+  function weekWordSerials(week, p = me()) {
+    const a = addDays(p.start, (week - 1) * 7), b = addDays(a, 6);
+    return Object.entries(p.progress).filter(([, x]) => x.l && x.l >= a && x.l <= b)
+      .map(([w]) => wordSerial.get(w)).filter(Boolean);
+  }
+  function dueSerials(limit = 60) {
+    return Object.entries(me().progress).filter(([, x]) => x.d && x.d <= today())
+      .sort((a, b) => a[1].d.localeCompare(b[1].d)).slice(0, limit).map(([w]) => wordSerial.get(w)).filter(Boolean);
+  }
+  function board() {
+    const wk = addDays(today(), -6);
+    return Object.values(users).map(p => {
+      const pl = plan(p), nxt = nextSet(p), sets = Object.values(p.sets);
+      const t1s = sets.map(s => s.t1).filter(x => x != null);
+      const last = p.exams[p.exams.length - 1];
+      const best = p.exams.length ? Math.max(...p.exams.map(e => Math.round(e.score * 100 / e.total))) : null;
+      const days = Object.keys(p.activity).filter(d => p.activity[d] > 0).sort();
+      return { name: p.name, xp: xpTotal(p), xp_week: Object.entries(p.activity).filter(([d]) => d >= wk).reduce((a, [, v]) => a + v, 0),
+        learned: pl.learned, next_set: nxt, level: levelOf((nxt - 1) * SET_SIZE + 1), streak: streak(p),
+        exam: last ? Math.round(last.score * 100 / last.total) : null, exam_week: last && last.week, best,
+        t1: t1s.length ? Math.round(t1s.reduce((a, b) => a + b, 0) / t1s.length) : null,
+        day_no: pl.day_no, behind: pl.behind, pct: Math.min(100, pl.learned / p.targetWords * 100),
+        active_today: days[days.length - 1] === today() };
+    });
+  }
+  function saveResult(mode, n, results, score, total) {
+    const p = me(), t = today();
+    for (const r of results) {
+      const w = r.word, x = p.progress[w];
+      let box = x ? x.b : 0;
+      box = r.ok ? (x ? Math.min(box + 1, SRS.length) : 1) : (x ? 1 : 0);
+      const due = addDays(t, SRS[Math.max(box - 1, 0)]);
+      if (mode === "meaning" && !x) { if (r.ok) p.progress[w] = { b: 1, d: due, l: t, c: 1, w: 0 }; continue; }
+      if (!x) continue;
+      x.b = box; x.d = due; r.ok ? x.c++ : x.w++;
+    }
+    score = Math.max(0, Math.min(score, total));
+    const pct = Math.round(score / Math.max(total, 1) * 100), passed = pct >= PASS;
+    if (mode === "meaning" && passed) p.sets[n] = { t1: Math.max(pct, (p.sets[n] && p.sets[n].t1) || 0), t2: p.sets[n] && p.sets[n].t2, done: t };
+    if (mode === "synonym" && p.sets[n]) p.sets[n].t2 = pct;
+    if (mode === "exam") p.exams.push({ week: n, date: t, score, total });
+    addXp(score * 2 + (passed ? 20 : 0));
+    saveUsers();
+    return { passed };
+  }
+
+  // ------------------------------------------------------------ sound / speech / confetti
+  function speak(t) {
+    if (!window.speechSynthesis) return;
+    speechSynthesis.cancel();
+    const u = new SpeechSynthesisUtterance(t);
+    u.lang = "en-GB"; u.rate = 0.9;
+    const v = speechSynthesis.getVoices().find(v => v.lang === "en-GB");
+    if (v) u.voice = v;
+    speechSynthesis.speak(u);
+  }
+  document.addEventListener("click", e => { const b = e.target.closest("[data-say]"); if (b) { e.preventDefault(); speak(b.dataset.say); } });
+  let ac;
+  function beep(ok) {
+    try {
+      ac = ac || new AudioContext();
+      const o = ac.createOscillator(), g = ac.createGain();
+      o.frequency.value = ok ? 880 : 220; o.type = ok ? "sine" : "square";
+      g.gain.setValueAtTime(0.08, ac.currentTime); g.gain.exponentialRampToValueAtTime(0.0001, ac.currentTime + 0.25);
+      o.connect(g).connect(ac.destination); o.start(); o.stop(ac.currentTime + 0.25);
+    } catch (_) {}
+  }
+  function confetti() {
+    const c = document.createElement("canvas");
+    Object.assign(c.style, { position: "fixed", inset: 0, pointerEvents: "none", zIndex: 99 });
+    c.width = innerWidth; c.height = innerHeight; document.body.appendChild(c);
+    const x = c.getContext("2d"), cols = ["#0c8a6a", "#ff7a45", "#ffd166", "#4f7cff", "#e94f8a"];
+    const P = Array.from({ length: 140 }, () => ({ x: innerWidth / 2, y: innerHeight / 3, vx: (Math.random() - .5) * 14, vy: Math.random() * -12 - 2, c: cols[Math.random() * 5 | 0], s: Math.random() * 6 + 4 }));
+    let t = 0;
+    (function f() { x.clearRect(0, 0, c.width, c.height); P.forEach(p => { p.x += p.vx; p.y += p.vy; p.vy += .35; x.fillStyle = p.c; x.fillRect(p.x, p.y, p.s, p.s * .6); }); if (++t < 120) requestAnimationFrame(f); else c.remove(); })();
+  }
+
+  // ------------------------------------------------------------ answer checking
+  const normBn = s => (s || "").normalize("NFC").toLowerCase()
+    .replace(/[‌‍\s.,;:!?'"()\-–—।]/g, "")
+    .replace(/ী/g, "ি").replace(/ূ/g, "ু").replace(/ণ/g, "ন").replace(/[ষশ]/g, "স").replace(/ং/g, "ঙ").replace(/ঁ/g, "");
+  const normEn = s => (s || "").toLowerCase().trim().replace(/[^a-z]/g, "");
+  const alts = bn => (bn || "").split(/[,;/।]|\bor\b/).map(x => x.replace(/\(.*?\)/g, "").trim()).filter(Boolean);
+  function checkBn(input, bn) {
+    const a = normBn(input);
+    if (!a) return false;
+    return alts(bn).some(m => { const b = normBn(m); return b && (a === b || (a.length >= 2 && b.length >= 2 && ((b.includes(a) && a.length >= b.length * 0.6) || a.includes(b)))); });
+  }
+  function checkEn(input, w) {
+    const a = normEn(input), b = normEn(w);
+    if (!a) return false;
+    if (a === b) return true;
+    const stem = x => x.replace(/(ing|ed|es|s)$/, "");
+    return a.length > 3 && stem(a) === stem(b);
+  }
+
+  // ------------------------------------------------------------ pages
+  const app = () => $("#app");
+  const btn = (href, t, primary, extra = "") => `<a class="btn ${primary ? "primary" : ""} ${extra}" href="${href}">${t}</a>`;
+
+  function pageWho() {
+    const names = Object.keys(users).sort((a, b) => a.localeCompare(b));
+    app().innerHTML = `<div class="card narrow who">
+      <h1>👋 তুমি কে?</h1>
+      <p class="muted">নাম লেখো — তোমার progress, XP আর exam এই নামে এই ব্রাউজারে সেভ হবে, আর Leaderboard এ দেখাবে।</p>
+      <form class="search-page show" id="whoForm"><input name="name" maxlength="30" placeholder="তোমার নাম" required autofocus>
+        <button class="btn primary">শুরু করো →</button></form>
+      ${names.length ? `<p class="muted">আগে থেকে আছো? নাম চাপো:</p><div class="names">${names.map(n => `<button class="btn" data-name="${esc(n)}">${esc(n)}</button>`).join("")}</div>` : ""}
+      <p><a href="#/top">🏆 Leaderboard দেখো</a></p></div>`;
+    const go = n => {
+      n = n.split(/\s+/).join(" ").trim().slice(0, 30);
+      if (!n) return;
+      const found = Object.keys(users).find(k => k.toLowerCase() === n.toLowerCase());
+      if (!found) users[n] = newProfile(n);
+      meName = found || n; LS.set("vm.me", meName); saveUsers();
+      location.hash = sessionStorage.getItem("vm.after") || "#/";
+    };
+    $("#whoForm").onsubmit = e => { e.preventDefault(); go(e.target.name.value); };
+    $$("[data-name]").forEach(b => b.onclick = () => go(b.dataset.name));
+  }
+
+  function pageHome() {
+    const p = plan(), pr = me(), nxt = nextSet(), due = dueSerials(9999).length, xp = xpTotal(pr);
+    const exams = pr.exams.slice(-5).reverse(), weekDone = pr.exams.some(e => e.week === p.week);
+    const weekCount = weekWordSerials(p.week).length;
+    const b = board().sort((x, y) => y.xp - x.xp || y.learned - x.learned);
+    const myRank = b.findIndex(r => r.name === meName) + 1;
+    const lv = LEVELS.map(([code, name]) => {
+      const [lo, hi] = levelRange(code); const tot = Math.min(hi, INDEX.length) - lo + 1;
+      const got = Object.entries(pr.progress).filter(([w, x]) => x.l && (s => s >= lo && s <= hi)(wordSerial.get(w))).length;
+      return { code, name, tot, got };
+    });
+    app().innerHTML = `
+    <section class="hero"><div>
+      <h1>Day ${p.day_no} · Week ${p.week}</h1>
+      <p class="sub">লক্ষ্য: <b>${fmt(pr.targetWords)}</b> শব্দ <b>${pr.targetDays}</b> দিনে — প্রতিদিন <b>${p.per_day}</b> শব্দ (${p.sets_per_day} সেট)</p>
+      <div class="bar big"><i style="width:${Math.min(100, p.learned / pr.targetWords * 100)}%"></i></div>
+      <p class="muted">${fmt(p.learned)} / ${fmt(pr.targetWords)} শেখা হয়েছে · ${p.behind ? `<span class="warn">আজ পর্যন্ত ${fmt(p.behind)} শব্দ পিছিয়ে</span>` : `<span class="ok">ঠিক পথে আছো ✔</span>`}</p>
+      ${btn(`#/learn/${nxt}`, `▶ Set ${nxt} শুরু করো`, 1)} ${due ? btn("#/review", `🔁 Review (${due})`) : ""}
+    </div><div class="stats">
+      <div class="stat"><b>${p.today_learned}</b><span>আজ শিখেছো / ${p.per_day}</span></div>
+      <div class="stat"><b>🔥 ${streak()}</b><span>দিনের streak</span></div>
+      <div class="stat"><b>${fmt(xp)}</b><span>XP</span></div>
+      <div class="stat"><b>${due}</b><span>review বাকি</span></div>
+    </div></section>
+    <section class="grid2">
+      <div class="card"><h2>📝 Week ${p.week} Exam</h2>
+        <p>এই সপ্তাহে (${p.week_start} – ${p.week_end}) শিখেছো <b>${weekCount}</b> শব্দ। সপ্তাহের ৭ম দিনে এগুলো থেকে পরীক্ষা (সর্বোচ্চ ১০০ প্রশ্ন: অর্থ + synonym)।</p>
+        ${weekDone ? `<p class="ok">✔ এই সপ্তাহের exam দেওয়া হয়ে গেছে</p>` : ""}
+        ${btn("#/exam", p.exam_day ? "Exam দাও" : "Practice exam", p.exam_day && !weekDone, p.exam_day && !weekDone ? "pulse" : "")}
+        ${exams.length ? `<table class="mini"><tr><th>Week</th><th>তারিখ</th><th>Score</th></tr>${exams.map(e => `<tr><td>${e.week}</td><td>${e.date}</td><td>${e.score}/${e.total} (${Math.round(e.score / e.total * 100)}%)</td></tr>`).join("")}</table>` : ""}
+      </div>
+      <div class="card"><h2>🧭 প্রতিটা সেটের নিয়ম</h2><ol class="steps">
+        <li><b>শেখো</b> — ২০টা শব্দ, একটা একটা করে: বাংলা অর্থ, উচ্চারণ 🔊, উদাহরণ</li>
+        <li><b>Test 1</b> — আগে English দেখে বাংলা, তারপর বাংলা দেখে English (${PASS}% লাগবে)</li>
+        <li><b>Test 2</b> — যেগুলো পারলে, সেগুলোর synonym</li>
+        <li><b>Review</b> — ১, ৩, ৭, ১৪, ৩০ দিন পরে আবার আসবে</li></ol></div>
+    </section>
+    <section class="card"><h2>🏆 Leaderboard ${myRank ? `<small class="muted">· তুমি #${myRank} / ${b.length}</small>` : ""}</h2>
+      <table class="mini"><tr><th>#</th><th>নাম</th><th>Level</th><th>শব্দ</th><th>XP</th></tr>
+      ${b.slice(0, 5).map((r, i) => `<tr class="${r.name === meName ? "me" : ""}"><td>${i + 1}</td><td>${esc(r.name)}</td><td>${r.level}</td><td>${fmt(r.learned)}</td><td>${fmt(r.xp)}</td></tr>`).join("")}</table>
+      ${btn("#/top", "পুরো Leaderboard →")}</section>
+    <section class="card"><h2>📶 Level: A1 → Pro</h2><div class="levels">
+      ${lv.map(l => `<a class="lv" href="#/sets/${l.code}"><b>${l.code}</b><span>${l.name}</span><div class="bar"><i style="width:${l.got / l.tot * 100}%"></i></div><small>${fmt(l.got)} / ${fmt(l.tot)}</small></a>`).join("")}
+      </div><p class="muted">মোট ${fmt(INDEX.length)} শব্দ, সহজ থেকে কঠিন ক্রমে (serial)।</p></section>`;
+  }
+
+  function pageSets(level = "A1") {
+    if (!LEVEL_NAME[level]) level = "A1";
+    const [lo, hi] = levelRange(level), nxt = nextSet(), sets = me().sets;
+    const first = Math.floor((lo - 1) / SET_SIZE) + 1, last = Math.floor((Math.min(hi, INDEX.length) - 1) / SET_SIZE) + 1;
+    let grid = "";
+    for (let n = first; n <= last; n++) {
+      const d = sets[n];
+      grid += n <= nxt
+        ? `<a class="set ${d ? "done" : ""} ${n === nxt ? "next" : ""}" href="#/learn/${n}"><b>${n}</b>${d ? `<small>T1 ${d.t1}%${d.t2 != null ? ` · T2 ${d.t2}%` : ""}</small>` : n === nxt ? "<small>এখন</small>" : ""}</a>`
+        : `<span class="set lock"><b>${n}</b><small>🔒</small></span>`;
+    }
+    app().innerHTML = `<div class="tabs">${LEVELS.map(([c, nm]) => `<a href="#/sets/${c}" class="${c === level ? "on" : ""}">${c} <small>${nm}</small></a>`).join("")}</div>
+      <h1>${level} · ${LEVEL_NAME[level]}</h1><p class="muted">প্রতিটা সেট ২০ শব্দ। আগের সেটের Test 1 এ ${PASS}% পেলে পরেরটা খুলবে।</p>
+      <div class="setgrid">${grid}</div>`;
+  }
+
+  function guardSet(n) {
+    if (!(n >= 1 && n <= totalSets())) { location.hash = "#/"; return false; }
+    if (n > nextSet()) { location.hash = `#/learn/${nextSet()}`; return false; }
+    return true;
+  }
+
+  async function pageLearn(n) {
+    if (!guardSet(n)) return;
+    const ws = await words(setSerials(n));
+    app().innerHTML = `
+    <div class="head-row"><h1>Set ${n} <small class="muted">· ${ws[0].level} · শব্দ ${ws[0].serial}–${ws[ws.length - 1].serial}</small></h1>
+      <div><button class="btn" id="viewAll">সব একসাথে দেখো</button>${btn(`#/test/${n}`, "Test 1 দাও →", 1)}</div></div>
+    <div id="one" class="one">
+      <div class="one-top"><span id="oPos"></span><label class="hidebn"><input type="checkbox" id="oHide"> বাংলা লুকাও (ট্যাপ করে দেখো)</label></div>
+      <div class="bar"><i id="oBar"></i></div>
+      <div class="flash card" id="oCard">
+        <div class="f-word"><b id="oWord"></b> <button class="say big" id="oSay">🔊</button></div>
+        <div class="f-meta"><i id="oPosTag" class="pos"></i></div>
+        <div class="f-bn" id="oBn"></div><div class="f-def" id="oDef"></div><div class="f-ex" id="oEx"></div><div class="f-syn" id="oSyn"></div>
+      </div>
+      <div class="one-nav"><button class="btn" id="oPrev">← আগেরটা</button><button class="btn primary big" id="oNext">পরেরটা →</button></div>
+      <p class="muted center kbd-hint">কিবোর্ড: → পরেরটা · ← আগেরটা · Space = উচ্চারণ শোনো</p>
+      <p class="muted center touch-hint">👈 সোয়াইপ করে পরেরটা · 👉 আগেরটা</p>
+      <div id="oDone" class="center" hidden><h2>🎉 ${ws.length}টা শব্দ দেখা শেষ!</h2><a class="btn" href="" id="oAgain">আবার দেখো</a>${btn(`#/test/${n}`, "মুখস্থ হয়েছে → Test 1", 1, "big")}</div>
+    </div>
+    <div id="all" hidden><div class="wordlist">${ws.map((w, i) => `<div class="wcard"><div class="wtop"><span class="num">${i + 1}</span><b class="en">${esc(w.word)}</b>
+      <button class="say" data-say="${esc(w.word)}">🔊</button>${w.pos ? `<i class="pos">${w.pos}</i>` : ""}</div>
+      <div class="bn" data-bn="${i}">${esc(w.bn || "…")}</div>${w.def ? `<div class="def">${esc(w.def)}</div>` : ""}
+      ${w.example ? `<div class="ex">“${esc(w.example)}”</div>` : ""}${w.syn.length ? `<div class="syn">≈ ${esc(w.syn.join(", "))}</div>` : ""}</div>`).join("")}</div>
+      <div class="center">${btn(`#/test/${n}`, "মুখস্থ হয়েছে → Test 1", 1, "big")}</div></div>`;
+    let i = 0;
+    const set = (id, v) => { const e = $(id); e.textContent = v || ""; e.hidden = !v; };
+    async function show() {
+      const w = ws[i];
+      $("#oDone").hidden = true; $("#oCard").hidden = false;
+      $("#oPos").textContent = `${i + 1}/${ws.length}`;
+      $("#oBar").style.width = ((i + 1) / ws.length * 100) + "%";
+      $("#oWord").textContent = w.word; set("#oPosTag", w.pos);
+      const bn = $("#oBn"); bn.textContent = w.bn || "অর্থ আনা হচ্ছে…"; bn.classList.toggle("blur", $("#oHide").checked);
+      set("#oDef", w.def); set("#oEx", w.example ? `“${w.example}”` : ""); set("#oSyn", w.syn.length ? "Synonyms: " + w.syn.join(", ") : "");
+      $("#oPrev").disabled = i === 0;
+      const card = $("#oCard"); card.classList.remove("pop"); void card.offsetWidth; card.classList.add("pop");
+      speak(w.word);
+      if (!w.bn) { await translate(w); if (ws[i] === w) bn.textContent = w.bn || "(অর্থ পাওয়া যায়নি)"; }
+    }
+    const next = () => { if (i < ws.length - 1) { i++; show(); } else { $("#oCard").hidden = true; $("#oDone").hidden = false; $("#oBar").style.width = "100%"; } };
+    const prev = () => { if (i > 0) { i--; show(); } };
+    $("#oNext").onclick = next; $("#oPrev").onclick = prev;
+    $("#oSay").onclick = () => speak(ws[i].word);
+    $("#oBn").onclick = e => e.currentTarget.classList.remove("blur");
+    $("#oHide").onchange = e => $("#oBn").classList.toggle("blur", e.target.checked);
+    $("#oAgain").onclick = e => { e.preventDefault(); i = 0; show(); };
+    keyHandler = e => {
+      if ($("#one").hidden) return;
+      if (e.key === "ArrowRight") next(); else if (e.key === "ArrowLeft") prev();
+      else if (e.key === " ") { e.preventDefault(); speak(ws[i].word); }
+    };
+    let sx = null, sy = null;
+    $("#oCard").addEventListener("touchstart", e => { sx = e.touches[0].clientX; sy = e.touches[0].clientY; }, { passive: true });
+    $("#oCard").addEventListener("touchend", e => {
+      if (sx === null) return;
+      const dx = e.changedTouches[0].clientX - sx, dy = e.changedTouches[0].clientY - sy;
+      if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy)) dx < 0 ? next() : prev();
+      sx = null;
+    });
+    $("#viewAll").onclick = async () => {
+      const toAll = $("#all").hidden;
+      $("#all").hidden = !toAll; $("#one").hidden = toAll;
+      $("#viewAll").textContent = toAll ? "একটা একটা করে দেখো" : "সব একসাথে দেখো";
+      if (toAll) for (const [k, w] of ws.entries()) if (!w.bn) { await translate(w); $(`[data-bn="${k}"]`).textContent = w.bn || "—"; }
+    };
+    show();
+  }
+
+  // ---------------- quiz
+  function distractors(exclude, k = 400) {
+    const out = [], ex = new Set(exclude);
+    for (let t = 0; t < k * 2 && out.length < k; t++) { const w = INDEX[Math.random() * INDEX.length | 0][0]; if (!ex.has(w)) out.push(w); }
+    return out;
+  }
+  function buildQuestions(mode, ws, pool) {
+    const synQ = w => {
+      if (!w.syn || !w.syn.length) return null;
+      const right = w.syn[Math.random() * w.syn.length | 0];
+      const bad = shuffle(pool.filter(p => p !== w.word && !w.syn.includes(p))).slice(0, 3);
+      return { w, type: "syn", prompt: w.word, right, opts: shuffle([right, ...bad]) };
+    };
+    const meanQ = w => w.bn ? (Math.random() < 0.5 ? { w, type: "en2bn", prompt: w.word } : { w, type: "bn2en", prompt: w.bn }) : { w, type: "def2en", prompt: w.def || w.word };
+    if (mode === "meaning") {
+      const p1 = [], p2 = [];
+      for (const w of ws) {
+        if (w.bn) { p1.push({ w, type: "en2bn", prompt: w.word, part: 1 }); p2.push({ w, type: "bn2en", prompt: w.bn, part: 2 }); }
+        else p1.push({ w, type: "def2en", prompt: w.def || w.word, part: 1 });
+      }
+      return shuffle(p1).concat(shuffle(p2));
+    }
+    const qs = [];
+    for (const w of ws) {
+      if (mode === "synonym") { const q = synQ(w); if (q) qs.push(q); }
+      else if (mode === "exam") qs.push((Math.random() < 0.3 && synQ(w)) || meanQ(w));
+      else qs.push(meanQ(w));
+    }
+    return shuffle(qs);
+  }
+
+  async function pageQuiz(mode, n) {
+    let ws, title;
+    if (mode === "meaning" || mode === "synonym") {
+      if (!guardSet(n)) return;
+      ws = await words(setSerials(n));
+      title = mode === "meaning" ? `Set ${n} · Test 1 — অর্থ লেখো` : `Set ${n} · Test 2 — Synonym`;
+    } else if (mode === "review") { ws = await words(dueSerials()); title = "Review — ভুলে যাওয়ার আগে"; }
+    else { n = n || plan().week; ws = shuffle(await words(weekWordSerials(n))).slice(0, 100); title = `Week ${n} Exam`; }
+    app().innerHTML = `
+    <div class="head-row"><h1>${title}</h1><div class="qmeta"><span id="qpos"></span> · ✔ <span id="qok">0</span> · ✘ <span id="qbad">0</span></div></div>
+    <div class="bar"><i id="qbar" style="width:0"></i></div>
+    <div id="quiz" class="quiz card"><div id="qprompt" class="qprompt"></div><div id="qhint" class="muted"></div>
+      <form id="qform" autocomplete="off"><input id="qin" placeholder="উত্তর লেখো…"><button class="btn primary">Check</button></form>
+      <div id="qopts" class="opts"></div><div id="qfeed" class="feed"></div>
+      <div class="qbtns"><button id="qright" class="btn ghost" hidden>আমি ঠিকই লিখেছিলাম ✔</button><button id="qnext" class="btn primary" hidden>পরেরটা → (Enter)</button></div></div>
+    <div id="qdone" class="card done" hidden><h2 id="dtitle"></h2><p id="dscore" class="score"></p><div id="dwrong"></div><div id="dbtns" class="qbtns"></div></div>`;
+    const missing = ws.filter(w => !w.bn);
+    if (missing.length && mode !== "synonym") {
+      $("#qprompt").textContent = `বাংলা অর্থ আনা হচ্ছে… (${missing.length})`;
+      for (const w of missing) await translate(w);
+    }
+    let qs = buildQuestions(mode, ws, distractors(ws.map(w => w.word)));
+    const box = $("#quiz");
+    if (!qs.length) {
+      box.innerHTML = (mode === "review" ? "<h2>🎉 আজ কোনো review বাকি নেই!</h2>" : mode === "exam" ? "<h2>এই সপ্তাহে এখনো কোনো শব্দ শেখা হয়নি।</h2><p>আগে কিছু সেট শেষ করো।</p>" : "<h2>এই সেটে synonym নেই।</h2>")
+        + (mode === "synonym" ? btn(`#/learn/${n + 1}`, `পরের সেট: Set ${n + 1} →`, 1) : btn("#/", "Dashboard", 1));
+      return;
+    }
+    const firstTry = new Map(), retry = [], total = qs.length;
+    let i = 0, ok = 0, bad = 0, cur, answered = false;
+    const inp = $("#qin"), form = $("#qform"), opts = $("#qopts"), feed = $("#qfeed"), nextB = $("#qnext"), rightB = $("#qright");
+    function show() {
+      if (i >= qs.length) { if (retry.length) qs = qs.concat(shuffle(retry.splice(0))); else return finish(); }
+      cur = qs[i]; answered = false;
+      $("#qpos").textContent = `${Math.min(i + 1, qs.length)}/${qs.length}`;
+      $("#qbar").style.width = (i / qs.length * 100) + "%";
+      feed.innerHTML = ""; nextB.hidden = rightB.hidden = true;
+      const t = cur.type;
+      const banner = cur.part === 2 && !(qs[i - 1] && qs[i - 1].part === 2) ? `<div class="part-banner">✔ Part 1 শেষ! এবার Part 2: বাংলা দেখে English লেখো</div>` : "";
+      $("#qprompt").innerHTML = t === "syn"
+        ? `<span class="tag">Synonym</span> <b>${esc(cur.prompt)}</b> <button class="say" data-say="${esc(cur.prompt)}">🔊</button><div class="q-sub">এর মতো একই অর্থের শব্দ কোনটা?</div>`
+        : t === "en2bn" ? `<span class="tag">${cur.part ? "Part 1 · " : ""}English → বাংলা</span> <b>${esc(cur.prompt)}</b> <button class="say" data-say="${esc(cur.prompt)}">🔊</button>`
+        : t === "bn2en" ? `${banner}<span class="tag">${cur.part ? "Part 2 · " : ""}বাংলা → English</span> <b class="bnq">${esc(cur.prompt)}</b>`
+        : `<span class="tag">Definition → English</span> <span class="defq">${esc(cur.prompt)}</span>`;
+      $("#qhint").textContent = t === "en2bn" ? "বাংলা অর্থ লেখো (বাংলা কিবোর্ড লাগবে)" : "";
+      if (t === "syn") {
+        form.hidden = true; opts.hidden = false;
+        opts.innerHTML = cur.opts.map((o, k) => `<button class="opt" data-o="${esc(o)}"><kbd>${k + 1}</kbd> ${esc(o)}</button>`).join("");
+      } else {
+        form.hidden = false; opts.hidden = true; inp.value = ""; inp.disabled = false;
+        inp.placeholder = t === "en2bn" ? "বাংলায় লেখো…" : "type in English…"; inp.focus();
+      }
+    }
+    function grade(good, given) {
+      answered = true;
+      const w = cur.w, key = w.word + "|" + cur.type;
+      if (!firstTry.has(key)) { firstTry.set(key, { word: w.word, ok: good }); good ? ok++ : bad++; }
+      if (!good) retry.push(cur);
+      $("#qok").textContent = ok; $("#qbad").textContent = bad;
+      beep(good);
+      const ans = cur.type === "syn" ? cur.right : cur.type === "en2bn" ? w.bn : w.word;
+      feed.innerHTML = (good ? `<div class="good">✔ ঠিক!</div>` : `<div class="wrong">✘ সঠিক উত্তর: <b>${esc(ans)}</b></div>`)
+        + `<div class="ans-card"><b>${esc(w.word)}</b> — ${esc(w.bn || "")}${w.syn.length ? `<br><small>≈ ${esc(w.syn.join(", "))}</small>` : ""}</div>`;
+      if (!good && cur.type !== "syn" && given) rightB.hidden = false;
+      nextB.hidden = false; nextB.focus(); inp.disabled = true;
+      $$(".opt", opts).forEach(b => { b.disabled = true; if (b.dataset.o === cur.right) b.classList.add("right"); });
+      if (cur.type !== "bn2en") speak(w.word);
+    }
+    form.onsubmit = e => {
+      e.preventDefault();
+      if (answered) return next();
+      const v = inp.value; if (!v.trim()) return;
+      grade(cur.type === "en2bn" ? checkBn(v, cur.w.bn) : checkEn(v, cur.w.word), v);
+    };
+    opts.onclick = e => {
+      const b = e.target.closest(".opt"); if (!b || answered) return;
+      if (b.dataset.o !== cur.right) b.classList.add("bad");
+      grade(b.dataset.o === cur.right, b.dataset.o);
+    };
+    rightB.onclick = () => {
+      const rec = firstTry.get(cur.w.word + "|" + cur.type);
+      if (rec && !rec.ok) { rec.ok = true; ok++; bad--; }
+      retry.pop();
+      $("#qok").textContent = ok; $("#qbad").textContent = bad; rightB.hidden = true;
+      const wr = feed.querySelector(".wrong"); if (wr) wr.outerHTML = `<div class="good">✔ ঠিক ধরা হলো</div>`;
+    };
+    function next() { i++; show(); }
+    nextB.onclick = next;
+    keyHandler = e => {
+      if (answered && e.key === "Enter" && document.activeElement !== inp) { e.preventDefault(); next(); }
+      if (!answered && cur && cur.type === "syn" && /^[1-4]$/.test(e.key)) { const b = $$(".opt", opts)[+e.key - 1]; if (b) b.click(); }
+    };
+    function finish() {
+      box.hidden = true; $("#qdone").hidden = false; $("#qbar").style.width = "100%";
+      const agg = new Map();
+      for (const r of firstTry.values()) agg.set(r.word, (agg.has(r.word) ? agg.get(r.word) : true) && r.ok);
+      const results = [...agg].map(([word, ok]) => ({ word, ok }));
+      const pct = Math.round(ok / total * 100);
+      const { passed } = saveResult(mode, n, results, ok, total);
+      $("#dtitle").textContent = passed ? "🎉 দারুণ!" : "আরেকবার চেষ্টা করো 💪";
+      $("#dscore").textContent = `${ok} / ${total} (${pct}%)`;
+      const wrong = results.filter(r => !r.ok).map(r => ws.find(w => w.word === r.word)).filter(Boolean);
+      $("#dwrong").innerHTML = wrong.length ? `<h3>ভুল হওয়া শব্দ</h3><ul class="wronglist">${wrong.map(w => `<li><b>${esc(w.word)}</b> — ${esc(w.bn)}</li>`).join("")}</ul>` : "";
+      $("#dbtns").innerHTML = mode === "meaning"
+        ? (passed ? btn(`#/syn/${n}`, "Test 2: Synonym →", 1) + btn(`#/learn/${n + 1}`, `Set ${n + 1}`)
+          : btn(`#/learn/${n}`, "আবার পড়ো") + btn(`#/test/${n}?r=${Date.now()}`, "আবার Test 1", 1) + `<p class="muted">পরের সেটে যেতে ${PASS}% লাগবে (${Math.ceil(total * PASS / 100)}/${total})।</p>`)
+        : mode === "synonym" ? btn(`#/learn/${n + 1}`, `পরের সেট: Set ${n + 1} →`, 1) + btn("#/", "Dashboard") : btn("#/", "Dashboard", 1);
+      if (passed) confetti();
+    }
+    show();
+  }
+
+  function pageTop(by = "xp") {
+    const SORTS = { xp: ["xp", "মোট XP"], week: ["xp_week", "এই সপ্তাহের XP"], words: ["learned", "শেখা শব্দ"], exam: ["best", "সেরা Exam %"], streak: ["streak", "Streak"] };
+    if (!SORTS[by]) by = "xp";
+    const f = SORTS[by][0];
+    const rows = board().sort((a, b) => (b[f] || 0) - (a[f] || 0) || b.xp - a.xp || a.name.localeCompare(b.name));
+    app().innerHTML = `<h1>🏆 Leaderboard</h1>
+      <p class="muted">এই ডিভাইসে যারা নাম দিয়ে পড়ে, তাদের মধ্যে তুলনা।</p>
+      <div class="tabs">${Object.entries(SORTS).map(([k, v]) => `<a href="#/top/${k}" class="${k === by ? "on" : ""}">${v[1]}</a>`).join("")}</div>
+      ${rows.length ? "" : `<p class="muted">এখনো কেউ নেই। ${btn("#/who", "নাম দিয়ে শুরু করো", 1)}</p>`}
+      <div class="board">${rows.map((r, i) => `
+        <div class="brow ${r.name === meName ? "me" : ""} ${["gold", "silver", "bronze"][i] || ""}">
+          <div class="rank">${["🥇", "🥈", "🥉"][i] || i + 1}</div>
+          <div class="who-col"><b>${esc(r.name)}</b>${r.name === meName ? ` <span class="tag">তুমি</span>` : ""}${r.active_today ? `<span class="dot" title="আজ পড়েছে"></span>` : ""}
+            <div class="sub">Level <b>${r.level}</b> · Set ${r.next_set} চলছে · Day ${r.day_no} · ${r.behind ? `<span class="warn">${fmt(r.behind)} শব্দ পিছিয়ে</span>` : `<span class="ok">ঠিক পথে ✔</span>`}</div>
+            <div class="bar"><i style="width:${r.pct}%"></i></div></div>
+          <div class="nums">
+            <div><b>${fmt(r.xp)}</b><small>XP</small></div><div><b>${fmt(r.learned)}</b><small>শব্দ</small></div>
+            <div><b>${r.exam != null ? r.exam + "%" : "—"}</b><small>শেষ Exam${r.exam_week ? ` (W${r.exam_week})` : ""}</small></div>
+            <div><b>${r.t1 != null ? r.t1 + "%" : "—"}</b><small>Test 1 গড়</small></div><div><b>🔥${r.streak}</b><small>streak</small></div>
+          </div></div>`).join("")}</div>`;
+  }
+
+  async function pageSearch(q = "") {
+    q = q.trim();
+    let hits = [];
+    if (q) {
+      const ql = q.toLowerCase();
+      INDEX.forEach(([w, bn], k) => { if (w.startsWith(ql) || (bn && bn.includes(q)) || (bnCache[w] || "").includes(q)) hits.push(k + 1); });
+      hits.sort((a, b) => (INDEX[b - 1][0] === ql) - (INDEX[a - 1][0] === ql) || a - b);
+      hits = hits.slice(0, 60);
+    }
+    const ws = await words(hits);
+    app().innerHTML = `<h1>🔎 ${esc(q || "শব্দ খোঁজো")}</h1>
+      <form class="search-page show" id="sForm"><input name="q" value="${esc(q)}" placeholder="English বা বাংলা শব্দ লেখো…" autofocus><button class="btn primary">খোঁজো</button></form>
+      ${q && !ws.length ? `<p class="muted">কিছু পাওয়া যায়নি।</p>` : ""}
+      <div class="results">${ws.map(w => `<a class="res" href="#/word/${w.serial}"><b>${esc(w.word)}</b> <i class="pos">${w.pos}</i> <span class="tag">${w.level}</span>
+        <span class="bn">${esc(w.bn)}</span>${w.syn.length ? `<small class="muted">≈ ${esc(w.syn.slice(0, 3).join(", "))}</small>` : ""}</a>`).join("")}</div>`;
+    $("#sForm").onsubmit = e => { e.preventDefault(); location.hash = "#/search/" + encodeURIComponent(e.target.q.value); };
+  }
+
+  async function pageWord(serial) {
+    if (!(serial >= 1 && serial <= INDEX.length)) { location.hash = "#/"; return; }
+    const w = await word(serial), pr = me().progress[w.word], setNo = Math.floor((serial - 1) / SET_SIZE) + 1;
+    if (!w.bn) await translate(w);
+    app().innerHTML = `<div class="card wordpage">
+      <h1>${esc(w.word)} <button class="say" data-say="${esc(w.word)}">🔊</button> <i class="pos">${w.pos}</i></h1>
+      <p><span class="tag">${w.level}</span> শব্দ #${serial} · <a href="#/learn/${setNo}">Set ${setNo}</a></p>
+      <div class="bn big">${esc(w.bn || "—")}</div>
+      ${w.def ? `<p class="def">${esc(w.def)}</p>` : ""}${w.example ? `<p class="ex">“${esc(w.example)}”</p>` : ""}
+      ${w.syn.length ? `<p class="syn">Synonyms: ${esc(w.syn.join(", "))}</p>` : ""}
+      ${pr ? `<p class="muted">✔ ${pr.c} · ✘ ${pr.w} · পরের review: ${pr.d}</p>` : ""}
+      <form class="edit" id="eForm"><label>বাংলা অর্থ ঠিক করো (কমা দিয়ে একাধিক):</label><input name="bn" value="${esc(w.bn)}"><button class="btn">Save</button></form></div>`;
+    $("#eForm").onsubmit = e => { e.preventDefault(); bnCache[w.word] = e.target.bn.value.trim(); LS.set("vm.bn", bnCache); pageWord(serial); };
+  }
+
+  function pageSettings() {
+    const p = me(), pl = plan();
+    app().innerHTML = `<div class="card narrow"><h1>⚙ লক্ষ্য ঠিক করো</h1>
+      <form class="form" id="setForm">
+        <label>শুরুর তারিখ <input type="date" name="start" value="${p.start}"></label>
+        <label>মোট কত শব্দ <input type="number" name="tw" value="${p.targetWords}" min="100" step="100"></label>
+        <label>কত দিনে <input type="number" name="td" value="${p.targetDays}" min="7"></label>
+        <button class="btn primary">Save</button></form>
+      <p class="muted">এখন: প্রতিদিন ${pl.per_day} শব্দ = ${pl.sets_per_day} সেট। Week শুরু হয় শুরুর তারিখ থেকে, ৭ম দিনে exam।</p>
+      <hr><h2>💾 Backup</h2><p class="muted">Progress শুধু এই ব্রাউজারে থাকে। অন্য ফোন/কম্পিউটারে নিতে Backup ফাইল নামাও, ওখানে Restore করো।</p>
+      <button class="btn" id="bk">⬇ Backup নামাও</button> <label class="btn">⬆ Restore<input type="file" id="rs" accept=".json" hidden></label>
+      <hr><p><a href="#/who">👤 অন্য নামে ঢোকো</a></p></div>`;
+    $("#setForm").onsubmit = e => {
+      e.preventDefault(); const f = e.target;
+      if (/^\d{4}-\d{2}-\d{2}$/.test(f.start.value)) p.start = f.start.value;
+      p.targetWords = Math.max(100, +f.tw.value || DEF_WORDS); p.targetDays = Math.max(7, +f.td.value || DEF_DAYS);
+      saveUsers(); location.hash = "#/";
+    };
+    $("#bk").onclick = () => {
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(new Blob([JSON.stringify({ users, bn: bnCache }, null, 1)], { type: "application/json" }));
+      a.download = `vocab-master-backup-${today()}.json`; a.click();
+    };
+    $("#rs").onchange = async e => {
+      try {
+        const d = JSON.parse(await e.target.files[0].text());
+        if (!d.users) throw 0;
+        Object.assign(users, d.users); Object.assign(bnCache, d.bn || {}); saveUsers(); LS.set("vm.bn", bnCache);
+        alert("Restore হয়েছে ✔"); location.hash = "#/who";
+      } catch (_) { alert("ফাইলটা ঠিক না।"); }
+    };
+  }
+
+  // ------------------------------------------------------------ router
+  let keyHandler = null;
+  document.addEventListener("keydown", e => keyHandler && keyHandler(e));
+  $("#topSearch").onsubmit = e => { e.preventDefault(); location.hash = "#/search/" + encodeURIComponent(e.target.q.value); };
+
+  async function route() {
+    keyHandler = null;
+    const [path] = location.hash.replace(/^#/, "").split("?");
+    const parts = path.split("/").filter(Boolean);
+    const [page, arg] = [parts[0] || "", parts[1]];
+    if (!me() && !["who", "top"].includes(page)) { sessionStorage.setItem("vm.after", location.hash || "#/"); location.hash = "#/who"; return; }
+    const chip = $("#meChip");
+    chip.hidden = !me(); if (me()) chip.textContent = `👤 ${meName} ⇄`;
+    $$(".top nav a, .tabbar a").forEach(a => a.classList.toggle("active", a.getAttribute("href") === "#/" + page || (page === "" && a.getAttribute("href") === "#/")));
+    try {
+      await loadIndex();
+      if (page === "") pageHome();
+      else if (page === "who") pageWho();
+      else if (page === "sets") pageSets(arg);
+      else if (page === "learn") await pageLearn(+arg);
+      else if (page === "test") await pageQuiz("meaning", +arg);
+      else if (page === "syn") await pageQuiz("synonym", +arg);
+      else if (page === "review") await pageQuiz("review", 0);
+      else if (page === "exam") await pageQuiz("exam", +arg || 0);
+      else if (page === "top") pageTop(arg);
+      else if (page === "search") await pageSearch(decodeURIComponent(arg || ""));
+      else if (page === "word") await pageWord(+arg);
+      else if (page === "settings") pageSettings();
+      else location.hash = "#/";
+    } catch (err) {
+      console.error(err);
+      app().innerHTML = `<div class="card"><h2>লোড হয়নি 😕</h2><p class="muted">ইন্টারনেট চেক করে আবার চেষ্টা করো।</p>${btn("#/", "আবার চেষ্টা", 1)}</div>`;
+    }
+    scrollTo(0, 0);
+  }
+  addEventListener("hashchange", route);
+  route();
+})();
