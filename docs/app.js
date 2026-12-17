@@ -214,7 +214,31 @@
     $$("[data-name]").forEach(b => b.onclick = () => go(b.dataset.name));
   }
 
-  function pageHome() {
+  const QUOTES = [
+    ["A little progress each day adds up to big results.", "Unknown"],
+    ["The limits of my language mean the limits of my world.", "Ludwig Wittgenstein"],
+    ["Learning never exhausts the mind.", "Leonardo da Vinci"],
+    ["Success is the sum of small efforts, repeated day in and day out.", "Robert Collier"],
+    ["One language sets you in a corridor for life. Two languages open every door along the way.", "Frank Smith"],
+    ["It does not matter how slowly you go as long as you do not stop.", "Confucius"],
+    ["Words are, of course, the most powerful drug used by mankind.", "Rudyard Kipling"],
+    ["The expert in anything was once a beginner.", "Helen Hayes"],
+    ["Discipline is choosing between what you want now and what you want most.", "Abraham Lincoln (attributed)"],
+    ["Don't watch the clock; do what it does. Keep going.", "Sam Levenson"],
+  ];
+  const dayNum = () => Math.floor(new Date(today() + "T00:00:00") / 864e5);
+
+  function countUp(root) {
+    $$("[data-count]", root).forEach(el => {
+      const end = +el.dataset.count, t0 = performance.now(), dur = 900;
+      const tick = t => { const k = Math.min(1, (t - t0) / dur); el.textContent = fmt(Math.round(end * (1 - Math.pow(1 - k, 3)))); if (k < 1) requestAnimationFrame(tick); };
+      requestAnimationFrame(tick);
+    });
+    requestAnimationFrame(() => $$("[data-w]", root).forEach(el => { el.style.width = el.dataset.w + "%"; }));
+    $$("[data-ring]", root).forEach(el => { const v = Math.min(100, +el.dataset.ring); requestAnimationFrame(() => el.style.strokeDashoffset = String(301.6 * (1 - v / 100))); });
+  }
+
+  async function pageHome() {
     const p = plan(), pr = me(), nxt = nextSet(), due = dueSerials(9999).length, xp = xpTotal(pr);
     const exams = pr.exams.slice(-5).reverse(), weekDone = pr.exams.some(e => e.week === p.week);
     const weekCount = weekWordSerials(p.week).length;
@@ -225,39 +249,89 @@
       const got = Object.entries(pr.progress).filter(([w, x]) => x.l && (s => s >= lo && s <= hi)(wordSerial.get(w))).length;
       return { code, name, tot, got };
     });
+    const h = new Date().getHours();
+    const greet = h < 5 ? "Burning the midnight oil" : h < 12 ? "Good morning" : h < 17 ? "Good afternoon" : h < 21 ? "Good evening" : "Good night";
+    const todayPct = Math.min(100, p.today_learned / p.per_day * 100);
+    const days7 = Array.from({ length: 7 }, (_, k) => addDays(today(), k - 6));
+    const xp7 = days7.map(d => pr.activity[d] || 0), max7 = Math.max(20, ...xp7);
+    const wd = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
+    const q = QUOTES[dayNum() % QUOTES.length];
+    // word of the day: a word from the learner's current level, fixed for the day
+    const [lo, hi] = levelRange(levelOf((nxt - 1) * SET_SIZE + 1));
+    const wotd = await word(lo + (dayNum() * 7919) % (Math.min(hi, INDEX.length) - lo + 1));
+    if (!wotd.bn) translate(wotd).then(t => { const e = $("#wotdBn"); if (e) e.textContent = t || "—"; });
+    const status = p.behind ? `<span class="warn">${fmt(p.behind)} words behind schedule</span>` : `<span class="ok">On track ✔</span>`;
+    const left = Math.max(0, p.per_day - p.today_learned);
+
     app().innerHTML = `
-    <section class="hero"><div>
-      <h1>Day ${p.day_no} · Week ${p.week}</h1>
-      <p class="sub">লক্ষ্য: <b>${fmt(pr.targetWords)}</b> শব্দ <b>${pr.targetDays}</b> দিনে — প্রতিদিন <b>${p.per_day}</b> শব্দ (${p.sets_per_day} সেট)</p>
-      <div class="bar big"><i style="width:${Math.min(100, p.learned / pr.targetWords * 100)}%"></i></div>
-      <p class="muted">${fmt(p.learned)} / ${fmt(pr.targetWords)} শেখা হয়েছে · ${p.behind ? `<span class="warn">আজ পর্যন্ত ${fmt(p.behind)} শব্দ পিছিয়ে</span>` : `<span class="ok">ঠিক পথে আছো ✔</span>`}</p>
-      ${btn(`#/learn/${nxt}`, `▶ Set ${nxt} শুরু করো`, 1)} ${due ? btn("#/review", `🔁 Review (${due})`) : ""}
-    </div><div class="stats">
-      <div class="stat"><b>${p.today_learned}</b><span>আজ শিখেছো / ${p.per_day}</span></div>
-      <div class="stat"><b>🔥 ${streak()}</b><span>দিনের streak</span></div>
-      <div class="stat"><b>${fmt(xp)}</b><span>XP</span></div>
-      <div class="stat"><b>${due}</b><span>review বাকি</span></div>
-    </div></section>
+    <section class="hero">
+      <div>
+        <p class="hello">${greet}, <b>${esc(meName)}</b> 👋</p>
+        <h1>Day ${p.day_no} · Week ${p.week}</h1>
+        <p class="sub">Goal: <b>${fmt(pr.targetWords)}</b> words in <b>${pr.targetDays}</b> days — <b>${p.per_day}</b> words (${p.sets_per_day} sets) a day</p>
+        <div class="bar big"><i data-w="${Math.min(100, p.learned / pr.targetWords * 100)}"></i></div>
+        <p class="muted"><b data-count="${p.learned}">0</b> / ${fmt(pr.targetWords)} words learned · ${status}</p>
+        <div class="hero-btns">${btn(`#/learn/${nxt}`, `▶ Start Set ${nxt}`, 1)} ${due ? btn("#/review", `🔁 Review (${due})`) : ""} ${btn("#/top", "🏆 Leaderboard")}</div>
+      </div>
+      <div class="hero-side">
+        <div class="ring-wrap">
+          <svg viewBox="0 0 120 120" class="ring"><circle cx="60" cy="60" r="48" class="ring-bg"/><circle cx="60" cy="60" r="48" class="ring-fg" data-ring="${todayPct}"/></svg>
+          <div class="ring-txt"><b data-count="${p.today_learned}">0</b><small>/ ${p.per_day} today</small></div>
+        </div>
+        <p class="ring-note">${left ? `${left} words to go today` : "🎉 Today's goal done!"}</p>
+        <div class="stats">
+          <div class="stat"><b>🔥 <span data-count="${streak()}">0</span></b><span>day streak</span></div>
+          <div class="stat"><b data-count="${xp}">0</b><span>total XP</span></div>
+          <div class="stat"><b data-count="${due}">0</b><span>reviews due</span></div>
+          <div class="stat"><b>${myRank ? "#" + myRank : "—"}</b><span>leaderboard rank</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="grid3">
+      <div class="card wotd">
+        <h2>✨ Word of the Day</h2>
+        <div class="wotd-word"><b>${esc(wotd.word)}</b> <button class="say" data-say="${esc(wotd.word)}">🔊</button> <i class="pos">${wotd.pos || ""}</i> <span class="tag">${wotd.level}</span></div>
+        <div class="bn" id="wotdBn">${esc(wotd.bn || "…")}</div>
+        ${wotd.def ? `<p class="def">${esc(wotd.def)}</p>` : ""}
+        ${wotd.example ? `<p class="ex">“${esc(wotd.example)}”</p>` : ""}
+        ${wotd.syn.length ? `<p class="syn">≈ ${esc(wotd.syn.slice(0, 4).join(", "))}</p>` : ""}
+      </div>
+      <div class="card">
+        <h2>📈 Last 7 days</h2>
+        <div class="chart7">${xp7.map((v, k) => `<div class="c7"><span class="c7v">${v || ""}</span><i style="height:0" data-h="${v / max7 * 100}" class="${days7[k] === today() ? "now" : ""}"></i><small>${wd[new Date(days7[k] + "T00:00:00").getDay()]}</small></div>`).join("")}</div>
+        <p class="muted">XP earned each day · this week: <b>${fmt(xp7.reduce((a, c) => a + c, 0))}</b></p>
+      </div>
+      <div class="card quote">
+        <h2>💬 Quote of the Day</h2>
+        <blockquote>“${esc(q[0])}”</blockquote><p class="muted">— ${esc(q[1])}</p>
+      </div>
+    </section>
+
     <section class="grid2">
       <div class="card"><h2>📝 Week ${p.week} Exam</h2>
-        <p>এই সপ্তাহে (${p.week_start} – ${p.week_end}) শিখেছো <b>${weekCount}</b> শব্দ। সপ্তাহের ৭ম দিনে এগুলো থেকে পরীক্ষা (সর্বোচ্চ ১০০ প্রশ্ন: অর্থ + synonym)।</p>
-        ${weekDone ? `<p class="ok">✔ এই সপ্তাহের exam দেওয়া হয়ে গেছে</p>` : ""}
-        ${btn("#/exam", p.exam_day ? "Exam দাও" : "Practice exam", p.exam_day && !weekDone, p.exam_day && !weekDone ? "pulse" : "")}
-        ${exams.length ? `<table class="mini"><tr><th>Week</th><th>তারিখ</th><th>Score</th></tr>${exams.map(e => `<tr><td>${e.week}</td><td>${e.date}</td><td>${e.score}/${e.total} (${Math.round(e.score / e.total * 100)}%)</td></tr>`).join("")}</table>` : ""}
+        <p>This week (${p.week_start} → ${p.week_end}) you have learned <b>${weekCount}</b> words. On day 7 you get an exam on them (up to 100 questions: meanings + synonyms).</p>
+        ${weekDone ? `<p class="ok">✔ This week's exam is done</p>` : ""}
+        ${btn("#/exam", p.exam_day ? "Take the exam" : "Practice exam", p.exam_day && !weekDone, p.exam_day && !weekDone ? "pulse" : "")}
+        ${exams.length ? `<table class="mini"><tr><th>Week</th><th>Date</th><th>Score</th></tr>${exams.map(e => `<tr><td>${e.week}</td><td>${e.date}</td><td>${e.score}/${e.total} (${Math.round(e.score / e.total * 100)}%)</td></tr>`).join("")}</table>` : ""}
       </div>
-      <div class="card"><h2>🧭 প্রতিটা সেটের নিয়ম</h2><ol class="steps">
-        <li><b>শেখো</b> — ২০টা শব্দ, একটা একটা করে: বাংলা অর্থ, উচ্চারণ 🔊, উদাহরণ</li>
-        <li><b>Test 1</b> — আগে ২০টা বাংলা দেখে English, তারপর ২০টা English দেখে বাংলা (${PASS}% লাগবে)</li>
-        <li><b>Test 2</b> — যেগুলো পারলে, সেগুলোর synonym</li>
-        <li><b>Review</b> — ১, ৩, ৭, ১৪, ৩০ দিন পরে আবার আসবে</li></ol></div>
+      <div class="card"><h2>🧭 How each set works</h2><ol class="steps">
+        <li><b>Learn</b> — 20 words, one at a time: Bangla meaning, pronunciation 🔊, example</li>
+        <li><b>Test 1</b> — first 20 Bangla → write English, then 20 English → write Bangla (${PASS}% to pass)</li>
+        <li><b>Test 2</b> — synonyms of the words you got right</li>
+        <li><b>Review</b> — words come back after 1, 3, 7, 14 and 30 days</li></ol></div>
     </section>
-    <section class="card"><h2>🏆 Leaderboard ${myRank ? `<small class="muted">· তুমি #${myRank} / ${b.length}</small>` : ""}</h2>
-      <table class="mini"><tr><th>#</th><th>নাম</th><th>Level</th><th>শব্দ</th><th>XP</th></tr>
-      ${b.slice(0, 5).map((r, i) => `<tr class="${r.name === meName ? "me" : ""}"><td>${i + 1}</td><td>${esc(r.name)}</td><td>${r.level}</td><td>${fmt(r.learned)}</td><td>${fmt(r.xp)}</td></tr>`).join("")}</table>
-      ${btn("#/top", "পুরো Leaderboard →")}</section>
-    <section class="card"><h2>📶 Level: A1 → Pro</h2><div class="levels">
-      ${lv.map(l => `<a class="lv" href="#/sets/${l.code}"><b>${l.code}</b><span>${l.name}</span><div class="bar"><i style="width:${l.got / l.tot * 100}%"></i></div><small>${fmt(l.got)} / ${fmt(l.tot)}</small></a>`).join("")}
-      </div><p class="muted">মোট ${fmt(INDEX.length)} শব্দ, সহজ থেকে কঠিন ক্রমে (serial)।</p></section>`;
+
+    <section class="card"><h2>🏆 Leaderboard ${myRank ? `<small class="muted">· you are #${myRank} of ${b.length}</small>` : ""}</h2>
+      <table class="mini"><tr><th>#</th><th>Name</th><th>Level</th><th>Words</th><th>XP</th></tr>
+      ${b.slice(0, 5).map((r, i) => `<tr class="${r.name === meName ? "me" : ""}"><td>${["🥇", "🥈", "🥉"][i] || i + 1}</td><td>${esc(r.name)}</td><td>${r.level}</td><td>${fmt(r.learned)}</td><td>${fmt(r.xp)}</td></tr>`).join("")}</table>
+      ${btn("#/top", "Full leaderboard →")}</section>
+
+    <section class="card"><h2>📶 Levels: A1 → Pro</h2><div class="levels">
+      ${lv.map(l => `<a class="lv" href="#/sets/${l.code}"><b>${l.code}</b><span>${l.name}</span><div class="bar"><i data-w="${l.got / l.tot * 100}"></i></div><small>${fmt(l.got)} / ${fmt(l.tot)} words</small></a>`).join("")}
+      </div><p class="muted">${fmt(INDEX.length)} words in total, ordered from easy to hard.</p></section>`;
+    countUp(app());
+    requestAnimationFrame(() => $$(".c7 i").forEach(el => { el.style.height = Math.max(3, +el.dataset.h) + "%"; }));
   }
 
   function pageSets(level = "A1") {
@@ -597,7 +671,7 @@
     $$(".top nav a, .tabbar a").forEach(a => a.classList.toggle("active", a.getAttribute("href") === "#/" + page || (page === "" && a.getAttribute("href") === "#/")));
     try {
       await loadIndex();
-      if (page === "") pageHome();
+      if (page === "") await pageHome();
       else if (page === "who") pageWho();
       else if (page === "sets") pageSets(arg);
       else if (page === "learn") await pageLearn(+arg);

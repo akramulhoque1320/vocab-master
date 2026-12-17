@@ -188,3 +188,31 @@ img,table,canvas{max-width:100%}
   .tabs::-webkit-scrollbar{display:none}.tabs a{flex:0 0 auto}
   .hero{overflow:hidden}
 }
+/* ---- dynamic home ---- */
+.hello{margin:0 0 4px;font-size:1.05rem;opacity:.95}
+.hero-btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.bar i{transition:width 1s cubic-bezier(.2,.8,.2,1)}
+.hero-side{display:flex;flex-direction:column;gap:12px}
+.ring-wrap{position:relative;width:130px;height:130px;margin:0 auto}
+.ring{width:100%;height:100%;transform:rotate(-90deg)}
+.ring circle{fill:none;stroke-width:11}
+.ring-bg{stroke:rgba(255,255,255,.25)}
+.ring-fg{stroke:#fff;stroke-linecap:round;stroke-dasharray:301.6;stroke-dashoffset:301.6;transition:stroke-dashoffset 1.2s cubic-bezier(.2,.8,.2,1)}
+.ring-txt{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.ring-txt b{font-size:1.8rem;line-height:1}.ring-txt small{font-size:.8rem;opacity:.9}
+.ring-note{text-align:center;margin:0;font-size:.9rem}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-bottom:20px}
+.grid3 .card{margin:0}
+.wotd-word{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.wotd-word b{font-size:1.6rem;color:var(--teal)}
+.wotd .bn{font-size:1.2rem;margin:6px 0}
+.wotd .def{margin:6px 0}.wotd .ex{font-style:italic;opacity:.85;margin:6px 0}.wotd .syn{font-size:.9rem;opacity:.8}
+.chart7{display:flex;align-items:flex-end;gap:8px;height:140px;padding-top:16px}
+.c7{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%}
+.c7 i{display:block;width:100%;max-width:34px;background:var(--teal);opacity:.55;border-radius:6px 6px 2px 2px;transition:height .9s cubic-bezier(.2,.8,.2,1)}
+.c7 i.now{opacity:1}
+.c7v{font-size:.7rem;opacity:.7;min-height:1em}.c7 small{font-size:.75rem;opacity:.7;margin-top:4px}
+.quote blockquote{margin:8px 0;font-size:1.1rem;line-height:1.5}
+tr.me td{font-weight:700;background:rgba(20,160,130,.08)}
+.steps li{margin-bottom:6px}
+@media (max-width:900px){.grid3{grid-template-columns:1fr}}
