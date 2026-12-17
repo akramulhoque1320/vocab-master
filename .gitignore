@@ -1,0 +1,7 @@
+.venv/
+__pycache__/
+nltk_data/
+vocab.db
+# derived from a personally-owned PDF: keep local, never publish
+data/cambridge_raw*.jsonl
+data/words.json

@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% block title %}Level {{ level }}{% endblock %}
+{% block body %}
+<div class="tabs">
+  {% for L in LEVELS %}<a href="{{ url_for('sets', level=L) }}" class="{{ 'on' if L == level }}">{{ L }} <small>{{ LEVEL_NAME[L] }}</small></a>{% endfor %}
+</div>
+<h1>{{ level }} · {{ LEVEL_NAME[level] }}</h1>
+<p class="muted">প্রতিটা সেট ২০ শব্দ। আগের সেটের Test 1 পাস করলে পরেরটা খুলবে।</p>
+<div class="setgrid">
+{% for s in items %}
+  {% if s.open %}
+  <a class="set {{ 'done' if s.done }} {{ 'next' if s.n == nxt }}" href="{{ url_for('learn', n=s.n) }}">
+    <b>{{ s.n }}</b>
+    {% if s.done %}<small>T1 {{ s.t1|int }}%{% if s.t2 is not none %} · T2 {{ s.t2|int }}%{% endif %}</small>{% elif s.n == nxt %}<small>এখন</small>{% endif %}
+  </a>
+  {% else %}<span class="set lock"><b>{{ s.n }}</b><small>🔒</small></span>{% endif %}
+{% endfor %}
+</div>
+{% endblock %}

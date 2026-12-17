@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% block title %}Set {{ n }}{% endblock %}
+{% block body %}
+<div class="head-row">
+  <h1>Set {{ n }} <small class="muted">· {{ words[0].level }} · শব্দ {{ words[0].serial }}–{{ words[-1].serial }}</small></h1>
+  <div>
+    <button class="btn" id="hideBn">বাংলা লুকাও</button>
+    <a class="btn primary" href="{{ url_for('test1', n=n) }}">Test 1 দাও →</a>
+  </div>
+</div>
+<p class="muted">প্রতিটা শব্দ জোরে বলো 🔊, বাংলা অর্থ মনে রাখো, উদাহরণ পড়ো। তারপর Test 1।</p>
+<div class="wordlist">
+{% for w in words %}
+  <div class="wcard" data-id="{{ w.id }}">
+    <div class="wtop">
+      <span class="num">{{ loop.index }}</span>
+      <b class="en">{{ w.word }}</b>
+      <button class="say" data-say="{{ w.word }}">🔊</button>
+      {% if w.pos %}<i class="pos">{{ w.pos }}</i>{% endif %}
+      {% if w.source and 'cambridge' in w.source %}<span class="tag cam">Cambridge</span>{% endif %}
+    </div>
+    <div class="bn {{ 'missing' if not w.bn }}">{{ w.bn or '…' }}</div>
+    {% if w.def %}<div class="def">{{ w.def }}</div>{% endif %}
+    {% if w.example %}<div class="ex">“{{ w.example }}” <button class="say sm" data-say="{{ w.example }}">🔊</button></div>{% endif %}
+    {% if w.syn %}<div class="syn">≈ {{ w.syn|join(', ') }}</div>{% endif %}
+  </div>
+{% endfor %}
+</div>
+<div class="center"><a class="btn primary big" href="{{ url_for('test1', n=n) }}">মুখস্থ হয়েছে → Test 1</a></div>
+{% endblock %}
+{% block scripts %}<script>VM.fillMissingBn(); VM.toggleBn();</script>{% endblock %}

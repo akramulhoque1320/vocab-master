@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% block title %}{{ w.word }}{% endblock %}
+{% block body %}
+<div class="card wordpage" data-id="{{ w.id }}">
+  <h1>{{ w.word }} <button class="say" data-say="{{ w.word }}">🔊</button> <i class="pos">{{ w.pos }}</i></h1>
+  <p><span class="tag">{{ w.level }}</span> শব্দ #{{ w.serial }} · <a href="{{ url_for('learn', n=set_no) }}">Set {{ set_no }}</a>
+     {% if w.source and 'cambridge' in w.source %}<span class="tag cam">Cambridge</span>{% endif %}</p>
+  <div class="bn big {{ 'missing' if not w.bn }}">{{ w.bn or '…' }}</div>
+  {% if w.def %}<p class="def">{{ w.def }}</p>{% endif %}
+  {% if w.example %}<p class="ex">“{{ w.example }}”</p>{% endif %}
+  {% if w.syn %}<p class="syn">Synonyms: {{ w.syn|join(', ') }}</p>{% endif %}
+  {% if pr %}<p class="muted">✔ {{ pr.correct }} · ✘ {{ pr.wrong }} · পরের review: {{ pr.due }}</p>{% endif %}
+  <form method="post" class="edit">
+    <label>বাংলা অর্থ ঠিক করো (কমা দিয়ে একাধিক):</label>
+    <input name="bn" value="{{ w.bn }}"><button class="btn">Save</button>
+  </form>
+</div>
+{% endblock %}
+{% block scripts %}<script>VM.fillMissingBn();</script>{% endblock %}

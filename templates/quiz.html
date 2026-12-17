@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+{% block title %}{{ title }}{% endblock %}
+{% block body %}
+<div class="head-row"><h1>{{ title }}</h1><div class="qmeta"><span id="qpos"></span> · ✔ <span id="qok">0</span> · ✘ <span id="qbad">0</span></div></div>
+<div class="bar"><i id="qbar" style="width:0"></i></div>
+
+<div id="quiz" class="quiz card">
+  <div id="qprompt" class="qprompt"></div>
+  <div id="qhint" class="muted"></div>
+  <form id="qform" autocomplete="off"><input id="qin" placeholder="উত্তর লেখো…"><button class="btn primary">Check</button></form>
+  <div id="qopts" class="opts"></div>
+  <div id="qfeed" class="feed"></div>
+  <div class="qbtns">
+    <button id="qright" class="btn ghost" hidden>আমি ঠিকই লিখেছিলাম ✔</button>
+    <button id="qnext" class="btn primary" hidden>পরেরটা → (Enter)</button>
+  </div>
+</div>
+
+<div id="qdone" class="card done" hidden>
+  <h2 id="dtitle"></h2>
+  <p id="dscore" class="score"></p>
+  <div id="dwrong"></div>
+  <div id="dbtns" class="qbtns"></div>
+</div>
+{% endblock %}
+{% block scripts %}
+<script>
+VM.quiz({
+  mode: {{ mode|tojson }}, n: {{ n }},
+  words: {{ payload|tojson }}, pool: {{ (pool or [])|tojson }},
+  urls: {
+    learn: {{ url_for('learn', n=n if mode in ['meaning','synonym'] else 1)|tojson }},
+    test1: {{ url_for('test1', n=n if mode in ['meaning','synonym'] else 1)|tojson }},
+    syn: {{ url_for('test2', n=n if mode in ['meaning','synonym'] else 1)|tojson }},
+    home: {{ url_for('home')|tojson }}, learnBase: "/learn/"
+  }
+});
+</script>
+{% endblock %}

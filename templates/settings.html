@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block title %}Settings{% endblock %}
+{% block body %}
+<div class="card narrow">
+  <h1>⚙ লক্ষ্য ঠিক করো</h1>
+  <form method="post" class="form">
+    <label>শুরুর তারিখ <input type="date" name="start" value="{{ p.start.isoformat() }}"></label>
+    <label>মোট কত শব্দ <input type="number" name="target_words" value="{{ p.target_words }}" min="100" step="100"></label>
+    <label>কত দিনে <input type="number" name="target_days" value="{{ p.target_days }}" min="7"></label>
+    <button class="btn primary">Save</button>
+  </form>
+  <p class="muted">এখন: প্রতিদিন {{ p.per_day }} শব্দ = {{ p.sets_per_day }} সেট। Week শুরু হয় শুরুর তারিখ থেকে, ৭ম দিনে exam।</p>
+</div>
+{% endblock %}

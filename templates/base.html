@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{% block title %}Vocab Master{% endblock %} · IELTS</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="{{ url_for('home') }}"><span class="logo">V</span> Vocab Master <small>IELTS</small></a>
+  <nav>
+    <a href="{{ url_for('home') }}">Dashboard</a>
+    <a href="{{ url_for('sets') }}">Levels</a>
+    <a href="{{ url_for('review') }}">Review</a>
+    <a href="{{ url_for('exam') }}">Weekly Exam</a>
+    <a href="{{ url_for('settings_page') }}">⚙</a>
+  </nav>
+  <form class="search" action="{{ url_for('search') }}"><input name="q" placeholder="🔎 শব্দ খোঁজো (English / বাংলা)" value="{{ q or '' }}"></form>
+</header>
+<main>{% block body %}{% endblock %}</main>
+<footer>Vocab Master · প্রতিদিন একটু করে, প্রতি সপ্তাহে একটা পরীক্ষা 💪</footer>
+<script src="{{ url_for('static', filename='app.js') }}"></script>
+{% block scripts %}{% endblock %}
+</body>
+</html>

@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block title %}Search{% endblock %}
+{% block body %}
+<h1>🔎 {{ q or 'শব্দ খোঁজো' }}</h1>
+{% if q and not rows %}<p class="muted">কিছু পাওয়া যায়নি।</p>{% endif %}
+<div class="results">
+{% for w in rows %}
+  <a class="res" href="{{ url_for('word', wid=w.id) }}">
+    <b>{{ w.word }}</b> <i class="pos">{{ w.pos }}</i> <span class="tag">{{ w.level }}</span>
+    <span class="bn">{{ w.bn }}</span>
+    {% if w.syn %}<small class="muted">≈ {{ w.syn[:3]|join(', ') }}</small>{% endif %}
+  </a>
+{% endfor %}
+</div>
+{% endblock %}

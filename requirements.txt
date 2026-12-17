@@ -1,0 +1,6 @@
+flask
+wordfreq
+nltk
+# only needed to OCR your own PDF (tools/ocr_pdf.py)
+pymupdf
+easyocr

@@ -1,0 +1,56 @@
+{% extends "base.html" %}
+{% block body %}
+<section class="hero">
+  <div>
+    <h1>Day {{ p.day_no }} · Week {{ p.week }}</h1>
+    <p class="sub">লক্ষ্য: <b>{{ "{:,}".format(p.target_words) }}</b> শব্দ <b>{{ p.target_days }}</b> দিনে — প্রতিদিন <b>{{ p.per_day }}</b> শব্দ ({{ p.sets_per_day }} সেট)</p>
+    <div class="bar big"><i style="width:{{ (p.learned / p.target_words * 100) | round(1) }}%"></i></div>
+    <p class="muted">{{ "{:,}".format(p.learned) }} / {{ "{:,}".format(p.target_words) }} শেখা হয়েছে
+      {% if p.behind %} · <span class="warn">আজ পর্যন্ত {{ "{:,}".format(p.behind) }} শব্দ পিছিয়ে</span>{% else %} · <span class="ok">ঠিক পথে আছো ✔</span>{% endif %}</p>
+    <a class="btn primary" href="{{ url_for('learn', n=nxt) }}">▶ Set {{ nxt }} শুরু করো</a>
+    {% if due %}<a class="btn" href="{{ url_for('review') }}">🔁 Review ({{ due }})</a>{% endif %}
+  </div>
+  <div class="stats">
+    <div class="stat"><b>{{ p.today_learned }}</b><span>আজ শিখেছো / {{ p.per_day }}</span></div>
+    <div class="stat"><b>🔥 {{ streak }}</b><span>দিনের streak</span></div>
+    <div class="stat"><b>{{ "{:,}".format(xp) }}</b><span>XP</span></div>
+    <div class="stat"><b>{{ due }}</b><span>review বাকি</span></div>
+  </div>
+</section>
+
+<section class="grid2">
+  <div class="card">
+    <h2>📝 Week {{ p.week }} Exam</h2>
+    <p>এই সপ্তাহে ({{ p.week_start.strftime('%d %b') }} – {{ p.week_end.strftime('%d %b') }}) শিখেছো <b>{{ week_count }}</b> শব্দ।
+       সপ্তাহের ৭ম দিনে এগুলো থেকে পরীক্ষা (সর্বোচ্চ ১০০ প্রশ্ন: অর্থ + synonym)।</p>
+    {% if week_done %}<p class="ok">✔ এই সপ্তাহের exam দেওয়া হয়ে গেছে</p>{% endif %}
+    <a class="btn {% if p.exam_day and not week_done %}primary pulse{% endif %}" href="{{ url_for('exam') }}">
+      {% if p.exam_day %}Exam দাও{% else %}Practice exam{% endif %}</a>
+    {% if exams %}<table class="mini"><tr><th>Week</th><th>তারিখ</th><th>Score</th></tr>
+      {% for e in exams %}<tr><td>{{ e.week }}</td><td>{{ e.taken_on }}</td><td>{{ e.score }}/{{ e.total }} ({{ (e.score/e.total*100)|round|int }}%)</td></tr>{% endfor %}</table>{% endif %}
+  </div>
+  <div class="card">
+    <h2>🧭 প্রতিটা সেটের নিয়ম</h2>
+    <ol class="steps">
+      <li><b>শেখো</b> — ২০টা শব্দ, বাংলা অর্থ, উচ্চারণ 🔊, উদাহরণ</li>
+      <li><b>Test 1</b> — English দেখে বাংলা লেখো / বাংলা দেখে English লেখো (৮০% লাগবে)</li>
+      <li><b>Test 2</b> — যেগুলো পারলে, সেগুলোর synonym</li>
+      <li><b>Review</b> — ১, ৩, ৭, ১৪, ৩০ দিন পরে আবার আসবে</li>
+    </ol>
+  </div>
+</section>
+
+<section class="card">
+  <h2>📶 Level: A1 → Pro</h2>
+  <div class="levels">
+  {% for l in levels %}
+    <a class="lv" href="{{ url_for('sets', level=l.code) }}">
+      <b>{{ l.code }}</b><span>{{ l.name }}</span>
+      <div class="bar"><i style="width:{{ (l.got / l.total * 100) if l.total else 0 }}%"></i></div>
+      <small>{{ "{:,}".format(l.got) }} / {{ "{:,}".format(l.total) }}</small>
+    </a>
+  {% endfor %}
+  </div>
+  <p class="muted">মোট {{ "{:,}".format(total) }} শব্দ, সহজ থেকে কঠিন ক্রমে (serial)।</p>
+</section>
+{% endblock %}
