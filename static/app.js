@@ -46,6 +46,59 @@ const VM = (() => {
       } catch (_) { bn.textContent = "(ইন্টারনেট নেই)"; }
     }
   }
+  // ---------- learn: one word at a time
+  async function learn(words) {
+    let i = 0;
+    const set = (id, v) => { const e = $(id); e.textContent = v || ""; e.hidden = !v; };
+    async function ensureBn(w) {
+      if (w.bn) return;
+      try { w.bn = (await (await fetch("/api/bn/" + w.id)).json()).bn || ""; } catch (_) {}
+    }
+    async function show() {
+      const w = words[i];
+      $("#oDone").hidden = true; $("#oCard").hidden = false;
+      $("#oPos").textContent = `${i + 1}/${words.length}`;
+      $("#oBar").style.width = ((i + 1) / words.length * 100) + "%";
+      $("#oWord").textContent = w.word;
+      set("#oPosTag", w.pos);
+      $("#oCam").hidden = !(w.source || "").includes("cambridge");
+      const bn = $("#oBn");
+      bn.textContent = w.bn || "অর্থ আনা হচ্ছে…";
+      bn.classList.toggle("blur", $("#oHide").checked);
+      set("#oDef", w.def);
+      set("#oEx", w.example ? `“${w.example}”` : "");
+      set("#oSyn", w.syn && w.syn.length ? "Synonyms: " + w.syn.join(", ") : "");
+      $("#oPrev").disabled = i === 0;
+      $("#oCard").classList.remove("pop"); void $("#oCard").offsetWidth; $("#oCard").classList.add("pop");
+      speak(w.word);
+      if (!w.bn) { await ensureBn(w); if (words[i] === w) bn.textContent = w.bn || "(অর্থ পাওয়া যায়নি)"; }
+    }
+    function next() {
+      if (i < words.length - 1) { i++; show(); }
+      else { $("#oCard").hidden = true; $("#oDone").hidden = false; $("#oBar").style.width = "100%"; }
+    }
+    function prev() { if (i > 0) { i--; show(); } }
+    $("#oNext").onclick = next;
+    $("#oPrev").onclick = prev;
+    $("#oSay").onclick = () => speak(words[i].word);
+    $("#oBn").onclick = e => e.currentTarget.classList.remove("blur");
+    $("#oHide").onchange = e => $("#oBn").classList.toggle("blur", e.target.checked);
+    $("#oAgain").onclick = e => { e.preventDefault(); i = 0; show(); };
+    document.addEventListener("keydown", e => {
+      if ($("#one").hidden) return;
+      if (e.key === "ArrowRight") next();
+      else if (e.key === "ArrowLeft") prev();
+      else if (e.key === " ") { e.preventDefault(); speak(words[i].word); }
+    });
+    $("#viewAll").onclick = () => {
+      const all = $("#all").hidden;
+      $("#all").hidden = !all; $("#one").hidden = all;
+      $("#viewAll").textContent = all ? "একটা একটা করে দেখো" : "সব একসাথে দেখো";
+      if (all) fillMissingBn();
+    };
+    show();
+  }
+
   function toggleBn() {
     const b = $("#hideBn"); if (!b) return;
     b.onclick = () => { document.body.classList.toggle("nobn"); b.textContent = document.body.classList.contains("nobn") ? "বাংলা দেখাও" : "বাংলা লুকাও"; };
@@ -253,5 +306,5 @@ const VM = (() => {
     })();
   }
 
-  return { speak, fillMissingBn, toggleBn, quiz, checkBn, checkEn };
+  return { speak, fillMissingBn, toggleBn, quiz, learn, checkBn, checkEn };
 })();

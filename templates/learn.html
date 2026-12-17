@@ -4,11 +4,38 @@
 <div class="head-row">
   <h1>Set {{ n }} <small class="muted">· {{ words[0].level }} · শব্দ {{ words[0].serial }}–{{ words[-1].serial }}</small></h1>
   <div>
-    <button class="btn" id="hideBn">বাংলা লুকাও</button>
+    <button class="btn" id="viewAll">সব একসাথে দেখো</button>
     <a class="btn primary" href="{{ url_for('test1', n=n) }}">Test 1 দাও →</a>
   </div>
 </div>
-<p class="muted">প্রতিটা শব্দ জোরে বলো 🔊, বাংলা অর্থ মনে রাখো, উদাহরণ পড়ো। তারপর Test 1।</p>
+
+<!-- one word at a time -->
+<div id="one" class="one">
+  <div class="one-top"><span id="oPos">1/{{ words|length }}</span>
+    <label class="hidebn"><input type="checkbox" id="oHide"> বাংলা লুকাও (ট্যাপ করে দেখো)</label></div>
+  <div class="bar"><i id="oBar"></i></div>
+  <div class="flash card" id="oCard">
+    <div class="f-word"><b id="oWord"></b> <button class="say big" id="oSay">🔊</button></div>
+    <div class="f-meta"><i id="oPosTag" class="pos"></i> <span id="oCam" class="tag cam" hidden>Cambridge</span></div>
+    <div class="f-bn" id="oBn"></div>
+    <div class="f-def" id="oDef"></div>
+    <div class="f-ex" id="oEx"></div>
+    <div class="f-syn" id="oSyn"></div>
+  </div>
+  <div class="one-nav">
+    <button class="btn" id="oPrev">← আগেরটা</button>
+    <button class="btn primary big" id="oNext">পরেরটা →</button>
+  </div>
+  <p class="muted center">কিবোর্ড: → পরেরটা · ← আগেরটা · Space = উচ্চারণ শোনো</p>
+  <div id="oDone" class="center" hidden>
+    <h2>🎉 ২০টা শব্দ দেখা শেষ!</h2>
+    <a class="btn" href="#" id="oAgain">আবার দেখো</a>
+    <a class="btn primary big" href="{{ url_for('test1', n=n) }}">মুখস্থ হয়েছে → Test 1</a>
+  </div>
+</div>
+
+<!-- all words (optional) -->
+<div id="all" hidden>
 <div class="wordlist">
 {% for w in words %}
   <div class="wcard" data-id="{{ w.id }}">
@@ -21,11 +48,12 @@
     </div>
     <div class="bn {{ 'missing' if not w.bn }}">{{ w.bn or '…' }}</div>
     {% if w.def %}<div class="def">{{ w.def }}</div>{% endif %}
-    {% if w.example %}<div class="ex">“{{ w.example }}” <button class="say sm" data-say="{{ w.example }}">🔊</button></div>{% endif %}
+    {% if w.example %}<div class="ex">“{{ w.example }}”</div>{% endif %}
     {% if w.syn %}<div class="syn">≈ {{ w.syn|join(', ') }}</div>{% endif %}
   </div>
 {% endfor %}
 </div>
 <div class="center"><a class="btn primary big" href="{{ url_for('test1', n=n) }}">মুখস্থ হয়েছে → Test 1</a></div>
+</div>
 {% endblock %}
-{% block scripts %}<script>VM.fillMissingBn(); VM.toggleBn();</script>{% endblock %}
+{% block scripts %}<script>VM.learn({{ words|tojson }});</script>{% endblock %}
