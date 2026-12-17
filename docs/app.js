@@ -247,7 +247,7 @@
       </div>
       <div class="card"><h2>🧭 প্রতিটা সেটের নিয়ম</h2><ol class="steps">
         <li><b>শেখো</b> — ২০টা শব্দ, একটা একটা করে: বাংলা অর্থ, উচ্চারণ 🔊, উদাহরণ</li>
-        <li><b>Test 1</b> — আগে English দেখে বাংলা, তারপর বাংলা দেখে English (${PASS}% লাগবে)</li>
+        <li><b>Test 1</b> — আগে ২০টা বাংলা দেখে English, তারপর ২০টা English দেখে বাংলা (${PASS}% লাগবে)</li>
         <li><b>Test 2</b> — যেগুলো পারলে, সেগুলোর synonym</li>
         <li><b>Review</b> — ১, ৩, ৭, ১৪, ৩০ দিন পরে আবার আসবে</li></ol></div>
     </section>
@@ -367,7 +367,7 @@
     if (mode === "meaning") {
       const p1 = [], p2 = [];
       for (const w of ws) {
-        if (w.bn) { p1.push({ w, type: "en2bn", prompt: w.word, part: 1 }); p2.push({ w, type: "bn2en", prompt: w.bn, part: 2 }); }
+        if (w.bn) { p1.push({ w, type: "bn2en", prompt: w.bn, part: 1 }); p2.push({ w, type: "en2bn", prompt: w.word, part: 2 }); }
         else p1.push({ w, type: "def2en", prompt: w.def || w.word, part: 1 });
       }
       return shuffle(p1).concat(shuffle(p2));
@@ -393,7 +393,7 @@
     <div class="head-row"><h1>${title}</h1><div class="qmeta"><span id="qpos"></span> · ✔ <span id="qok">0</span> · ✘ <span id="qbad">0</span></div></div>
     <div class="bar"><i id="qbar" style="width:0"></i></div>
     <div id="quiz" class="quiz card"><div id="qprompt" class="qprompt"></div><div id="qhint" class="muted"></div>
-      <form id="qform" autocomplete="off"><input id="qin" placeholder="উত্তর লেখো…"><button class="btn primary">Check</button></form>
+      <form id="qform" autocomplete="off"><input id="qin" placeholder="উত্তর লেখো…"><button class="btn primary">Submit</button></form>
       <div id="qopts" class="opts"></div><div id="qfeed" class="feed"></div>
       <div class="qbtns"><button id="qright" class="btn ghost" hidden>আমি ঠিকই লিখেছিলাম ✔</button><button id="qnext" class="btn primary" hidden>পরেরটা → (Enter)</button></div></div>
     <div id="qdone" class="card done" hidden><h2 id="dtitle"></h2><p id="dscore" class="score"></p><div id="dwrong"></div><div id="dbtns" class="qbtns"></div></div>`;
@@ -411,7 +411,7 @@
     }
     const firstTry = new Map(), retry = [], total = qs.length;
     let i = 0, ok = 0, bad = 0, cur, answered = false;
-    const inp = $("#qin"), form = $("#qform"), opts = $("#qopts"), feed = $("#qfeed"), nextB = $("#qnext"), rightB = $("#qright");
+    const inp = $("#qin"), form = $("#qform"), subB = $("#qform button"), opts = $("#qopts"), feed = $("#qfeed"), nextB = $("#qnext"), rightB = $("#qright");
     function show() {
       if (i >= qs.length) { if (retry.length) qs = qs.concat(shuffle(retry.splice(0))); else return finish(); }
       cur = qs[i]; answered = false;
@@ -419,19 +419,18 @@
       $("#qbar").style.width = (i / qs.length * 100) + "%";
       feed.innerHTML = ""; nextB.hidden = rightB.hidden = true;
       const t = cur.type;
-      const banner = cur.part === 2 && !(qs[i - 1] && qs[i - 1].part === 2) ? `<div class="part-banner">✔ Part 1 শেষ! এবার Part 2: বাংলা দেখে English লেখো</div>` : "";
       $("#qprompt").innerHTML = t === "syn"
         ? `<span class="tag">Synonym</span> <b>${esc(cur.prompt)}</b> <button class="say" data-say="${esc(cur.prompt)}">🔊</button><div class="q-sub">এর মতো একই অর্থের শব্দ কোনটা?</div>`
-        : t === "en2bn" ? `<span class="tag">${cur.part ? "Part 1 · " : ""}English → বাংলা</span> <b>${esc(cur.prompt)}</b> <button class="say" data-say="${esc(cur.prompt)}">🔊</button>`
-        : t === "bn2en" ? `${banner}<span class="tag">${cur.part ? "Part 2 · " : ""}বাংলা → English</span> <b class="bnq">${esc(cur.prompt)}</b>`
+        : t === "en2bn" ? `${cur.part === 2 && !(qs[i - 1] && qs[i - 1].part === 2) ? `<div class="part-banner">✔ Part 1 শেষ! এবার Part 2: English দেখে বাংলা লেখো</div>` : ""}<span class="tag">${cur.part ? `Part ${cur.part} · ` : ""}English → বাংলা</span> <b>${esc(cur.prompt)}</b> <button class="say" data-say="${esc(cur.prompt)}">🔊</button>`
+        : t === "bn2en" ? `<span class="tag">${cur.part ? `Part ${cur.part} · ` : ""}বাংলা → English</span> <b class="bnq">${esc(cur.prompt)}</b>`
         : `<span class="tag">Definition → English</span> <span class="defq">${esc(cur.prompt)}</span>`;
       $("#qhint").textContent = t === "en2bn" ? "বাংলা অর্থ লেখো (বাংলা কিবোর্ড লাগবে)" : "";
       if (t === "syn") {
         form.hidden = true; opts.hidden = false;
         opts.innerHTML = cur.opts.map((o, k) => `<button class="opt" data-o="${esc(o)}"><kbd>${k + 1}</kbd> ${esc(o)}</button>`).join("");
       } else {
-        form.hidden = false; opts.hidden = true; inp.value = ""; inp.disabled = false;
-        inp.placeholder = t === "en2bn" ? "বাংলায় লেখো…" : "type in English…"; inp.focus();
+        form.hidden = false; opts.hidden = true; inp.value = ""; inp.readOnly = false; subB.textContent = "Submit";
+        inp.placeholder = t === "en2bn" ? "বাংলায় লেখো…" : "type in English…"; inp.focus({ preventScroll: true });
       }
     }
     function grade(good, given) {
@@ -445,7 +444,8 @@
       feed.innerHTML = (good ? `<div class="good">✔ ঠিক!</div>` : `<div class="wrong">✘ সঠিক উত্তর: <b>${esc(ans)}</b></div>`)
         + `<div class="ans-card"><b>${esc(w.word)}</b> — ${esc(w.bn || "")}${w.syn.length ? `<br><small>≈ ${esc(w.syn.join(", "))}</small>` : ""}</div>`;
       if (!good && cur.type !== "syn" && given) rightB.hidden = false;
-      nextB.hidden = false; nextB.focus(); inp.disabled = true;
+      nextB.hidden = cur.type !== "syn"; inp.readOnly = true; subB.textContent = "পরেরটা →";
+      if (cur.type === "syn" || !matchMedia("(hover:none)").matches) nextB.focus({ preventScroll: true });
       $$(".opt", opts).forEach(b => { b.disabled = true; if (b.dataset.o === cur.right) b.classList.add("right"); });
       if (cur.type !== "bn2en") speak(w.word);
     }

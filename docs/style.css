@@ -174,3 +174,17 @@ h1{margin:.2em 0 .3em}h2{margin:.1em 0 .5em}
   footer{padding:16px 10px 10px}
   input,select,textarea{font-size:16px!important}
 }
+
+/* phones: keep the page from sliding sideways or bouncing */
+html,body{max-width:100%;overflow-x:hidden}
+body{overscroll-behavior-y:none}
+img,table,canvas{max-width:100%}
+.mini{table-layout:fixed;word-break:break-word}
+.one-top{flex-wrap:wrap;gap:4px}
+.qprompt,.f-word,.f-bn,.res,.who-col{overflow-wrap:anywhere}
+@media(max-width:760px){
+  .mini{font-size:.82rem}.mini td,.mini th{padding:5px 3px}
+  .tabs{flex-wrap:nowrap;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+  .tabs::-webkit-scrollbar{display:none}.tabs a{flex:0 0 auto}
+  .hero{overflow:hidden}
+}

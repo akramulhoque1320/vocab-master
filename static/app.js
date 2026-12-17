@@ -156,7 +156,7 @@ const VM = (() => {
       // Part 1: English word -> write Bangla.  Part 2: Bangla -> write English.
       const p1 = [], p2 = [];
       for (const w of cfg.words) {
-        if (w.bn) { p1.push({ w, type: "en2bn", prompt: w.word, part: 1 }); p2.push({ w, type: "bn2en", prompt: w.bn, part: 2 }); }
+        if (w.bn) { p1.push({ w, type: "bn2en", prompt: w.bn, part: 1 }); p2.push({ w, type: "en2bn", prompt: w.word, part: 2 }); }
         else p1.push({ w, type: "def2en", prompt: w.def || w.word, part: 1 });
       }
       return shuffle(p1).concat(shuffle(p2));
@@ -189,7 +189,7 @@ const VM = (() => {
     const firstTry = new Map(); // id -> ok (first attempt only)
     const retry = [];
     let i = 0, ok = 0, bad = 0, total = qs.length, cur, lastOk = null, answered = false;
-    const inp = $("#qin"), form = $("#qform"), opts = $("#qopts"), feed = $("#qfeed"),
+    const inp = $("#qin"), form = $("#qform"), subB = $("#qform button"), opts = $("#qopts"), feed = $("#qfeed"),
       nextB = $("#qnext"), rightB = $("#qright");
 
     function show() {
@@ -204,17 +204,17 @@ const VM = (() => {
       const t = cur.type;
       $("#qprompt").innerHTML = t === "syn"
         ? `<span class="tag">Synonym</span> <b>${esc(cur.prompt)}</b> <button class="say" data-say="${esc(cur.prompt)}">🔊</button><div class="q-sub">এর মতো একই অর্থের শব্দ কোনটা?</div>`
-        : t === "en2bn" ? `<span class="tag">${cur.part ? "Part 1 · " : ""}English → বাংলা</span> <b>${esc(cur.prompt)}</b> <button class="say" data-say="${esc(cur.prompt)}">🔊</button>`
-        : t === "bn2en" ? `${cur.part === 2 && !(qs[i - 1] && qs[i - 1].part === 2) ? `<div class="part-banner">✔ Part 1 শেষ! এবার Part 2: বাংলা দেখে English লেখো</div>` : ""}<span class="tag">${cur.part ? "Part 2 · " : ""}বাংলা → English</span> <b class="bnq">${esc(cur.prompt)}</b>`
+        : t === "en2bn" ? `${cur.part === 2 && !(qs[i - 1] && qs[i - 1].part === 2) ? `<div class="part-banner">✔ Part 1 শেষ! এবার Part 2: English দেখে বাংলা লেখো</div>` : ""}<span class="tag">${cur.part ? `Part ${cur.part} · ` : ""}English → বাংলা</span> <b>${esc(cur.prompt)}</b> <button class="say" data-say="${esc(cur.prompt)}">🔊</button>`
+        : t === "bn2en" ? `<span class="tag">${cur.part ? `Part ${cur.part} · ` : ""}বাংলা → English</span> <b class="bnq">${esc(cur.prompt)}</b>`
         : `<span class="tag">Definition → EN</span> <span class="defq">${esc(cur.prompt)}</span>`;
       $("#qhint").textContent = t === "en2bn" ? "বাংলা অর্থ লেখো (বাংলা কিবোর্ড লাগবে)" : "";
       if (t === "syn") {
         form.hidden = true; opts.hidden = false;
         opts.innerHTML = cur.opts.map((o, k) => `<button class="opt" data-o="${esc(o)}"><kbd>${k + 1}</kbd> ${esc(o)}</button>`).join("");
       } else {
-        form.hidden = false; opts.hidden = true; inp.value = ""; inp.disabled = false;
+        form.hidden = false; opts.hidden = true; inp.value = ""; inp.readOnly = false; subB.textContent = "Submit";
         inp.placeholder = t === "en2bn" ? "বাংলায় লেখো…" : "type in English…";
-        inp.focus();
+        inp.focus({ preventScroll: true });
       }
     }
 
@@ -232,8 +232,8 @@ const VM = (() => {
       feed.innerHTML = (good ? `<div class="good">✔ ঠিক!</div>` : `<div class="wrong">✘ সঠিক উত্তর: <b>${esc(ans)}</b></div>`) +
         `<div class="ans-card"><b>${esc(w.word)}</b> — ${esc(w.bn || "")}${w.syn && w.syn.length ? `<br><small>≈ ${esc(w.syn.join(", "))}</small>` : ""}</div>`;
       if (!good && cur.type !== "syn" && given) rightB.hidden = false;
-      nextB.hidden = false; nextB.focus();
-      inp.disabled = true;
+      nextB.hidden = cur.type !== "syn"; inp.readOnly = true; subB.textContent = "পরেরটা →";
+      if (cur.type === "syn" || !matchMedia("(hover:none)").matches) nextB.focus({ preventScroll: true });
       $$(".opt", opts).forEach(b => { b.disabled = true; if (b.dataset.o === cur.right) b.classList.add("right"); });
       if (cur.type !== "bn2en") speak(w.word);
     }
