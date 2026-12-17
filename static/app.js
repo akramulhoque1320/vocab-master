@@ -273,7 +273,7 @@ const VM = (() => {
           body: JSON.stringify({ mode: cfg.mode, n: cfg.n, results, score: ok, total })
         })).json();
       } catch (_) {}
-      const passed = pct >= 80;
+      const passed = res.passed ?? (pct >= (cfg.pass || 95));
       $("#dtitle").textContent = passed ? "🎉 দারুণ!" : "আরেকবার চেষ্টা করো 💪";
       $("#dscore").textContent = `${ok} / ${total} (${pct}%)`;
       const wrong = results.filter(r => !r.ok).map(r => cfg.words.find(w => w.id === r.id)).filter(Boolean);
@@ -282,7 +282,7 @@ const VM = (() => {
       let html = "";
       if (cfg.mode === "meaning") {
         html = passed ? B(cfg.urls.syn, "Test 2: Synonym →", 1) + B(cfg.urls.learnBase + (cfg.n + 1), `Set ${cfg.n + 1}`)
-          : B(cfg.urls.learn, "আবার পড়ো") + B(cfg.urls.test1, "আবার Test 1", 1) + "<p class='muted'>পাস করতে ৮০% লাগবে।</p>";
+          : B(cfg.urls.learn, "আবার পড়ো") + B(cfg.urls.test1, "আবার Test 1", 1) + `<p class='muted'>পরের সেটে যেতে ${cfg.pass || 95}% লাগবে (${Math.ceil(total * (cfg.pass || 95) / 100)}/${total})।</p>`;
       } else if (cfg.mode === "synonym") {
         html = B(cfg.urls.learnBase + (cfg.n + 1), `পরের সেট: Set ${cfg.n + 1} →`, 1) + B(cfg.urls.home, "Dashboard");
       } else html = B(cfg.urls.home, "Dashboard", 1);

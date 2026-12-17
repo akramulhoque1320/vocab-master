@@ -26,7 +26,7 @@
 {% block scripts %}
 <script>
 VM.quiz({
-  mode: {{ mode|tojson }}, n: {{ n }},
+  mode: {{ mode|tojson }}, n: {{ n }}, pass: {{ PASS_PCT }},
   words: {{ payload|tojson }}, pool: {{ (pool or [])|tojson }},
   urls: {
     learn: {{ url_for('learn', n=n if mode in ['meaning','synonym'] else 1)|tojson }},

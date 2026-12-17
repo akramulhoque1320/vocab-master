@@ -6,7 +6,7 @@ A Python (Flask + SQLite) site for learning IELTS vocabulary in a fixed order, f
 - Levels: **A1 → A2 → B1 → B2 → C1 → C2 (Pro)**, plus 5,000 **Bonus** words.
 - Each set has 20 words:
   1. **Learn**: Bangla meaning, 🔊 pronunciation, definition, example, synonyms.
-  2. **Test 1**: you see English and type Bangla, or see Bangla and type English. You need 80% to pass, and the next set opens only after you pass.
+  2. **Test 1**: you see English and type Bangla, or see Bangla and type English. You need 95% to pass, and the next set opens only after you pass.
   3. **Test 2**: synonym MCQ on the words you got right.
   4. **Review**: words come back after 1 → 3 → 7 → 14 → 30 → 60 days.
 - **Weekly Exam**: on day 7, up to 100 questions drawn from the words you learned that week.
