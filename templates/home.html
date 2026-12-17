@@ -41,6 +41,15 @@
 </section>
 
 <section class="card">
+  <h2>🏆 Leaderboard {% if my_rank %}<small class="muted">· তুমি #{{ my_rank }} / {{ n_users }}</small>{% endif %}</h2>
+  <table class="mini">
+    <tr><th>#</th><th>নাম</th><th>Level</th><th>শব্দ</th><th>XP</th></tr>
+    {% for r in top %}<tr class="{{ 'me' if r.id == me.id }}"><td>{{ loop.index }}</td><td>{{ r.name }}</td><td>{{ r.level }}</td><td>{{ "{:,}".format(r.learned) }}</td><td>{{ "{:,}".format(r.xp) }}</td></tr>{% endfor %}
+  </table>
+  <a class="btn" href="{{ url_for('leaderboard') }}">পুরো Leaderboard →</a>
+</section>
+
+<section class="card">
   <h2>📶 Level: A1 → Pro</h2>
   <div class="levels">
   {% for l in levels %}

@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% block title %}Leaderboard{% endblock %}
+{% block body %}
+<h1>🏆 Leaderboard</h1>
+<div class="tabs">
+  {% for k, v in sorts.items() %}<a href="?by={{ k }}" class="{{ 'on' if k == by }}">{{ v[1] }}</a>{% endfor %}
+</div>
+{% if not rows %}<p class="muted">এখনো কেউ নেই।</p>{% endif %}
+<div class="board">
+{% for r in rows %}
+  <div class="brow {{ 'me' if me and r.id == me.id }} {{ 'gold' if loop.index == 1 }} {{ 'silver' if loop.index == 2 }} {{ 'bronze' if loop.index == 3 }}">
+    <div class="rank">{% if loop.index == 1 %}🥇{% elif loop.index == 2 %}🥈{% elif loop.index == 3 %}🥉{% else %}{{ loop.index }}{% endif %}</div>
+    <div class="who-col">
+      <b>{{ r.name }}</b>{% if me and r.id == me.id %} <span class="tag">তুমি</span>{% endif %}
+      {% if r.active_today %}<span class="dot" title="আজ পড়েছে"></span>{% endif %}
+      <div class="sub">Level <b>{{ r.level }}</b> · Set {{ r.next_set }} চলছে · Day {{ r.day_no }}
+        · {% if r.behind %}<span class="warn">{{ "{:,}".format(r.behind) }} শব্দ পিছিয়ে</span>{% else %}<span class="ok">ঠিক পথে ✔</span>{% endif %}</div>
+      <div class="bar"><i style="width:{{ [r.pct, 100]|min }}%"></i></div>
+    </div>
+    <div class="nums">
+      <div><b>{{ "{:,}".format(r.xp) }}</b><small>XP</small></div>
+      <div><b>{{ "{:,}".format(r.learned) }}</b><small>শব্দ</small></div>
+      <div><b>{{ r.exam ~ '%' if r.exam is not none else '—' }}</b><small>শেষ Exam{% if r.exam_week %} (W{{ r.exam_week }}){% endif %}</small></div>
+      <div><b>{{ r.t1 ~ '%' if r.t1 is not none else '—' }}</b><small>Test 1 গড়</small></div>
+      <div><b>🔥{{ r.streak }}</b><small>streak</small></div>
+    </div>
+  </div>
+{% endfor %}
+</div>
+{% endblock %}

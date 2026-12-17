@@ -207,7 +207,7 @@ const VM = (() => {
         : t === "en2bn" ? `<span class="tag">${cur.part ? "Part 1 · " : ""}English → বাংলা</span> <b>${esc(cur.prompt)}</b> <button class="say" data-say="${esc(cur.prompt)}">🔊</button>`
         : t === "bn2en" ? `${cur.part === 2 && !(qs[i - 1] && qs[i - 1].part === 2) ? `<div class="part-banner">✔ Part 1 শেষ! এবার Part 2: বাংলা দেখে English লেখো</div>` : ""}<span class="tag">${cur.part ? "Part 2 · " : ""}বাংলা → English</span> <b class="bnq">${esc(cur.prompt)}</b>`
         : `<span class="tag">Definition → EN</span> <span class="defq">${esc(cur.prompt)}</span>`;
-      $("#qhint").textContent = t === "en2bn" ? "বাংলা অর্থ লেখো (বাংলা কিবোর্ড লাগবে)" : t === "syn" ? "" : `ইংরেজি শব্দটা লেখো · প্রথম অক্ষর: ${cur.w.word[0]}…`;
+      $("#qhint").textContent = t === "en2bn" ? "বাংলা অর্থ লেখো (বাংলা কিবোর্ড লাগবে)" : "";
       if (t === "syn") {
         form.hidden = true; opts.hidden = false;
         opts.innerHTML = cur.opts.map((o, k) => `<button class="opt" data-o="${esc(o)}"><kbd>${k + 1}</kbd> ${esc(o)}</button>`).join("");

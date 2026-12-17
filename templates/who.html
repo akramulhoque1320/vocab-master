@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% block title %}তোমার নাম{% endblock %}
+{% block body %}
+<div class="card narrow who">
+  <h1>👋 তুমি কে?</h1>
+  <p class="muted">নাম লেখো — তোমার progress, XP আর exam এই নামে সেভ হবে, আর Leaderboard এ দেখাবে।</p>
+  <form method="post" class="search-page show">
+    <input name="name" maxlength="30" placeholder="তোমার নাম" required autofocus>
+    <input type="hidden" name="next" value="{{ nxt }}">
+    <button class="btn primary">শুরু করো →</button>
+  </form>
+  {% if users %}
+  <p class="muted">আগে থেকে আছো? নাম চাপো:</p>
+  <div class="names">
+    {% for u in users %}
+    <form method="post"><input type="hidden" name="name" value="{{ u.name }}"><input type="hidden" name="next" value="{{ nxt }}">
+      <button class="btn">{{ u.name }}</button></form>
+    {% endfor %}
+  </div>
+  {% endif %}
+  <p><a href="{{ url_for('leaderboard') }}">🏆 Leaderboard দেখো</a></p>
+</div>
+{% endblock %}

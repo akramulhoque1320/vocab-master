@@ -14,8 +14,10 @@
     <a href="{{ url_for('sets') }}">Levels</a>
     <a href="{{ url_for('review') }}">Review</a>
     <a href="{{ url_for('exam') }}">Weekly Exam</a>
+    <a href="{{ url_for('leaderboard') }}">🏆 Leaderboard</a>
     <a href="{{ url_for('settings_page') }}">⚙</a>
   </nav>
+  {% if me %}<a class="me-chip" href="{{ url_for('logout') }}" title="অন্য নামে ঢোকো">👤 {{ me.name }} ⇄</a>{% endif %}
   <form class="search" action="{{ url_for('search') }}"><input name="q" placeholder="🔎 শব্দ খোঁজো (English / বাংলা)" value="{{ q or '' }}"></form>
 </header>
 <main>{% block body %}{% endblock %}</main>
@@ -24,6 +26,7 @@
   <a href="{{ url_for('sets') }}"><span>📶</span>Levels</a>
   <a href="{{ url_for('review') }}"><span>🔁</span>Review</a>
   <a href="{{ url_for('exam') }}"><span>📝</span>Exam</a>
+  <a href="{{ url_for('leaderboard') }}"><span>🏆</span>Top</a>
   <a href="{{ url_for('search') }}"><span>🔎</span>Search</a>
 </nav>
 <footer>Vocab Master · প্রতিদিন একটু করে, প্রতি সপ্তাহে একটা পরীক্ষা 💪</footer>
