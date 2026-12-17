@@ -19,6 +19,13 @@
   <form class="search" action="{{ url_for('search') }}"><input name="q" placeholder="🔎 শব্দ খোঁজো (English / বাংলা)" value="{{ q or '' }}"></form>
 </header>
 <main>{% block body %}{% endblock %}</main>
+<nav class="tabbar">
+  <a href="{{ url_for('home') }}"><span>🏠</span>Home</a>
+  <a href="{{ url_for('sets') }}"><span>📶</span>Levels</a>
+  <a href="{{ url_for('review') }}"><span>🔁</span>Review</a>
+  <a href="{{ url_for('exam') }}"><span>📝</span>Exam</a>
+  <a href="{{ url_for('search') }}"><span>🔎</span>Search</a>
+</nav>
 <footer>Vocab Master · প্রতিদিন একটু করে, প্রতি সপ্তাহে একটা পরীক্ষা 💪</footer>
 <script src="{{ url_for('static', filename='app.js') }}"></script>
 {% block scripts %}{% endblock %}

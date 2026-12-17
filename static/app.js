@@ -90,6 +90,15 @@ const VM = (() => {
       else if (e.key === "ArrowLeft") prev();
       else if (e.key === " ") { e.preventDefault(); speak(words[i].word); }
     });
+    // swipe on phones: left = next, right = previous
+    let sx = null, sy = null;
+    $("#oCard").addEventListener("touchstart", e => { sx = e.touches[0].clientX; sy = e.touches[0].clientY; }, { passive: true });
+    $("#oCard").addEventListener("touchend", e => {
+      if (sx === null) return;
+      const dx = e.changedTouches[0].clientX - sx, dy = e.changedTouches[0].clientY - sy;
+      if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy)) dx < 0 ? next() : prev();
+      sx = null;
+    });
     $("#viewAll").onclick = () => {
       const all = $("#all").hidden;
       $("#all").hidden = !all; $("#one").hidden = all;

@@ -393,4 +393,13 @@ def api_bn(wid):
 
 if __name__ == "__main__":
     init_db()
-    app.run(host="127.0.0.1", port=5000, debug=False)
+    host = os.environ.get("VM_HOST", "127.0.0.1")   # run_phone.bat sets 0.0.0.0 for phones on the same Wi-Fi
+    if host == "0.0.0.0":
+        import socket
+        try:
+            s = socket.socket(socket.AF_INET, socket.SOCK_DGRAM)
+            s.connect(("10.255.255.255", 1))
+            print(f"\n  📱 ফোনে খোলো:  http://{s.getsockname()[0]}:5000   (একই Wi-Fi তে থাকতে হবে)\n", flush=True)
+        except OSError:
+            pass
+    app.run(host=host, port=5000, debug=False)

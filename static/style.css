@@ -112,4 +112,44 @@ h1{margin:.2em 0 .3em}h2{margin:.1em 0 .5em}
 .narrow{max-width:520px}
 .form label{display:block;margin:12px 0;font-weight:600}
 .form input{display:block;width:100%;padding:9px;margin-top:4px;border:1px solid var(--line);border-radius:9px;font:inherit}
-@media(max-width:760px){.hero,.grid2{grid-template-columns:1fr}.search{margin-left:0;width:100%}.search input{width:100%}.opts{grid-template-columns:1fr}.wronglist{columns:1}main{padding:14px}}
+.tabbar{display:none}
+.touch-hint{display:none}
+.search-page{display:none;gap:8px;margin-bottom:14px}
+.search-page input{flex:1;min-width:0;padding:11px 14px;border:1px solid var(--line);border-radius:12px;font:inherit;font-size:16px}
+@media(hover:none){.kbd-hint{display:none}.touch-hint{display:block}}
+@media(max-width:760px){
+  body{padding-bottom:70px}
+  .top{padding:10px 14px;gap:8px}
+  .top nav,.top .search{display:none}
+  .brand{font-size:1.05rem}.logo{width:30px;height:30px}
+  .tabbar{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:20;background:#fff;border-top:1px solid var(--line);
+    padding:6px 4px calc(6px + env(safe-area-inset-bottom));box-shadow:0 -4px 14px rgba(0,0,0,.05)}
+  .tabbar a{flex:1;display:flex;flex-direction:column;align-items:center;font-size:.72rem;color:var(--muted);font-weight:600;gap:1px}
+  .tabbar a span{font-size:1.25rem}
+  .search-page{display:flex}
+  main{padding:12px}
+  h1{font-size:1.35rem}h2{font-size:1.15rem}
+  .card{padding:14px}
+  .hero{grid-template-columns:1fr;padding:18px;border-radius:16px;gap:14px}
+  .hero h1{font-size:1.5rem}.sub{font-size:.95rem}
+  .stat{padding:10px}.stat b{font-size:1.3rem}
+  .grid2{grid-template-columns:1fr}
+  .levels{grid-template-columns:repeat(2,1fr)}
+  .setgrid{grid-template-columns:repeat(auto-fill,minmax(64px,1fr));gap:8px}
+  .head-row{gap:6px}.head-row>div{display:flex;width:100%;gap:6px}.head-row>div .btn{flex:1;text-align:center;margin:0;padding:9px 8px;font-size:.9rem}
+  .one{max-width:100%}
+  .flash{min-height:190px;padding:18px 12px}
+  .f-word b{font-size:1.8rem}.f-bn{font-size:1.35rem}
+  .one-nav{gap:10px}.one-nav .btn{flex:1;margin:0;text-align:center}
+  .quiz{margin:12px 0;padding:18px 14px}
+  .qprompt{font-size:1.45rem}
+  #qform{gap:6px}
+  #qin{min-width:0;font-size:16px;padding:12px}
+  #qform .btn{margin:0;padding:10px 14px}
+  .qbtns{display:flex;flex-direction:column-reverse;gap:6px}.qbtns .btn{margin:0;width:100%}
+  .opts{grid-template-columns:1fr}
+  .wronglist{columns:1}
+  .wordlist{grid-template-columns:1fr}
+  .score{font-size:2rem}
+  footer{padding:16px 10px 10px}
+}

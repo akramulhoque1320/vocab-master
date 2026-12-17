@@ -2,6 +2,7 @@
 {% block title %}Search{% endblock %}
 {% block body %}
 <h1>🔎 {{ q or 'শব্দ খোঁজো' }}</h1>
+<form class="search-page" action="{{ url_for('search') }}"><input name="q" value="{{ q or '' }}" placeholder="English বা বাংলা শব্দ লেখো…" autofocus><button class="btn primary">খোঁজো</button></form>
 {% if q and not rows %}<p class="muted">কিছু পাওয়া যায়নি।</p>{% endif %}
 <div class="results">
 {% for w in rows %}
