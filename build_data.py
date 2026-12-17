@@ -99,9 +99,24 @@ wedding ceiling clothing housing funding spelling shopping parking swimming cook
 understanding setting marketing engineering teaching hearing warning recording offering drawing
 crossing landing planning morning evening nothing something anything everything left news thanks
 series species physics economics politics mathematics clothes glasses goods headquarters savings
-earnings surroundings outskirts data media police people children""".split())
+earnings surroundings outskirts data media police people""".split())
 BLOCK |= set("""john la ii iii iv re non anti pro hi wow mr mrs ms dr st jr inc vs etc tv uk
-china trump james david michael paul peter george smith jane mary chris tom bob joe ben sam""".split())
+china trump james david michael paul peter george smith jane mary chris tom bob joe ben sam
+ll don em ve ma pa mm id el en ft min mac sub ex mike henry martin harry lee frank matt jimmy nick
+max jack miller ford jersey brazil japan google twitter amazon android christ bible kinda dude
+bullshit gay sexy rape suck racist berlin jay mo oxford anna km cd jean cant carter""".split())
+IRREGULAR = set("""done taken heard held gone built spent kept sold paid known given seen written broken
+chosen grown drawn thrown fallen understood laid lost told felt met brought bought caught taught fought
+won ran began begun came became went saw took gave ate driven drove rose wore wrote spoke broke flew hid
+hidden struck stuck led fed fled meant sent lent bent dealt slept sought sang sung swam stole stolen
+forgot forgotten froze frozen shook shaken woke woken""".split())
+BLOCK |= {"men", "women"}
+ADJ_KEEP = set("""interesting interested boring bored exciting excited amazing amazed surprised surprising
+tired tiring married worried pleased limited advanced experienced qualified related skilled detailed
+complicated confused confusing scared frightened embarrassed satisfied disappointed annoyed relaxed
+relaxing shocked shocking crowded talented balanced dedicated sophisticated educated organised
+organized concerned determined increasing existing following leading missing remaining
+outstanding""".split())
 
 
 def first_pos(w):
@@ -118,6 +133,11 @@ def lemmatize(w):
     if w in KEEP:
         return w
     fp = first_pos(w)
+    # -ing / -ed forms: use the verb base when the base is about as common (trying -> try, decided -> decide)
+    if (w.endswith("ing") or w.endswith("ed") or w in IRREGULAR) and w not in ADJ_KEEP:
+        for m in wn._morphy(w, wn.VERB):
+            if m != w and len(m) > 1 and is_lemma(m):
+                return m
     if fp not in ("a", "s"):
         for pos in (wn.VERB, wn.NOUN):
             for m in wn._morphy(w, pos):      # all base-form candidates (years -> year)
@@ -167,6 +187,8 @@ def main():
         if not (w.isalpha() and w.isascii() and len(w) > 1) or w in BLOCK:
             continue
         lem = lemmatize(w)
+        if lem and lem != w:            # workings -> working -> work
+            lem = lemmatize(lem) or lem
         if not lem or len(lem) < 2 or lem in seen or lem in BLOCK:
             continue
         seen.add(lem)
