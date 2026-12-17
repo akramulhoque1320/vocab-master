@@ -90,6 +90,15 @@ const VM = (() => {
       if (w.bn) return { w, type: "bn2en", prompt: w.bn };
       return { w, type: "def2en", prompt: w.def || w.word };
     };
+    if (cfg.mode === "meaning") {
+      // Part 1: English word -> write Bangla.  Part 2: Bangla -> write English.
+      const p1 = [], p2 = [];
+      for (const w of cfg.words) {
+        if (w.bn) { p1.push({ w, type: "en2bn", prompt: w.word, part: 1 }); p2.push({ w, type: "bn2en", prompt: w.bn, part: 2 }); }
+        else p1.push({ w, type: "def2en", prompt: w.def || w.word, part: 1 });
+      }
+      return shuffle(p1).concat(shuffle(p2));
+    }
     for (const w of cfg.words) {
       if (cfg.mode === "synonym") { const q = synQ(w); if (q) qs.push(q); }
       else if (cfg.mode === "exam") { const q = Math.random() < 0.3 ? synQ(w) : null; qs.push(q || meanQ(w)); }
@@ -133,8 +142,8 @@ const VM = (() => {
       const t = cur.type;
       $("#qprompt").innerHTML = t === "syn"
         ? `<span class="tag">Synonym</span> <b>${esc(cur.prompt)}</b> <button class="say" data-say="${esc(cur.prompt)}">🔊</button><div class="q-sub">এর মতো একই অর্থের শব্দ কোনটা?</div>`
-        : t === "en2bn" ? `<span class="tag">EN → বাংলা</span> <b>${esc(cur.prompt)}</b> <button class="say" data-say="${esc(cur.prompt)}">🔊</button>`
-        : t === "bn2en" ? `<span class="tag">বাংলা → EN</span> <b class="bnq">${esc(cur.prompt)}</b>`
+        : t === "en2bn" ? `<span class="tag">${cur.part ? "Part 1 · " : ""}English → বাংলা</span> <b>${esc(cur.prompt)}</b> <button class="say" data-say="${esc(cur.prompt)}">🔊</button>`
+        : t === "bn2en" ? `${cur.part === 2 && !(qs[i - 1] && qs[i - 1].part === 2) ? `<div class="part-banner">✔ Part 1 শেষ! এবার Part 2: বাংলা দেখে English লেখো</div>` : ""}<span class="tag">${cur.part ? "Part 2 · " : ""}বাংলা → English</span> <b class="bnq">${esc(cur.prompt)}</b>`
         : `<span class="tag">Definition → EN</span> <span class="defq">${esc(cur.prompt)}</span>`;
       $("#qhint").textContent = t === "en2bn" ? "বাংলা অর্থ লেখো (বাংলা কিবোর্ড লাগবে)" : t === "syn" ? "" : `ইংরেজি শব্দটা লেখো · প্রথম অক্ষর: ${cur.w.word[0]}…`;
       if (t === "syn") {
@@ -199,7 +208,10 @@ const VM = (() => {
       box.hidden = true;
       const done = $("#qdone"); done.hidden = false;
       $("#qbar").style.width = "100%";
-      const results = [...firstTry.values()];
+      // one result per word: correct only if every question about it was right first time
+      const agg = new Map();
+      for (const r of firstTry.values()) agg.set(r.id, (agg.get(r.id) ?? true) && r.ok);
+      const results = [...agg].map(([id, ok]) => ({ id, ok }));
       const pct = Math.round(ok / total * 100);
       let res = {};
       try {
