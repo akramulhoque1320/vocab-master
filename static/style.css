@@ -70,20 +70,21 @@ h1{margin:.2em 0 .3em}h2{margin:.1em 0 .5em}
 .def{color:#33414e;font-size:.93rem}.ex{color:var(--muted);font-style:italic;font-size:.92rem;margin-top:4px}
 .syn{color:var(--teal);font-size:.9rem;margin-top:4px}
 .center{text-align:center}
-.one{max-width:680px;margin:10px auto}
+.one{max-width:480px;margin:6px auto}
 .one-top{display:flex;justify-content:space-between;align-items:center;font-weight:700;color:var(--muted)}
 .hidebn{font-weight:400;font-size:.9rem;cursor:pointer}
-.flash{text-align:center;padding:40px 30px;margin-top:14px;min-height:320px;display:flex;flex-direction:column;justify-content:center;gap:10px}
+.flash{text-align:center;padding:22px 18px;margin-top:10px;min-height:200px;display:flex;flex-direction:column;justify-content:center;gap:6px}
 .flash.pop{animation:pop .25s ease}
 @keyframes pop{from{transform:scale(.97);opacity:.4}to{transform:none;opacity:1}}
-.f-word b{font-size:3rem;letter-spacing:.5px}
-.say.big{font-size:1.4rem;padding:6px 12px;vertical-align:middle}
-.f-bn{font-size:2.1rem;font-weight:700;color:#7a3dbd;cursor:pointer;transition:filter .2s}
+.f-word b{font-size:2rem;letter-spacing:.3px}
+.say.big{font-size:1.05rem;padding:4px 9px;vertical-align:middle}
+.f-bn{font-size:1.45rem;font-weight:700;color:#7a3dbd;cursor:pointer;transition:filter .2s}
 .f-bn.blur{filter:blur(10px)}
-.f-def{color:#33414e;font-size:1.05rem}
-.f-ex{color:var(--muted);font-style:italic}
-.f-syn{color:var(--teal);font-weight:600}
-.one-nav{display:flex;justify-content:space-between;margin:16px 0 6px}
+.f-def{color:#33414e;font-size:.92rem}
+.f-ex{color:var(--muted);font-style:italic;font-size:.88rem}
+.f-syn{color:var(--teal);font-weight:600;font-size:.9rem}
+.one-nav{display:flex;justify-content:space-between;margin:10px 0 4px}
+.one-nav .btn.big{padding:10px 20px;font-size:1rem}
 .qmeta{font-weight:700;color:var(--muted)}
 .quiz{max-width:640px;margin:20px auto;text-align:center;padding:30px}
 .qprompt{font-size:1.9rem;margin-bottom:6px}.qprompt .tag{vertical-align:middle;font-size:.8rem}
