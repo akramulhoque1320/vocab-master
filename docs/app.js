@@ -43,9 +43,14 @@
   let wordSerial = null;
   async function loadIndex() {
     if (INDEX) return;
-    INDEX = await (await fetch("data/index.json")).json();
+    const [ix, awl] = await Promise.all([fetch("data/index.json").then(r => r.json()), fetch("data/awl.json").then(r => r.json()).catch(() => ({}))]);
+    INDEX = ix; AWL = awl;
     wordSerial = new Map(INDEX.map((w, i) => [w[0], i + 1]));
   }
+  // Academic Word List (Coxhead 2000): word -> sublist 1..10
+  let AWL = {};
+  const awlSerials = k => Object.keys(AWL).filter(w => !k || AWL[w] === k).map(w => wordSerial.get(w)).filter(Boolean).sort((a, b) => a - b);
+  const awlTag = w => w.awl ? `<span class="tag awl" title="Academic Word List, sublist ${w.awl}">AWL ${w.awl}</span>` : "";
   async function chunk(k) {
     if (!chunks[k]) chunks[k] = fetch(`data/c${String(k).padStart(2, "0")}.json`).then(r => r.json());
     return chunks[k];
@@ -54,7 +59,7 @@
     const c = await chunk(Math.floor((serial - 1) / CHUNK));
     const r = c[(serial - 1) % CHUNK];
     return { id: serial, serial, word: r[0], pos: r[1], bn: bnCache[r[0]] || r[2], def: r[3], example: r[4], syn: r[5] || [],
-      level: levelOf(serial) };
+      level: levelOf(serial), awl: AWL[r[0]] || 0 };
   }
   const words = serials => Promise.all(serials.map(word));
   const totalSets = () => Math.ceil(INDEX.length / SET_SIZE);
@@ -249,6 +254,7 @@
       const got = Object.entries(pr.progress).filter(([w, x]) => x.l && (s => s >= lo && s <= hi)(wordSerial.get(w))).length;
       return { code, name, tot, got };
     });
+    const awlWords = Object.keys(AWL), awlTot = awlWords.length, awlGot = awlWords.filter(w => pr.progress[w] && pr.progress[w].l).length;
     const h = new Date().getHours();
     const greet = h < 5 ? "Burning the midnight oil" : h < 12 ? "Good morning" : h < 17 ? "Good afternoon" : h < 21 ? "Good evening" : "Good night";
     const todayPct = Math.min(100, p.today_learned / p.per_day * 100);
@@ -291,7 +297,7 @@
     <section class="grid3">
       <div class="card wotd">
         <h2>✨ Word of the Day</h2>
-        <div class="wotd-word"><b>${esc(wotd.word)}</b> <button class="say" data-say="${esc(wotd.word)}">🔊</button> <i class="pos">${wotd.pos || ""}</i> <span class="tag">${wotd.level}</span></div>
+        <div class="wotd-word"><b>${esc(wotd.word)}</b> <button class="say" data-say="${esc(wotd.word)}">🔊</button> <i class="pos">${wotd.pos || ""}</i> <span class="tag">${wotd.level}</span> ${awlTag(wotd)}</div>
         <div class="bn" id="wotdBn">${esc(wotd.bn || "…")}</div>
         ${wotd.def ? `<p class="def">${esc(wotd.def)}</p>` : ""}
         ${wotd.example ? `<p class="ex">“${esc(wotd.example)}”</p>` : ""}
@@ -321,6 +327,13 @@
         <li><b>Test 2</b> — synonyms of the words you got right</li>
         <li><b>Review</b> — words come back after 1, 3, 7, 14 and 30 days</li></ol></div>
     </section>
+
+    <section class="card"><h2>🎯 IELTS Practice</h2><div class="practice">
+      <a class="pt" href="#/academic"><span class="pi">🎓</span><b>Academic Word List</b><small>${awlGot} / ${awlTot} learned · the words IELTS Reading & Writing use most</small><div class="bar"><i data-w="${awlGot / Math.max(awlTot, 1) * 100}"></i></div></a>
+      <a class="pt" href="#/listen"><span class="pi">🎧</span><b>Listening spelling</b><small>Hear a word, type it. One wrong letter loses the mark in IELTS Listening.</small></a>
+      <a class="pt" href="#/review"><span class="pi">🔁</span><b>Spaced review</b><small>${due ? `${due} words are due now` : "Nothing due right now"}</small></a>
+      <a class="pt" href="#/exam"><span class="pi">📝</span><b>Weekly exam</b><small>${weekCount} words learned this week</small></a>
+    </div></section>
 
     <section class="card"><h2>🏆 Leaderboard ${myRank ? `<small class="muted">· you are #${myRank} of ${b.length}</small>` : ""}</h2>
       <table class="mini"><tr><th>#</th><th>Name</th><th>Level</th><th>Words</th><th>XP</th></tr>
@@ -367,7 +380,7 @@
       <div class="bar"><i id="oBar"></i></div>
       <div class="flash card" id="oCard">
         <div class="f-word"><b id="oWord"></b> <button class="say big" id="oSay">🔊</button></div>
-        <div class="f-meta"><i id="oPosTag" class="pos"></i></div>
+        <div class="f-meta"><i id="oPosTag" class="pos"></i> <span id="oAwl"></span></div>
         <div class="f-bn" id="oBn"></div><div class="f-def" id="oDef"></div><div class="f-ex" id="oEx"></div><div class="f-syn" id="oSyn"></div>
       </div>
       <div class="one-nav"><button class="btn" id="oPrev">← আগেরটা</button><button class="btn primary big" id="oNext">পরেরটা →</button></div>
@@ -376,7 +389,7 @@
       <div id="oDone" class="center" hidden><h2>🎉 ${ws.length}টা শব্দ দেখা শেষ!</h2><a class="btn" href="" id="oAgain">আবার দেখো</a>${btn(`#/test/${n}`, "মুখস্থ হয়েছে → Test 1", 1, "big")}</div>
     </div>
     <div id="all" hidden><div class="wordlist">${ws.map((w, i) => `<div class="wcard"><div class="wtop"><span class="num">${i + 1}</span><b class="en">${esc(w.word)}</b>
-      <button class="say" data-say="${esc(w.word)}">🔊</button>${w.pos ? `<i class="pos">${w.pos}</i>` : ""}</div>
+      <button class="say" data-say="${esc(w.word)}">🔊</button>${w.pos ? `<i class="pos">${w.pos}</i>` : ""}${awlTag(w)}</div>
       <div class="bn" data-bn="${i}">${esc(w.bn || "…")}</div>${w.def ? `<div class="def">${esc(w.def)}</div>` : ""}
       ${w.example ? `<div class="ex">“${esc(w.example)}”</div>` : ""}${w.syn.length ? `<div class="syn">≈ ${esc(w.syn.join(", "))}</div>` : ""}</div>`).join("")}</div>
       <div class="center">${btn(`#/test/${n}`, "মুখস্থ হয়েছে → Test 1", 1, "big")}</div></div>`;
@@ -387,7 +400,7 @@
       $("#oDone").hidden = true; $("#oCard").hidden = false;
       $("#oPos").textContent = `${i + 1}/${ws.length}`;
       $("#oBar").style.width = ((i + 1) / ws.length * 100) + "%";
-      $("#oWord").textContent = w.word; set("#oPosTag", w.pos);
+      $("#oWord").textContent = w.word; set("#oPosTag", w.pos); $("#oAwl").innerHTML = awlTag(w);
       const bn = $("#oBn"); bn.textContent = w.bn || "অর্থ আনা হচ্ছে…"; bn.classList.toggle("blur", $("#oHide").checked);
       set("#oDef", w.def); set("#oEx", w.example ? `“${w.example}”` : ""); set("#oSyn", w.syn.length ? "Synonyms: " + w.syn.join(", ") : "");
       $("#oPrev").disabled = i === 0;
@@ -449,6 +462,7 @@
     const qs = [];
     for (const w of ws) {
       if (mode === "synonym") { const q = synQ(w); if (q) qs.push(q); }
+      else if (mode === "listen") qs.push({ w, type: "listen", prompt: w.word });
       else if (mode === "exam") qs.push((Math.random() < 0.3 && synQ(w)) || meanQ(w));
       else qs.push(meanQ(w));
     }
@@ -462,6 +476,14 @@
       ws = await words(setSerials(n));
       title = mode === "meaning" ? `Set ${n} · Test 1 — অর্থ লেখো` : `Set ${n} · Test 2 — Synonym`;
     } else if (mode === "review") { ws = await words(dueSerials()); title = "Review — ভুলে যাওয়ার আগে"; }
+    else if (mode === "awl") {
+      if (!(n >= 1 && n <= 10)) { location.hash = "#/academic"; return; }
+      ws = shuffle(await words(awlSerials(n))).slice(0, 20); title = `Academic Words · Sublist ${n} Test`;
+    } else if (mode === "listen") {
+      const known = Object.keys(me().progress).map(w => wordSerial.get(w)).filter(Boolean);
+      const pool = known.length >= 10 ? known : setSerials(Math.max(1, nextSet() - 1)).concat(setSerials(nextSet()));
+      ws = await words(shuffle(pool).slice(0, 20)); title = "🎧 Listening Spelling Test";
+    }
     else { n = n || plan().week; ws = shuffle(await words(weekWordSerials(n))).slice(0, 100); title = `Week ${n} Exam`; }
     app().innerHTML = `
     <div class="head-row"><h1>${title}</h1><div class="qmeta"><span id="qpos"></span> · ✔ <span id="qok">0</span> · ✘ <span id="qbad">0</span></div></div>
@@ -472,7 +494,7 @@
       <div class="qbtns"><button id="qright" class="btn ghost" hidden>আমি ঠিকই লিখেছিলাম ✔</button><button id="qnext" class="btn primary" hidden>পরেরটা → (Enter)</button></div></div>
     <div id="qdone" class="card done" hidden><h2 id="dtitle"></h2><p id="dscore" class="score"></p><div id="dwrong"></div><div id="dbtns" class="qbtns"></div></div>`;
     const missing = ws.filter(w => !w.bn);
-    if (missing.length && mode !== "synonym") {
+    if (missing.length && mode !== "synonym" && mode !== "listen") {
       $("#qprompt").textContent = `বাংলা অর্থ আনা হচ্ছে… (${missing.length})`;
       for (const w of missing) await translate(w);
     }
@@ -496,6 +518,7 @@
       $("#qprompt").innerHTML = t === "syn"
         ? `<span class="tag">Synonym</span> <b>${esc(cur.prompt)}</b> <button class="say" data-say="${esc(cur.prompt)}">🔊</button><div class="q-sub">এর মতো একই অর্থের শব্দ কোনটা?</div>`
         : t === "en2bn" ? `${cur.part === 2 && !(qs[i - 1] && qs[i - 1].part === 2) ? `<div class="part-banner">✔ Part 1 শেষ! এবার Part 2: English দেখে বাংলা লেখো</div>` : ""}<span class="tag">${cur.part ? `Part ${cur.part} · ` : ""}English → বাংলা</span> <b>${esc(cur.prompt)}</b> <button class="say" data-say="${esc(cur.prompt)}">🔊</button>`
+        : t === "listen" ? `<span class="tag">Listen → write</span> <button type="button" class="say listen-btn" data-say="${esc(cur.prompt)}">🔊</button><div class="q-sub">Type the word you hear. In IELTS Listening a spelling mistake = wrong answer.</div>`
         : t === "bn2en" ? `<span class="tag">${cur.part ? `Part ${cur.part} · ` : ""}বাংলা → English</span> <b class="bnq">${esc(cur.prompt)}</b>`
         : `<span class="tag">Definition → English</span> <span class="defq">${esc(cur.prompt)}</span>`;
       $("#qhint").textContent = t === "en2bn" ? "বাংলা অর্থ লেখো (বাংলা কিবোর্ড লাগবে)" : "";
@@ -505,6 +528,7 @@
       } else {
         form.hidden = false; opts.hidden = true; inp.value = ""; inp.readOnly = false; subB.textContent = "Submit";
         inp.placeholder = t === "en2bn" ? "বাংলায় লেখো…" : "type in English…"; inp.focus({ preventScroll: true });
+        if (t === "listen") setTimeout(() => speak(cur.w.word), 250);
       }
     }
     function grade(good, given) {
@@ -527,7 +551,7 @@
       e.preventDefault();
       if (answered) return next();
       const v = inp.value; if (!v.trim()) return;
-      grade(cur.type === "en2bn" ? checkBn(v, cur.w.bn) : checkEn(v, cur.w.word), v);
+      grade(cur.type === "en2bn" ? checkBn(v, cur.w.bn) : cur.type === "listen" ? normEn(v) === normEn(cur.w.word) : checkEn(v, cur.w.word), v);
     };
     opts.onclick = e => {
       const b = e.target.closest(".opt"); if (!b || answered) return;
@@ -561,10 +585,39 @@
       $("#dbtns").innerHTML = mode === "meaning"
         ? (passed ? btn(`#/syn/${n}`, "Test 2: Synonym →", 1) + btn(`#/learn/${n + 1}`, `Set ${n + 1}`)
           : btn(`#/learn/${n}`, "আবার পড়ো") + btn(`#/test/${n}?r=${Date.now()}`, "আবার Test 1", 1) + `<p class="muted">পরের সেটে যেতে ${PASS}% লাগবে (${Math.ceil(total * PASS / 100)}/${total})।</p>`)
-        : mode === "synonym" ? btn(`#/learn/${n + 1}`, `পরের সেট: Set ${n + 1} →`, 1) + btn("#/", "Dashboard") : btn("#/", "Dashboard", 1);
+        : mode === "synonym" ? btn(`#/learn/${n + 1}`, `পরের সেট: Set ${n + 1} →`, 1) + btn("#/", "Dashboard")
+        : mode === "awl" ? btn(`#/awl/${n}?r=${Date.now()}`, "Another test", 1) + btn(`#/academic/${n}`, `Sublist ${n} words`) + (n < 10 ? btn(`#/academic/${n + 1}`, `Sublist ${n + 1} →`) : "")
+        : mode === "listen" ? btn(`#/listen?r=${Date.now()}`, "Another 20 words", 1) + btn("#/", "Dashboard")
+        : btn("#/", "Dashboard", 1);
       if (passed) confetti();
     }
     show();
+  }
+
+  // ---------------- Academic Word List
+  async function pageAcademic(k) {
+    const pr = me().progress, known = w => pr[w] && pr[w].l;
+    if (!(k >= 1 && k <= 10)) {
+      const subs = Array.from({ length: 10 }, (_, i) => { const ws = Object.keys(AWL).filter(w => AWL[w] === i + 1); return { k: i + 1, tot: ws.length, got: ws.filter(known).length }; });
+      const got = subs.reduce((a, s) => a + s.got, 0), tot = subs.reduce((a, s) => a + s.tot, 0);
+      app().innerHTML = `<section class="card"><h1>🎓 Academic Word List</h1>
+        <p>The <b>AWL</b> (Coxhead, 2000) is the set of word families that appear most often in university texts, which is exactly the kind of text IELTS Academic Reading uses. Using these words correctly in Writing Task 1 and 2 also raises your <i>Lexical Resource</i> score.</p>
+        <div class="bar big"><i data-w="${got / Math.max(tot, 1) * 100}"></i></div>
+        <p class="muted"><b data-count="${got}">0</b> / ${tot} AWL words learned · Sublist 1 = most frequent, Sublist 10 = least</p>
+        <div class="hero-btns">${btn("#/listen", "🎧 Listening spelling test")}</div></section>
+        <div class="levels">${subs.map(s => `<a class="lv" href="#/academic/${s.k}"><b>Sublist ${s.k}</b><span>${s.tot} words</span><div class="bar"><i data-w="${s.got / Math.max(s.tot, 1) * 100}"></i></div><small>${s.got} / ${s.tot} learned</small></a>`).join("")}</div>`;
+      countUp(app()); return;
+    }
+    const ws = await words(awlSerials(k));
+    app().innerHTML = `<div class="head-row"><h1>🎓 AWL Sublist ${k} <small class="muted">· ${ws.length} words</small></h1>
+      <div>${btn("#/academic", "← All sublists")} ${btn(`#/awl/${k}`, "Take a 20-word test →", 1)}</div></div>
+      <p class="muted">Tap 🔊 to hear a word, tap the word to open its page. ✔ = already learned.</p>
+      <div class="wordlist">${ws.map((w, i) => `<div class="wcard"><div class="wtop"><span class="num">${known(w.word) ? "✔" : i + 1}</span><a class="en" href="#/word/${w.serial}"><b>${esc(w.word)}</b></a>
+        <button class="say" data-say="${esc(w.word)}">🔊</button>${w.pos ? `<i class="pos">${w.pos}</i>` : ""}<span class="tag">${w.level}</span></div>
+        <div class="bn" data-bn="${i}">${esc(w.bn || "…")}</div>${w.def ? `<div class="def">${esc(w.def)}</div>` : ""}
+        ${w.syn.length ? `<div class="syn">≈ ${esc(w.syn.slice(0, 5).join(", "))}</div>` : ""}</div>`).join("")}</div>
+      <div class="center">${btn(`#/awl/${k}`, "Take a 20-word test →", 1, "big")}</div>`;
+    for (const [i, w] of ws.entries()) if (!w.bn) { await translate(w); const e = $(`[data-bn="${i}"]`); if (!e) return; e.textContent = w.bn || "—"; }
   }
 
   function pageTop(by = "xp") {
@@ -613,7 +666,7 @@
     if (!w.bn) await translate(w);
     app().innerHTML = `<div class="card wordpage">
       <h1>${esc(w.word)} <button class="say" data-say="${esc(w.word)}">🔊</button> <i class="pos">${w.pos}</i></h1>
-      <p><span class="tag">${w.level}</span> শব্দ #${serial} · <a href="#/learn/${setNo}">Set ${setNo}</a></p>
+      <p><span class="tag">${w.level}</span> ${awlTag(w)} শব্দ #${serial} · <a href="#/learn/${setNo}">Set ${setNo}</a></p>
       <div class="bn big">${esc(w.bn || "—")}</div>
       ${w.def ? `<p class="def">${esc(w.def)}</p>` : ""}${w.example ? `<p class="ex">“${esc(w.example)}”</p>` : ""}
       ${w.syn.length ? `<p class="syn">Synonyms: ${esc(w.syn.join(", "))}</p>` : ""}
@@ -680,6 +733,9 @@
       else if (page === "review") await pageQuiz("review", 0);
       else if (page === "exam") await pageQuiz("exam", +arg || 0);
       else if (page === "top") pageTop(arg);
+      else if (page === "academic") await pageAcademic(+arg);
+      else if (page === "awl") await pageQuiz("awl", +arg);
+      else if (page === "listen") await pageQuiz("listen", 0);
       else if (page === "search") await pageSearch(decodeURIComponent(arg || ""));
       else if (page === "word") await pageWord(+arg);
       else if (page === "settings") pageSettings();
