@@ -30,6 +30,7 @@
   <a href="{{ url_for('search') }}"><span>🔎</span>Search</a>
 </nav>
 <footer>Vocab Master · প্রতিদিন একটু করে, প্রতি সপ্তাহে একটা পরীক্ষা 💪</footer>
+<script src="{{ url_for('static', filename='bn-phonetic.js') }}"></script>
 <script src="{{ url_for('static', filename='app.js') }}"></script>
 {% block scripts %}{% endblock %}
 </body>

@@ -130,6 +130,14 @@ const VM = (() => {
       return b && (a === b || (a.length >= 2 && b.length >= 2 && (b.includes(a) && a.length >= b.length * 0.6 || a.includes(b))));
     });
   }
+  // Bangla answers may be typed with English letters (bari -> বাড়ি); graded a little loosely
+  function checkBnTyped(raw, bn) {
+    if (!/[a-z]/i.test(raw) || !window.bnPhonetic) return checkBn(raw, bn);
+    const conv = window.bnPhonetic(raw);
+    if (checkBn(conv, bn)) return true;
+    const L = window.bnPhonetic.loose, y = L(normBn(conv));
+    return !!y && alts(bn).some(m => { const x = L(normBn(m)); return x && (x === y || (y.length >= 2 && ((x.includes(y) && y.length >= x.length * 0.6) || y.includes(x)))); });
+  }
   function checkEn(input, word) {
     const a = normEn(input), b = normEn(word);
     if (!a) return false;
@@ -207,13 +215,17 @@ const VM = (() => {
         : t === "en2bn" ? `${cur.part === 2 && !(qs[i - 1] && qs[i - 1].part === 2) ? `<div class="part-banner">✔ Part 1 শেষ! এবার Part 2: English দেখে বাংলা লেখো</div>` : ""}<span class="tag">${cur.part ? `Part ${cur.part} · ` : ""}English → বাংলা</span> <b>${esc(cur.prompt)}</b> <button class="say" data-say="${esc(cur.prompt)}">🔊</button>`
         : t === "bn2en" ? `<span class="tag">${cur.part ? `Part ${cur.part} · ` : ""}বাংলা → English</span> <b class="bnq">${esc(cur.prompt)}</b>`
         : `<span class="tag">Definition → EN</span> <span class="defq">${esc(cur.prompt)}</span>`;
-      $("#qhint").textContent = t === "en2bn" ? "বাংলা অর্থ লেখো (বাংলা কিবোর্ড লাগবে)" : "";
+      $("#qhint").textContent = t === "en2bn" ? "বাংলা অর্থ লেখো · English অক্ষরে লিখলেই বাংলা হবে (bari → বাড়ি), কিবোর্ড বদলাতে হবে না" : "";
       if (t === "syn") {
         form.hidden = true; opts.hidden = false;
         opts.innerHTML = cur.opts.map((o, k) => `<button class="opt" data-o="${esc(o)}"><kbd>${k + 1}</kbd> ${esc(o)}</button>`).join("");
       } else {
         form.hidden = false; opts.hidden = true; inp.value = ""; inp.readOnly = false; subB.textContent = "Submit";
         inp.placeholder = t === "en2bn" ? "বাংলায় লেখো…" : "type in English…";
+        const bnMode = t === "en2bn", prev = $("#bnPrev");
+        inp.lang = bnMode ? "bn" : "en"; inp.setAttribute("inputmode", "text");
+        if (prev) { prev.hidden = !bnMode; prev.textContent = "বাংলা এখানে দেখাবে"; prev.classList.remove("has"); }
+        if (bnMode) inp.placeholder = "English অক্ষরে লেখো: bari, shundor…";
         inp.focus({ preventScroll: true });
       }
     }
@@ -238,12 +250,18 @@ const VM = (() => {
       if (cur.type !== "bn2en") speak(w.word);
     }
 
+    inp.addEventListener("input", () => {
+      const prev = $("#bnPrev");
+      if (!prev || !cur || cur.type !== "en2bn" || answered) return;
+      const v = inp.value, b = /[a-z]/i.test(v) && window.bnPhonetic ? window.bnPhonetic(v) : v;
+      prev.textContent = b.trim() ? b : "বাংলা এখানে দেখাবে"; prev.classList.toggle("has", !!b.trim());
+    });
     form.onsubmit = e => {
       e.preventDefault();
       if (answered) return next();
       const v = inp.value;
       if (!v.trim()) return;
-      const good = cur.type === "en2bn" ? checkBn(v, cur.w.bn) : checkEn(v, cur.w.word);
+      const good = cur.type === "en2bn" ? checkBnTyped(v, cur.w.bn) : checkEn(v, cur.w.word);
       grade(good, v);
     };
     opts.onclick = e => {

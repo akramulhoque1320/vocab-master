@@ -188,3 +188,7 @@ img,table,canvas{max-width:100%}
   .tabs::-webkit-scrollbar{display:none}.tabs a{flex:0 0 auto}
   .hero{overflow:hidden}
 }
+/* phonetic Bangla typing: live preview above the answer box */
+.bn-prev{min-height:1.9em;margin:14px 0 -8px;padding:4px 12px;border:1.5px dashed var(--line,#e3e9e7);border-radius:8px;font-family:"Hind Siliguri","Noto Sans Bengali",sans-serif;font-size:1.5rem;font-weight:600;color:var(--muted,#888);text-align:left;line-height:1.4}
+.bn-prev.has{color:var(--plum,#7a3dbd);border-color:var(--plum,#7a3dbd);background:color-mix(in srgb,var(--plum,#7a3dbd) 6%,transparent)}
+#qform{flex-wrap:wrap}#qform .bn-prev{flex:0 0 100%;order:-1;margin:0 0 2px}
