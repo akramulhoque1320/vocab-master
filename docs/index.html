@@ -12,30 +12,36 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <title>Vocab Master · IELTS</title>
 <meta name="description" content="IELTS vocabulary trainer: 20,000 words A1 → Pro with Bangla meaning, typed tests, synonym tests, spaced review, weekly exams and a leaderboard.">
-<meta name="theme-color" content="#0c8a6a">
+<meta name="theme-color" content="#faf7f0">
+<script>try{var t=localStorage.getItem("vm.theme");if(!t&&matchMedia("(prefers-color-scheme: dark)").matches)t="dark";document.documentElement.dataset.theme=t||"light"}catch(e){}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,700;0,9..144,800;1,9..144,500&family=Inter:wght@400;500;600;700&family=Hind+Siliguri:wght@500;600&display=swap">
 <link rel="preload" href="data/index.json" as="fetch" crossorigin>
 <link rel="preload" href="data/awl.json" as="fetch" crossorigin>
 <link rel="preload" href="app.js" as="script">
 <style>
 /* shown instantly, before style.css and the word list arrive */
-body{margin:0;background:#f4f7f6;font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans Bengali",sans-serif}
+body{margin:0;background:#faf7f0;color:#14213d;font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans Bengali",sans-serif}
 #boot{max-width:1060px;margin:0 auto;padding:20px 16px}
-#boot .b-hero{height:220px;border-radius:20px;background:linear-gradient(135deg,#0c8a6a,#14b38a 55%,#ff9f6b);position:relative;overflow:hidden;display:flex;align-items:center;justify-content:center;flex-direction:column;color:#fff;gap:12px}
-#boot .b-logo{width:64px;height:64px;border-radius:18px;background:rgba(255,255,255,.2);display:grid;place-items:center;font:800 2rem system-ui;animation:bPulse 1.2s ease-in-out infinite}
-#boot .b-name{font:700 1.15rem system-ui;letter-spacing:.3px}
-#boot .b-dots i{display:inline-block;width:8px;height:8px;margin:0 3px;border-radius:50%;background:#fff;animation:bDot 1s infinite}
+#boot .b-hero{height:220px;border-radius:14px;background:#fffdf8;border:2px solid #14213d;box-shadow:5px 5px 0 #14213d;color:#14213d;position:relative;overflow:hidden;display:flex;align-items:center;justify-content:center;flex-direction:column;color:#fff;gap:12px}
+#boot .b-logo{width:64px;height:64px;border-radius:14px;background:#14213d;color:#faf7f0;box-shadow:3px 3px 0 #e85d3f;font-family:Georgia,serif!important;display:grid;place-items:center;font:800 2rem system-ui;animation:bPulse 1.2s ease-in-out infinite}
+#boot .b-name{font:800 1.3rem Georgia,serif;letter-spacing:.3px}
+#boot .b-dots i{display:inline-block;width:8px;height:8px;margin:0 3px;border-radius:50%;background:#e85d3f;animation:bDot 1s infinite}
 #boot .b-dots i:nth-child(2){animation-delay:.15s}#boot .b-dots i:nth-child(3){animation-delay:.3s}
 #boot .b-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px;margin-top:18px}
-#boot .b-card{height:150px;border-radius:14px;background:#fff;padding:18px;box-sizing:border-box}
+#boot .b-card{height:150px;border-radius:10px;background:#fffdf8;border:1.5px solid #14213d;box-shadow:3px 3px 0 #14213d;padding:18px;box-sizing:border-box}
 .sk{border-radius:8px;background:linear-gradient(90deg,#edf2f0 25%,#f7faf9 50%,#edf2f0 75%);background-size:200% 100%;animation:bShimmer 1.2s infinite;height:14px;margin:10px 0}
 .sk-title{height:22px;width:55%}.sk-line.short{width:40%}
-#boot .b-hero::after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 30%,rgba(255,255,255,.18) 50%,transparent 70%);background-size:200% 100%;animation:bShimmer 1.6s infinite}
+#boot .b-hero::after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 30%,rgba(255,224,102,.35) 50%,transparent 70%);background-size:200% 100%;animation:bShimmer 1.6s infinite}
 @keyframes bPulse{50%{transform:scale(1.08)}}
 @keyframes bDot{0%,100%{opacity:.3;transform:translateY(0)}50%{opacity:1;transform:translateY(-5px)}}
 @keyframes bShimmer{from{background-position:200% 0}to{background-position:-200% 0}}
 @media (prefers-reduced-motion:reduce){#boot *,.sk{animation:none!important}}
+[data-theme="dark"] body{background:#12161f;color:#f3efe4}
+[data-theme="dark"] #boot .b-hero,[data-theme="dark"] #boot .b-card{background:#1a2030;border-color:#f3efe4;box-shadow:5px 5px 0 #000;color:#f3efe4}
 </style>
 <link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="lexicon.css">
 </head>
 <body>
 <header class="top">
@@ -47,8 +53,10 @@ body{margin:0;background:#f4f7f6;font-family:system-ui,-apple-system,"Segoe UI",
     <a href="#/exam">Exam</a>
     <a href="#/academic">🎓 Academic</a>
     <a href="#/top">🏆 Leaderboard</a>
-    <a href="#/settings">⚙</a>
+    <a href="#/search" class="nav-search" aria-label="Search">🔎</a>
+    <a href="#/settings" aria-label="Settings">⚙</a>
   </nav>
+  <button class="theme-btn" id="themeBtn" type="button" aria-label="Light or dark theme">☾</button>
   <a class="me-chip" id="meChip" href="#/who" hidden></a>
   <form class="search" id="topSearch"><input name="q" placeholder="🔎 Search words (English / Bangla)"></form>
 </header>
