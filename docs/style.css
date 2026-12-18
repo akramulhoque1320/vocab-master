@@ -250,3 +250,7 @@ body{overscroll-behavior:none}
 .install-bar[hidden]{display:none!important}
 .install-bar b{flex:1;font-size:.9rem}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+/* content that arrives after the page is shown */
+.fade-in{animation:pageIn .35s ease-out}
+.wotd .wotd-word a{color:inherit}

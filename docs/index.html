@@ -13,6 +13,28 @@
 <title>Vocab Master · IELTS</title>
 <meta name="description" content="IELTS vocabulary trainer: 20,000 words A1 → Pro with Bangla meaning, typed tests, synonym tests, spaced review, weekly exams and a leaderboard.">
 <meta name="theme-color" content="#0c8a6a">
+<link rel="preload" href="data/index.json" as="fetch" crossorigin>
+<link rel="preload" href="data/awl.json" as="fetch" crossorigin>
+<link rel="preload" href="app.js" as="script">
+<style>
+/* shown instantly, before style.css and the word list arrive */
+body{margin:0;background:#f4f7f6;font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans Bengali",sans-serif}
+#boot{max-width:1060px;margin:0 auto;padding:20px 16px}
+#boot .b-hero{height:220px;border-radius:20px;background:linear-gradient(135deg,#0c8a6a,#14b38a 55%,#ff9f6b);position:relative;overflow:hidden;display:flex;align-items:center;justify-content:center;flex-direction:column;color:#fff;gap:12px}
+#boot .b-logo{width:64px;height:64px;border-radius:18px;background:rgba(255,255,255,.2);display:grid;place-items:center;font:800 2rem system-ui;animation:bPulse 1.2s ease-in-out infinite}
+#boot .b-name{font:700 1.15rem system-ui;letter-spacing:.3px}
+#boot .b-dots i{display:inline-block;width:8px;height:8px;margin:0 3px;border-radius:50%;background:#fff;animation:bDot 1s infinite}
+#boot .b-dots i:nth-child(2){animation-delay:.15s}#boot .b-dots i:nth-child(3){animation-delay:.3s}
+#boot .b-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px;margin-top:18px}
+#boot .b-card{height:150px;border-radius:14px;background:#fff;padding:18px;box-sizing:border-box}
+.sk{border-radius:8px;background:linear-gradient(90deg,#edf2f0 25%,#f7faf9 50%,#edf2f0 75%);background-size:200% 100%;animation:bShimmer 1.2s infinite;height:14px;margin:10px 0}
+.sk-title{height:22px;width:55%}.sk-line.short{width:40%}
+#boot .b-hero::after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 30%,rgba(255,255,255,.18) 50%,transparent 70%);background-size:200% 100%;animation:bShimmer 1.6s infinite}
+@keyframes bPulse{50%{transform:scale(1.08)}}
+@keyframes bDot{0%,100%{opacity:.3;transform:translateY(0)}50%{opacity:1;transform:translateY(-5px)}}
+@keyframes bShimmer{from{background-position:200% 0}to{background-position:-200% 0}}
+@media (prefers-reduced-motion:reduce){#boot *,.sk{animation:none!important}}
+</style>
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -30,7 +52,10 @@
   <a class="me-chip" id="meChip" href="#/who" hidden></a>
   <form class="search" id="topSearch"><input name="q" placeholder="🔎 Search words (English / Bangla)"></form>
 </header>
-<main id="app"><p class="muted center">Loading…</p></main>
+<main id="app"><div id="boot" aria-label="Loading">
+  <div class="b-hero"><div class="b-logo">V</div><div class="b-name">Vocab Master</div><div class="b-dots"><i></i><i></i><i></i></div></div>
+  <div class="b-row"><div class="b-card"><div class="sk sk-title"></div><div class="sk sk-line"></div><div class="sk sk-line short"></div></div><div class="b-card"><div class="sk sk-title"></div><div class="sk sk-line"></div><div class="sk sk-line short"></div></div><div class="b-card"><div class="sk sk-title"></div><div class="sk sk-line"></div><div class="sk sk-line short"></div></div></div>
+</div></main>
 <nav class="tabbar">
   <a href="#/"><span>🏠</span>Home</a>
   <a href="#/sets"><span>📶</span>Levels</a>
@@ -41,6 +66,6 @@
 </nav>
 <footer>Vocab Master · A little every day, one exam every week 💪<br>
 <small>Word data: wordfreq, WordNet (Princeton), Academic Word List (Coxhead, 2000). Progress is saved only in this browser.</small></footer>
-<script src="app.js"></script>
+<script src="app.js" defer></script>
 </body>
 </html>

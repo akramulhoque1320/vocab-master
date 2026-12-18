@@ -3,7 +3,7 @@
 (() => {
   "use strict";
   // ------------------------------------------------------------ constants
-  const SET_SIZE = 20, PASS = 95, CHUNK = 500;
+  const SET_SIZE = 20, PASS = 85, CHUNK = 500;
   const SRS = [1, 3, 7, 14, 30, 60];
   const LEVELS = [["A1", "Beginner", 1000], ["A2", "Elementary", 2500], ["B1", "Intermediate", 5000],
     ["B2", "Upper-Intermediate", 8000], ["C1", "Advanced", 11500], ["C2", "Pro", 15000], ["BONUS", "Extra", 20000]];
@@ -41,9 +41,11 @@
   let INDEX = null;               // [[word, bn], ...]; serial = position + 1
   const chunks = {};
   let wordSerial = null;
+  const indexP = fetch("data/index.json").then(r => r.json());   // start downloading straight away
+  const awlP = fetch("data/awl.json").then(r => r.json()).catch(() => ({}));
   async function loadIndex() {
     if (INDEX) return;
-    const [ix, awl] = await Promise.all([fetch("data/index.json").then(r => r.json()), fetch("data/awl.json").then(r => r.json()).catch(() => ({}))]);
+    const [ix, awl] = await Promise.all([indexP, awlP]);
     INDEX = ix; AWL = awl;
     wordSerial = new Map(INDEX.map((w, i) => [w[0], i + 1]));
   }
@@ -265,8 +267,7 @@
     const q = QUOTES[dayNum() % QUOTES.length];
     // word of the day: a word from the learner's current level, fixed for the day
     const [lo, hi] = levelRange(levelOf((nxt - 1) * SET_SIZE + 1));
-    const wotd = await word(lo + (dayNum() * 7919) % (Math.min(hi, INDEX.length) - lo + 1));
-    if (!wotd.bn) translate(wotd).then(t => { const e = $("#wotdBn"); if (e) e.textContent = t || "—"; });
+    const wotdSerial = lo + (dayNum() * 7919) % (Math.min(hi, INDEX.length) - lo + 1);
     const status = p.behind ? `<span class="warn">${fmt(p.behind)} words behind schedule</span>` : `<span class="ok">On track ✔</span>`;
     const left = Math.max(0, p.per_day - p.today_learned);
 
@@ -297,13 +298,9 @@
     </section>
 
     <section class="grid3">
-      <div class="card wotd">
+      <div class="card wotd" id="wotd">
         <h2>✨ Word of the Day</h2>
-        <div class="wotd-word"><b>${esc(wotd.word)}</b> <button class="say" data-say="${esc(wotd.word)}">🔊</button> <i class="pos">${wotd.pos || ""}</i> <span class="tag">${wotd.level}</span> ${awlTag(wotd)}</div>
-        <div class="bn" id="wotdBn">${esc(wotd.bn || "…")}</div>
-        ${wotd.def ? `<p class="def">${esc(wotd.def)}</p>` : ""}
-        ${wotd.example ? `<p class="ex">“${esc(wotd.example)}”</p>` : ""}
-        ${wotd.syn.length ? `<p class="syn">≈ ${esc(wotd.syn.slice(0, 4).join(", "))}</p>` : ""}
+        <div class="sk sk-title"></div><div class="sk sk-line"></div><div class="sk sk-line short"></div><div class="sk sk-line"></div>
       </div>
       <div class="card">
         <h2>📈 Last 7 days</h2>
@@ -346,6 +343,17 @@
       ${lv.map(l => `<a class="lv" href="#/sets/${l.code}"><b>${l.code}</b><span>${l.name}</span><div class="bar"><i data-w="${l.got / l.tot * 100}"></i></div><small>${fmt(l.got)} / ${fmt(l.tot)} words</small></a>`).join("")}
       </div><p class="muted">${fmt(INDEX.length)} words in total, ordered from easy to hard.</p></section>`;
     countUp(app());
+    word(wotdSerial).then(wotd => {
+      const box = $("#wotd"); if (!box) return;
+      box.innerHTML = `<h2>✨ Word of the Day</h2>
+        <div class="wotd-word"><a href="#/word/${wotd.serial}"><b>${esc(wotd.word)}</b></a> <button class="say" data-say="${esc(wotd.word)}">🔊</button> <i class="pos">${wotd.pos || ""}</i> <span class="tag">${wotd.level}</span> ${awlTag(wotd)}</div>
+        <div class="bn" id="wotdBn">${esc(wotd.bn || "…")}</div>
+        ${wotd.def ? `<p class="def">${esc(wotd.def)}</p>` : ""}
+        ${wotd.example ? `<p class="ex">“${esc(wotd.example)}”</p>` : ""}
+        ${wotd.syn.length ? `<p class="syn">≈ ${esc(wotd.syn.slice(0, 4).join(", "))}</p>` : ""}`;
+      box.classList.add("fade-in");
+      if (!wotd.bn) translate(wotd).then(t => { const e = $("#wotdBn"); if (e) e.textContent = t || "—"; });
+    }).catch(() => { const box = $("#wotd"); if (box) box.innerHTML = "<h2>✨ Word of the Day</h2><p class='muted'>Could not load right now.</p>"; });
     requestAnimationFrame(() => $$(".c7 i").forEach(el => { el.style.height = Math.max(3, +el.dataset.h) + "%"; }));
   }
 

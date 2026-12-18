@@ -19,7 +19,7 @@ from flask import Flask, abort, g, jsonify, redirect, render_template, request, 
 HERE = os.path.dirname(os.path.abspath(__file__))
 DB = os.path.join(HERE, "vocab.db")
 SET_SIZE = 20
-PASS = 0.95                     # 95% needed to pass Test 1 and open the next set
+PASS = 0.85                     # 85% needed to pass Test 1 and open the next set
 SRS = [1, 3, 7, 14, 30, 60]     # review gaps in days
 LEVELS = ["A1", "A2", "B1", "B2", "C1", "C2", "BONUS"]
 LEVEL_NAME = {"A1": "Beginner", "A2": "Elementary", "B1": "Intermediate",
