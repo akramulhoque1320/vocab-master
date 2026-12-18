@@ -157,6 +157,7 @@
   document.addEventListener("click", e => { const b = e.target.closest("[data-say]"); if (b) { e.preventDefault(); speak(b.dataset.say); } });
   let ac;
   function beep(ok) {
+    try { if (navigator.vibrate) navigator.vibrate(ok ? 18 : [45, 40, 45]); } catch (_) {}
     try {
       ac = ac || new AudioContext();
       const o = ac.createOscillator(), g = ac.createGain();
@@ -270,6 +271,7 @@
     const left = Math.max(0, p.per_day - p.today_learned);
 
     app().innerHTML = `
+    <div class="install-bar" id="installBar" ${installEvt && !localStorage.getItem("vm.noinstall") ? "" : "hidden"}><span>📲</span><b>Install Vocab Master on your phone: opens like an app, works offline</b><button class="btn primary" id="installBtn">Install</button><button class="btn ghost" id="installX" aria-label="Close">✕</button></div>
     <section class="hero">
       <div>
         <p class="hello">${greet}, <b>${esc(meName)}</b> 👋</p>
@@ -724,6 +726,7 @@
     $$(".top nav a, .tabbar a").forEach(a => a.classList.toggle("active", a.getAttribute("href") === "#/" + page || (page === "" && a.getAttribute("href") === "#/")));
     try {
       await loadIndex();
+      const A = app(); A.classList.remove("enter"); void A.offsetWidth; A.classList.add("enter");
       if (page === "") await pageHome();
       else if (page === "who") pageWho();
       else if (page === "sets") pageSets(arg);
@@ -747,5 +750,16 @@
     scrollTo(0, 0);
   }
   addEventListener("hashchange", route);
+  // phones: no pinch-zoom (iOS ignores user-scalable=no), so the screen stays put
+  document.addEventListener("gesturestart", e => e.preventDefault(), { passive: false });
+  document.addEventListener("touchmove", e => { if (e.touches.length > 1) e.preventDefault(); }, { passive: false });
+  // installable app (works offline once opened)
+  let installEvt = null;
+  addEventListener("beforeinstallprompt", e => { e.preventDefault(); installEvt = e; const b = $("#installBar"); if (b && !localStorage.getItem("vm.noinstall")) b.hidden = false; });
+  document.addEventListener("click", async e => {
+    if (e.target.closest("#installBtn") && installEvt) { installEvt.prompt(); await installEvt.userChoice; installEvt = null; $("#installBar").hidden = true; }
+    if (e.target.closest("#installX")) { $("#installBar").hidden = true; localStorage.setItem("vm.noinstall", "1"); }
+  });
+  if ("serviceWorker" in navigator && location.protocol === "https:") navigator.serviceWorker.register("sw.js").catch(() => {});
   route();
 })();
