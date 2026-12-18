@@ -1,0 +1,369 @@
+# Academic Word List (Coxhead 2000) words: hand-checked synonyms, most common academic sense first
+challenge|difficulty, problem, test
+theory|hypothesis, idea, explanation
+environment|surroundings, setting, nature
+status|position, rank, standing
+complex|complicated, intricate, involved
+structure|construction, framework, organisation
+benefit|advantage, gain, profit
+target|goal, aim, objective
+foundation|base, basis, groundwork
+concept|idea, notion, theory
+journal|periodical, magazine, diary
+technical|specialist, technological, scientific
+unique|distinctive, special, one-of-a-kind
+strategy|plan, approach, policy
+core|centre, heart, essence
+stress|pressure, strain, emphasise
+transfer|move, shift, transmit
+capacity|ability, capability, volume
+intelligence|intellect, cleverness, information
+survey|study, poll, review
+transport|carry, convey, transportation
+appropriate|suitable, proper, fitting
+route|way, path, course
+task|job, duty, assignment
+debate|discussion, argument, dispute
+secure|safe, protected, obtain
+context|background, setting, circumstances
+obvious|clear, evident, apparent
+capable|able, competent, skilled
+relevant|related, pertinent, applicable
+cycle|circle, sequence, rotation
+affect|influence, impact, change
+instance|example, case, occurrence
+register|record, list, enrol
+attitude|view, outlook, opinion
+random|arbitrary, haphazard, chance
+accurate|correct, exact, precise
+category|class, group, type
+chemical|substance, compound
+scheme|plan, programme, project
+shift|change, move, transfer
+perspective|viewpoint, outlook, angle
+survive|live on, endure, remain alive
+fee|charge, payment, cost
+trend|tendency, pattern, movement
+document|paper, record, report
+equivalent|equal, comparable, corresponding
+tradition|custom, practice, convention
+visual|optical, seen, graphic
+philosophy|thinking, beliefs, ideology
+temporary|short-term, brief, provisional
+technique|method, approach, procedure
+establish|set up, found, create
+infrastructure|facilities, framework, basic services
+publication|book, issue, printing
+output|production, yield, result
+welfare|well-being, wellbeing, social aid
+assist|help, aid, support
+decline|decrease, fall, drop
+layer|level, tier, coating
+resource|supply, asset, reserve
+monitor|observe, watch, check
+ratio|proportion, rate, relationship
+comprehensive|complete, thorough, extensive
+objective|goal, aim, impartial
+expand|enlarge, grow, extend
+sequence|order, series, succession
+deny|refuse, reject, contradict
+principle|rule, law, belief
+contribute|give, donate, add to
+sum|total, amount, whole
+ethnic|racial, cultural, national
+fundamental|basic, essential, primary
+radical|extreme, revolutionary, drastic
+uniform|consistent, identical, regular
+component|part, element, piece
+apparent|clear, obvious, seeming
+invest|put money into, fund, spend
+manual|by hand, handbook, guide
+ongoing|continuing, current, in progress
+sufficient|enough, adequate, ample
+virtual|online, simulated, almost
+define|explain, describe, specify
+domain|field, area, sphere
+dynamic|energetic, active, changing
+investigate|examine, explore, study
+psychology|mindset, mentality, science of mind
+symbol|sign, emblem, mark
+edit|revise, correct, amend
+enable|allow, permit, empower
+regime|government, system, administration
+estimate|calculate, assess, guess
+distinct|different, separate, clear
+framework|structure, system, outline
+overseas|abroad, foreign, international
+recover|recuperate, regain, get better
+relax|rest, unwind, loosen
+rely|depend, count on, trust
+sole|only, single, exclusive
+submit|hand in, present, yield
+crucial|vital, critical, essential
+globe|world, earth, sphere
+mature|adult, grown-up, developed
+margin|edge, border, difference
+mechanism|process, system, device
+parallel|similar, equivalent, side by side
+convince|persuade, assure, satisfy
+controversy|dispute, debate, disagreement
+encounter|meet, face, come across
+mutual|shared, common, joint
+pursue|follow, chase, seek
+scope|range, extent, reach
+considerable|large, significant, substantial
+enormous|huge, vast, immense
+nevertheless|however, nonetheless, even so
+trigger|cause, start, spark
+vary|differ, change, fluctuate
+diverse|varied, different, assorted
+export|sell abroad, ship
+neutral|impartial, unbiased, objective
+furthermore|moreover, besides, in addition
+generate|produce, create, cause
+integrity|honesty, morality, wholeness
+tension|stress, strain, conflict
+highlight|emphasise, stress, focus on
+advocate|support, champion, recommend
+identical|same, alike, equal
+implement|carry out, execute, apply
+demonstrate|show, prove, illustrate
+communicate|convey, express, contact
+transit|transport, passage, movement
+bulk|majority, mass, volume
+emphasis|stress, importance, priority
+insight|understanding, awareness, perception
+scenario|situation, scene, outline
+trace|track, find, sign
+widespread|common, extensive, prevalent
+acknowledge|admit, accept, recognise
+bias|prejudice, partiality, favouritism
+collapse|fall, breakdown, fail
+compound|mixture, combination, worsen
+proceed|continue, go on, advance
+restore|repair, renew, bring back
+contrary|opposite, conflicting, reverse
+notion|idea, concept, belief
+resolve|solve, settle, decide
+substitute|replacement, alternative, replace
+exhibit|show, display, present
+preliminary|initial, introductory, preparatory
+react|respond, reply, behave
+retain|keep, hold, preserve
+eliminate|remove, get rid of, eradicate
+protocol|procedure, rules, convention
+abstract|theoretical, conceptual, summary
+duration|length, period, span
+justify|defend, explain, support
+lecture|talk, speech, lesson
+acquire|obtain, gain, get
+flexible|adaptable, adjustable, versatile
+phenomenon|occurrence, event, fact
+precise|exact, accurate, specific
+prospect|possibility, chance, outlook
+adjacent|neighbouring, next to, adjoining
+entity|body, being, organisation
+convert|change, transform, turn
+minimal|least, minimum, very small
+proportion|part, share, ratio
+pose|present, raise, cause
+predict|forecast, foresee, anticipate
+inevitable|unavoidable, certain, inescapable
+adjust|change, adapt, alter
+assess|evaluate, judge, measure
+concentrate|focus, centre, gather
+assure|guarantee, promise, convince
+rational|logical, reasonable, sensible
+detect|discover, notice, identify
+adequate|sufficient, enough, satisfactory
+alter|change, modify, adjust
+interact|communicate, cooperate, connect
+thesis|dissertation, argument, proposition
+enhance|improve, increase, boost
+transform|change, convert, alter
+ignorance|unawareness, lack of knowledge, inexperience
+intermediate|middle, midway, in-between
+likewise|similarly, also, in the same way
+nonetheless|nevertheless, however, even so
+cease|stop, end, halt
+paragraph|section, passage, part
+passive|inactive, submissive, docile
+supplement|addition, extra, add to
+thereby|thus, as a result, by that means
+abandon|leave, desert, give up
+dimension|aspect, size, measurement
+accommodate|house, fit, adapt to
+extract|remove, take out, excerpt
+ideology|beliefs, doctrine, philosophy
+evaluate|assess, judge, appraise
+insert|put in, add, introduce
+voluntary|optional, unpaid, willing
+clause|section, article, condition
+evident|clear, obvious, apparent
+facilitate|ease, help, enable
+offset|balance, compensate for, counteract
+successor|heir, replacement, follower
+colleague|co-worker, associate, workmate
+construct|build, make, create
+adapt|adjust, modify, change
+compatible|consistent, suitable, well-matched
+incentive|motivation, encouragement, reward
+licence|license, permit, permission
+enforce|impose, apply, implement
+explicit|clear, direct, specific
+integral|essential, central, basic
+consist|be made up, comprise, contain
+aggregate|total, combined, overall
+motive|reason, purpose, cause
+occupy|fill, take up, inhabit
+sustain|maintain, support, continue
+norm|standard, rule, average
+impose|enforce, introduce, force
+exceed|surpass, go beyond, outdo
+sphere|area, field, ball
+conclude|end, finish, decide
+emerge|appear, arise, come out
+consume|use, eat, spend
+dominate|control, rule, overshadow
+consult|ask, refer to, discuss with
+regulate|control, manage, adjust
+hypothesis|theory, assumption, proposition
+commodity|product, goods, item
+incorporate|include, integrate, contain
+arbitrary|random, unreasoned, chance
+clarify|explain, make clear, simplify
+constitute|make up, form, represent
+levy|tax, charge, impose
+imply|suggest, hint, indicate
+exploit|use, take advantage of, abuse
+inherent|natural, built-in, intrinsic
+straightforward|simple, easy, clear
+coordinate|organise, arrange, harmonise
+accompany|go with, escort, join
+interpret|explain, translate, understand
+undergo|experience, go through, endure
+restrict|limit, control, confine
+evolve|develop, grow, progress
+distribute|share out, give out, spread
+modify|change, alter, adjust
+cooperate|collaborate, work together, help
+specify|state, define, detail
+exclude|leave out, omit, ban
+compensate|make up for, repay, balance
+definite|certain, clear, fixed
+hierarchy|ranking, order, chain of command
+attribute|quality, feature, credit
+complement|complete, enhance, go with
+interval|gap, break, pause
+violate|break, breach, infringe
+finite|limited, fixed, restricted
+forthcoming|coming, upcoming, approaching
+rigid|stiff, inflexible, strict
+initiate|begin, start, launch
+anticipate|expect, predict, foresee
+undertake|take on, carry out, attempt
+eventual|final, ultimate, resulting
+integrate|combine, unite, merge
+perceive|see, notice, understand
+illustrate|show, demonstrate, explain
+analogy|comparison, similarity, parallel
+overlap|coincide, intersect, cover partly
+manipulate|control, influence, handle
+suspend|postpone, delay, hang
+reinforce|strengthen, support, boost
+cite|quote, mention, refer to
+transmit|send, broadcast, pass on
+reside|live, dwell, stay
+circumstance|situation, condition, context
+terminate|end, stop, finish
+intervene|interfere, step in, mediate
+assemble|gather, collect, build
+approximate|rough, estimated, close
+incidence|occurrence, rate, frequency
+practitioner|professional, practising expert, doctor
+coherent|logical, consistent, clear
+inspect|examine, check, look over
+comprise|consist of, include, contain
+differentiate|distinguish, separate, discriminate
+empirical|experimental, observed, practical
+presume|assume, suppose, believe
+paradigm|model, pattern, example
+isolate|separate, detach, cut off
+attain|achieve, reach, accomplish
+commence|begin, start, open
+parameter|limit, boundary, factor
+ambiguous|unclear, vague, uncertain
+induce|cause, bring about, persuade
+subsidy|grant, aid, financial support
+discrete|separate, distinct, individual
+amend|change, revise, correct
+ethic|moral, principle, value
+devote|dedicate, commit, give
+dispose|get rid of, discard, throw away
+conform|comply, obey, follow
+persist|continue, carry on, endure
+derive|obtain, get, come from
+prohibit|ban, forbid, prevent
+discriminate|distinguish, be biased, differentiate
+equip|supply, provide, furnish
+correspond|match, agree, write to
+coincide|happen together, agree, match
+concurrent|simultaneous, parallel, at the same time
+revise|change, amend, review
+accumulate|gather, collect, build up
+converse|talk, chat, opposite
+notwithstanding|despite, in spite of, nevertheless
+analyse|analyze, examine, study
+intrinsic|inherent, natural, basic
+criterion|standard, measure, benchmark
+diminish|decrease, reduce, lessen
+statistic|figure, data, number
+implicit|implied, unspoken, indirect
+qualitative|descriptive, non-numerical
+subordinate|junior, inferior, secondary
+orient|direct, align, adjust
+simulate|imitate, copy, model
+migrate|move, relocate, travel
+reluctance|unwillingness, hesitation, resistance
+compute|calculate, work out, count
+conceive|imagine, think up, devise
+compile|collect, gather, put together
+contradict|deny, oppose, conflict with
+inhibit|restrict, prevent, hinder
+invoke|call on, cite, appeal to
+instruct|teach, direct, order
+allocate|assign, distribute, allot
+denote|mean, indicate, signify
+refine|improve, polish, purify
+predominant|main, chief, dominant
+restrain|control, hold back, limit
+guideline|rule, recommendation, principle
+equate|compare, identify with, equal
+confer|discuss, consult, grant
+minimise|minimize, reduce, lessen
+infer|conclude, deduce, gather
+incline|tend, lean, slope
+mediate|negotiate, arbitrate, intervene
+innovate|invent, introduce, modernise
+maximise|maximize, increase, boost
+automate|mechanise, computerise
+distort|twist, misrepresent, bend
+unify|unite, combine, merge
+deviate|depart, diverge, stray
+convene|assemble, gather, call together
+erode|wear away, weaken, destroy gradually
+consequent|resulting, following, subsequent
+legislate|make laws, enact, regulate
+fluctuate|vary, change, rise and fall
+negate|cancel, nullify, deny
+displace|move, replace, force out
+deduce|conclude, infer, work out
+utilise|utilize, use, employ
+confine|limit, restrict, enclose
+depress|sadden, reduce, lower
+precede|come before, go before, lead
+implicate|involve, connect, incriminate
+constrain|restrict, limit, restrain
+underlie|be the basis of, cause, support
+immigrate|move to a country, settle
+append|attach, add, include

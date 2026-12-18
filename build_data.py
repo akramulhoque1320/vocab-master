@@ -6,6 +6,7 @@ Sources (free/open):
   - data/bn_core.json (hand-written Bangla meanings for the core words)
 Run:  .venv\\Scripts\\python build_data.py
 """
+import difflib
 import json
 import os
 import re
@@ -152,27 +153,70 @@ def lemmatize(w):
     return None
 
 
+WN_FIX = {
+    "despite": ("preposition", "without being affected by something; in spite of", "Despite the rain, we went out."),
+    "regardless": ("adverb", "without paying attention to the present situation", "We will go regardless of the weather."),
+}
+
+
+def _same_root(a, b):
+    """True for spelling variants / derived forms (usable~useable, percent~percentage)."""
+    k = min(len(a), len(b))
+    if k >= 4 and a[:max(4, k - 2)] == b[:max(4, k - 2)]:
+        return True
+    return difflib.SequenceMatcher(None, a, b).ratio() >= 0.8
+
+
 def wn_info(w, common):
-    syns = [s for s in wn.synsets(w) if any(l.name() == w for l in s.lemmas())]
+    """Part of speech, definition, example and synonyms from the senses in which
+    the word is actually used most (WordNet sense-tagged counts), not just the
+    first senses listed: 'major' -> adjective 'greater in importance', not the army rank."""
+    def cnt(s):
+        return sum(l.count() for l in s.lemmas() if l.name().lower() == w)
+    syns = [s for s in wn.synsets(w) if any(l.name().lower() == w for l in s.lemmas())]
     if not syns:
         return "", "", "", []
-    first = syns[0]
+    norm = lambda p: "a" if p == "s" else p
+    by_pos = {}
+    for k, s in enumerate(syns):      # tie-break by WordNet order
+        by_pos.setdefault(norm(s.pos()), []).append((cnt(s), -k, s))
+    tot = {p: sum(c for c, _, _ in v) for p, v in by_pos.items()}
+    best_pos = norm(syns[0].pos())   # WordNet's first part of speech, unless another is clearly more common
+    for p_ in tot:
+        if tot[p_] >= max(3, 2.5 * tot[best_pos]) and tot[p_] > tot.get(best_pos, 0):
+            best_pos = p_
+    ranked = [s for _, _, s in sorted(by_pos[best_pos], key=lambda t: (-t[0], -t[1]))]
+    top = cnt(ranked[0])
+    # senses worth taking synonyms from: the main one, plus others used at least 1/3 as often
+    main = [ranked[0]] + [s for s in ranked[1:3] if top and cnt(s) >= max(2, top / 3)]
+    first = ranked[0]
     pos = POS_NAME.get(first.pos(), "")
     definition = first.definition()
     example = ""
-    for s in syns[:4]:
+    for s in ranked[:4]:
         for ex in s.examples():
             if re.search(r"\b" + re.escape(w), ex, re.I):
                 example = ex
                 break
         if example:
             break
-    out = []
-    for s in syns[:3]:
-        for l in s.lemmas():
+    cands = {}
+    for rank, s in enumerate(main):
+        pool = [(l, False) for l in s.lemmas()]
+        if norm(s.pos()) == "a" and rank == 0:     # adjectives: add close 'similar to' words
+            pool += [(l, True) for t in s.similar_tos() for l in t.lemmas()]
+        for l, near in pool:
             n = l.name().lower()
-            if n != w and "_" not in n and "-" not in n and n in common and n not in out:
-                out.append(n)
+            if (n == w or not n.isalpha() or len(n) < 3 or n not in common or n in STOP
+                    or _same_root(n, w)):
+                continue
+            z = zipf_frequency(n, "en")
+            # rare or never-used-in-this-sense words make bad quiz answers (peanut, stochastic, stellar)
+            if z < 3.0 or (near and (z < 4.2 or l.count() < 1)) or (not near and l.count() < 1 and z < 3.3):
+                continue
+            score = (len(main) - rank) * 10 + l.count() + z - (5 if near else 0)
+            cands[n] = max(cands.get(n, 0), score)
+    out = [n for n, _ in sorted(cands.items(), key=lambda t: -t[1])]
     return pos, definition, example, out[:5]
 
 
@@ -211,6 +255,15 @@ def main(out_path=None, use_cambridge=True):
                 if "|" in line:
                     k, v = line.strip().split("|", 1)
                     bn_core[k.strip().lower()] = {"bn": v.strip()}
+    # hand-checked synonyms: data/syn_*.txt, "word|syn1, syn2" (empty = no good synonym)
+    syn_hand = {}
+    for fn in sorted(os.listdir(ddir)) if os.path.isdir(ddir) else []:
+        if fn.startswith("syn_") and fn.endswith(".txt"):
+            for line in open(os.path.join(ddir, fn), encoding="utf-8"):
+                if "|" in line and not line.startswith("#"):
+                    k, v = line.strip().split("|", 1)
+                    k = k.strip().lower()
+                    syn_hand[k] = list(dict.fromkeys(x.strip() for x in v.split(",") if x.strip() and x.strip().lower() != k))
 
     out = []
     for i, w in enumerate(words, 1):
@@ -223,6 +276,12 @@ def main(out_path=None, use_cambridge=True):
         if c:
             merged_syn = c["syn"] + [s for s in syn if s not in c["syn"]]
             core = {"bn": c["bn"] or core.get("bn", ""), "def": c["def"] or d, "syn": merged_syn[:6]}
+        if w in WN_FIX:                    # WordNet only knows a rare sense of these
+            pos, d, ex = WN_FIX[w]
+        if w in syn_hand:                  # hand-checked list wins over WordNet and OCR
+            core = dict(core, syn=syn_hand[w])
+        elif w in bn_core and not c:       # hand Bangla but no checked synonyms: better none than wrong ones
+            core = dict(core, syn=[])
         out.append({
             "id": i,
             "word": w,

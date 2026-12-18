@@ -1,0 +1,700 @@
+spend|pay out, use up, pass
+agree|concur, accept, consent
+clean|tidy, spotless, pure
+computer|PC, machine, laptop
+construction|building, structure, erection
+episode|part, instalment, event
+favorite|favourite, preferred, best-loved
+income|earnings, salary, revenue
+justice|fairness, equity, law
+manager|director, supervisor, boss
+movement|campaign, motion, activity
+photo|picture, photograph, image
+safety|security, protection
+scene|view, sight, setting
+statement|declaration, announcement, report
+sun|star, sunshine
+ability|skill, capability, talent
+coach|trainer, instructor, bus
+collection|set, group, assortment
+definitely|certainly, surely, absolutely
+gun|weapon, firearm, pistol
+heavy|weighty, massive, hefty
+knowledge|understanding, learning, information
+particularly|especially, specifically, notably
+search|look for, seek, hunt
+subject|topic, theme, matter
+train|educate, coach, railway
+wide|broad, vast, extensive
+product|goods, item, merchandise
+author|writer, novelist, creator
+centre|center, middle, hub
+claim|assert, demand, allege
+dad|father, papa
+fear|fright, dread, terror
+fit|suitable, healthy, match
+generally|usually, mostly, commonly
+global|worldwide, international, universal
+hotel|inn, lodge, motel
+interested|curious, keen, attentive
+judge|justice, magistrate, assess
+lady|woman, madam, gentlewoman
+leader|head, chief, commander
+letter|note, message, character
+material|substance, matter, fabric
+nobody|no one, none
+opportunity|chance, opening, possibility
+plus|and, in addition, as well as
+regular|routine, normal, usual
+secretary|assistant, clerk, official
+sister|sibling
+unit|part, section, component
+rule|law, regulation, principle
+annual|yearly, every year
+anymore|any longer, now
+bar|rod, pub, barrier
+battle|fight, war, combat
+brain|mind, intellect, intelligence
+contract|agreement, deal, bond
+degree|level, extent, qualification
+floor|ground, level, storey
+hurt|harm, injure, pain
+image|picture, photo, reputation
+insurance|cover, protection, policy
+majority|most, greater part, bulk
+opening|start, launch, gap
+opinion|view, belief, judgement
+physical|bodily, material, concrete
+reach|arrive at, get to, extend
+seriously|gravely, badly, earnestly
+stupid|foolish, silly, dumb
+successful|prosperous, effective, winning
+active|energetic, busy, lively
+administration|management, government, running
+approach|method, way, come near
+cancer|tumour, malignancy
+civil|civic, civilian, public
+dance|ballet, move to music
+defense|defence, protection, guard
+direction|way, route, guidance
+independent|free, self-governing, separate
+master|owner, lord, expert
+none|no one, not any, nothing
+ship|boat, vessel
+stock|supply, store, shares
+weekend|Saturday and Sunday
+wonder|marvel, miracle, ask oneself
+worst|poorest, least good
+fan|supporter, admirer, follower
+awesome|amazing, impressive, fantastic
+band|group, team, strip
+beach|shore, coast, seaside
+cash|money, currency, notes
+clearly|obviously, plainly, evidently
+commercial|business, trade, profit-making
+effort|attempt, endeavour, exertion
+imagine|picture, visualise, suppose
+impact|effect, influence, consequence
+lack|shortage, absence, want
+latest|newest, most recent, current
+learning|education, study, knowledge
+multiple|many, several, various
+older|elder, senior, aged
+operation|surgery, running, activity
+organization|organisation, institution, body
+protect|defend, guard, shield
+secret|hidden, confidential, private
+senior|older, higher, superior
+spring|springtime, fountain, source
+wear|put on, dress in, have on
+finish|end, complete, conclude
+address|location, residence, speech
+analysis|examination, study, evaluation
+anyway|anyhow, in any case, regardless
+choose|select, pick, decide on
+color|colour, shade, hue
+commission|committee, board, fee
+competition|contest, rivalry, tournament
+direct|straight, immediate, firsthand
+dream|vision, fantasy, ambition
+easily|effortlessly, simply, readily
+grand|great, magnificent, splendid
+literally|exactly, word for word, actually
+luck|fortune, chance, fate
+marriage|wedding, matrimony
+necessary|essential, needed, required
+rich|wealthy, affluent, prosperous
+skin|hide, surface, complexion
+sweet|sugary, pleasant, kind
+thus|so, therefore, hence
+touch|feel, contact, handle
+yesterday|the day before
+grow|increase, develop, expand
+congress|assembly, conference, parliament
+damage|harm, injury, destruction
+doctor|physician, medic
+doubt|uncertainty, suspicion, question
+drink|beverage, sip, swallow
+fish|
+glad|happy, pleased, delighted
+greater|larger, bigger, more
+notice|see, observe, announcement
+overall|general, total, on the whole
+planning|organisation, preparation, design
+professor|lecturer, academic, teacher
+sit|be seated, take a seat
+trip|journey, tour, travel
+basic|fundamental, elementary, primary
+captain|leader, commander, skipper
+carry|bear, transport, hold
+effective|efficient, successful, useful
+explain|describe, clarify, account for
+fully|completely, totally, entirely
+highly|extremely, very, greatly
+male|man, masculine
+plant|tree, vegetation, factory
+spot|place, location, mark
+winter|cold season
+worse|poorer, inferior
+advice|guidance, suggestion, counsel
+award|prize, reward, honour
+block|obstruct, stop, piece
+christian|
+comment|remark, observation, opinion
+holy|sacred, religious, divine
+nation|country, state, people
+otherwise|or else, if not, differently
+primary|main, chief, elementary
+purpose|aim, goal, intention
+responsible|accountable, in charge, reliable
+shop|store, market
+sick|ill, unwell, ailing
+teacher|tutor, instructor, educator
+foot|feet
+catch|grab, seize, capture
+agency|organisation, office, bureau
+avoid|evade, prevent, keep away from
+camera|
+cell|unit, room, mobile phone
+coast|shore, seaside, beach
+drug|medicine, narcotic, medication
+economy|financial system, market
+hall|auditorium, chamber, corridor
+mass|bulk, crowd, large
+mission|task, goal, assignment
+nine|
+politics|government, public affairs
+pop|burst, bang
+therefore|so, thus, hence
+trial|test, case, hearing
+truly|really, genuinely, sincerely
+weather|climate, conditions
+activity|action, work, pursuit
+coffee|
+division|department, section, separation
+evening|dusk, night, sunset
+flight|trip, journey by air
+heat|warmth, high temperature
+library|archive, collection
+location|place, position, site
+murder|killing, homicide
+queen|monarch, ruler
+receive|get, obtain, accept
+accept|agree to, take, admit
+actual|real, genuine, true
+appear|show up, seem, emerge
+attempt|try, effort, endeavour
+channel|station, route, passage
+fat|overweight, chubby, grease
+mobile|movable, portable, phone
+northern|north, northerly
+powerful|strong, influential, mighty
+prior|earlier, previous, former
+protection|security, defence, safety
+religious|spiritual, holy, devout
+ride|travel, drive, journey
+royal|regal, kingly, majestic
+screen|display, monitor, curtain
+serve|help, assist, provide
+slow|unhurried, gradual, sluggish
+speech|talk, address, lecture
+traffic|vehicles, congestion
+tree|plant, timber
+wonderful|marvellous, excellent, superb
+begin|start, commence, launch
+airport|airfield, aerodrome
+bottom|base, foot, lowest part
+engine|motor, machine
+famous|well-known, celebrated, renowned
+investment|funding, finance, stake
+lie|falsehood, untruth, recline
+partner|associate, companion, colleague
+sad|unhappy, sorrowful, upset
+southern|south, southerly
+square|plaza, block
+twice|two times, double
+wind|breeze, air, gale
+worry|anxiety, concern, fret
+bus|coach
+cent|penny
+count|calculate, number, add up
+digital|electronic, computerised, online
+fourth|
+fresh|new, recent, raw
+lake|pond, lagoon
+mental|psychological, intellectual, mind
+mostly|mainly, largely, generally
+mouth|lips, opening
+owner|proprietor, holder, possessor
+previously|before, earlier, formerly
+realize|understand, recognise, notice
+remain|stay, continue, be left
+scale|range, level, size
+separate|apart, distinct, individual
+smart|clever, intelligent, bright
+surface|top, exterior, face
+throw|toss, hurl, fling
+totally|completely, entirely, fully
+wedding|marriage, nuptials
+feature|characteristic, quality, aspect
+budget|plan, allowance, finances
+click|press, tap
+estate|property, land, assets
+faith|belief, trust, religion
+fashion|style, trend, vogue
+fund|funding, reserve, finance
+generation|age group, era
+hearing|listening, trial
+hill|mound, slope, hillock
+larger|bigger, greater
+metal|
+mid|middle, central
+profile|outline, description, biography
+pull|drag, draw, tug
+push|shove, press, drive
+seat|chair, place, bench
+sexual|intimate
+village|hamlet, settlement
+animal|creature, beast
+agent|representative, broker, deputy
+apply|request, put in for, use
+authority|power, control, administration
+basis|foundation, base, grounds
+draw|sketch, pull, attract
+enter|go in, come in, join
+gain|get, obtain, profit
+memory|recollection, remembrance, recall
+prime|main, chief, principal
+ring|band, circle, call
+silver|
+soul|spirit, essence
+supply|provide, stock, give
+waste|squander, rubbish, garbage
+weird|strange, odd, bizarre
+adult|grown-up, mature
+apparently|seemingly, evidently, it seems
+artist|painter, creator, performer
+edition|version, issue, copy
+engineering|technology, mechanics
+grade|class, level, mark
+healthy|fit, well, nutritious
+institute|institution, academy, organisation
+method|way, technique, procedure
+obviously|clearly, evidently, plainly
+option|choice, alternative, selection
+senate|council, parliament
+smaller|lesser, tinier
+somebody|someone, a person
+stone|rock, pebble
+strength|power, force, might
+wild|untamed, savage, natural
+window|opening, pane
+winner|champion, victor
+bag|sack, pouch, case
+bet|wager, gamble, stake
+camp|base, campsite, tents
+cast|throw, actors, toss
+correct|right, accurate, true
+dangerous|risky, hazardous, unsafe
+extremely|very, highly, exceedingly
+firm|company, business, solid
+greatest|best, finest, largest
+improve|enhance, upgrade, better
+indeed|really, in fact, truly
+spirit|soul, morale, mood
+television|TV
+till|until, up to
+trouble|problem, difficulty, bother
+decide|determine, choose, resolve
+require|need, demand, call for
+produce|make, manufacture, create
+apart|separately, aside, away
+aware|conscious, informed, alert
+cat|kitten
+dinner|supper, evening meal
+eastern|east, oriental
+fifth|
+function|role, purpose, operation
+gift|present, donation, talent
+proud|pleased, honoured, satisfied
+shut|close, lock, seal
+van|vehicle, lorry
+wood|timber, lumber, forest
+patient|sick person, tolerant, calm
+background|history, setting, experience
+birth|delivery, origin, beginning
+bridge|span, link, connection
+copy|duplicate, replica, imitate
+dear|beloved, darling, precious
+garden|yard, park
+host|organiser, presenter, entertainer
+housing|accommodation, homes, residence
+labor|labour, work, effort
+length|extent, distance, duration
+lucky|fortunate, blessed
+neither|not either, none of the two
+possibly|perhaps, maybe
+prove|show, demonstrate, confirm
+setting|environment, background, context
+tough|difficult, hard, strong
+ad|advertisement, advert, commercial
+alive|living, live, breathing
+apple|
+birthday|
+boss|manager, employer, chief
+connection|link, relationship, bond
+dress|clothing, outfit, gown
+fellow|colleague, companion, partner
+horse|
+magic|witchcraft, sorcery, wizardry
+map|chart, plan, atlas
+net|mesh, web, after tax
+request|ask, appeal, application
+stick|rod, cling, attach
+vehicle|car, transport, automobile
+volume|amount, quantity, loudness
+wake|awaken, wake up, rouse
+develop|grow, expand, improve
+raise|lift, increase, boost
+aid|help, assistance, support
+beauty|loveliness, attractiveness, elegance
+billion|
+busy|occupied, engaged, active
+concerned|worried, anxious, involved
+corner|angle, bend, edge
+criminal|offender, lawbreaker, culprit
+driver|motorist, chauffeur, operator
+existing|current, present, present-day
+farm|ranch, plantation
+file|folder, document, record
+fix|repair, mend, correct
+fly|soar, glide, flee
+guide|leader, adviser, direct
+investigation|inquiry, examination, probe
+responsibility|duty, obligation, accountability
+roll|turn, rotate, spin
+slightly|a little, somewhat, marginally
+suggest|propose, recommend, advise
+surprise|shock, astonish, amaze
+treat|handle, deal with, cure
+violence|brutality, force, aggression
+youth|young people, adolescence, childhood
+appreciate|value, admire, be grateful for
+bigger|larger, greater
+dry|arid, parched, dehydrated
+edge|border, rim, margin
+evil|wicked, bad, sinful
+excited|thrilled, eager, enthusiastic
+injury|wound, harm, damage
+iron|steel, press
+lovely|beautiful, charming, delightful
+mad|crazy, insane, angry
+magazine|journal, periodical
+parliament|assembly, congress, legislature
+reference|mention, citation, source
+religion|faith, belief
+somewhere|someplace
+web|net, internet, network
+wine|
+shoot|fire, gun down
+sport|game, athletics
+mention|refer to, cite, note
+arm|limb, weapon
+bay|gulf, cove, inlet
+closer|nearer
+description|account, report, explanation
+excellent|outstanding, superb, great
+exist|live, survive, be
+guard|protector, sentry, guardian
+honest|truthful, sincere, frank
+medicine|drug, medication, remedy
+mountain|peak, hill, mount
+nuclear|atomic
+presence|attendance, existence, appearance
+reaction|response, reply
+taste|flavour, savour
+tea|
+victory|win, triumph, success
+afternoon|midday, after noon
+assistant|helper, aide, deputy
+classic|traditional, timeless, typical
+clothes|clothing, garments, dress
+electric|electrical, powered
+emergency|crisis, urgent situation
+entirely|completely, totally, wholly
+failure|defeat, collapse, lack of success
+festival|celebration, carnival, fair
+flat|level, even, apartment
+fuel|energy, gas, petrol
+hello|hi, greetings
+ill|sick, unwell
+initial|first, early, opening
+kick|boot, strike with foot
+mail|post, letters
+massive|huge, enormous, vast
+pair|couple, two, duo
+plane|aircraft, aeroplane, airplane
+plenty|lots, abundance, a lot
+prince|
+proper|correct, suitable, appropriate
+quarter|fourth, district
+session|meeting, sitting, period
+shape|form, figure, outline
+sky|heavens, atmosphere
+teaching|education, instruction, tuition
+upper|higher, top
+useful|helpful, practical, handy
+valley|vale, dale
+zone|area, region, district
+remove|take away, delete, eliminate
+accident|crash, collision, mishap
+advanced|developed, modern, sophisticated
+alternative|option, choice, substitute
+anywhere|any place
+bear|endure, tolerate, carry
+boat|vessel, ship, craft
+cheap|inexpensive, low-cost, affordable
+discussion|talk, debate, conversation
+duty|responsibility, obligation, task
+fantastic|wonderful, excellent, marvellous
+governor|ruler, administrator, head
+hundred|
+joint|shared, common, combined
+mix|blend, combine, mingle
+museum|gallery, exhibition hall
+path|way, route, track
+promise|pledge, vow, commitment
+purchase|buy, acquisition, order
+rain|shower, drizzle, rainfall
+steel|
+terrible|awful, dreadful, horrible
+tired|exhausted, weary, fatigued
+vice|deputy, bad habit
+warm|hot, mild, heated
+limit|boundary, restriction, cap
+afraid|scared, frightened, fearful
+beer|ale, lager
+border|frontier, boundary, edge
+command|order, instruction, control
+crew|team, staff, squad
+crowd|throng, mass, mob
+enemy|opponent, foe, rival
+ensure|make sure, guarantee, secure
+forest|woods, jungle, woodland
+labour|work, effort, toil
+moon|
+ocean|sea, the deep
+proof|evidence, confirmation, verification
+republican|
+suit|outfit, fit, match
+user|consumer, client
+appearance|look, looks, arrival
+attorney|lawyer, advocate, barrister
+behavior|behaviour, conduct, manners
+chair|seat, stool
+debt|loan, liability, arrears
+domestic|home, national, household
+expensive|costly, dear, pricey
+historical|historic, past, ancient
+honestly|sincerely, truthfully, frankly
+honor|honour, respect, esteem
+jump|leap, hop, spring
+launch|start, introduce, release
+minimum|least, lowest, smallest
+originally|initially, at first, first
+ray|beam, shaft
+suddenly|abruptly, unexpectedly, all of a sudden
+supreme|highest, top, ultimate
+tech|technology
+update|revise, refresh, upgrade
+writer|author, novelist
+yellow|golden
+younger|junior, smaller
+ancient|old, antique, historic
+download|
+email|e-mail, electronic mail
+exercise|workout, practice, training
+express|state, convey, voice
+flow|stream, current, movement
+girlfriend|partner
+hero|champion, idol, star
+increasing|rising, growing, mounting
+joke|jest, gag, prank
+loan|credit, advance, debt
+planet|world, globe
+restaurant|eatery, cafe
+shopping|buying, purchasing
+soft|tender, gentle, smooth
+sugar|sweetener
+surprised|astonished, amazed, shocked
+teach|instruct, educate, train
+appeal|request, plea, attraction
+device|tool, gadget, instrument
+drama|play, theatre, production
+entry|entrance, admission, access
+era|age, period, epoch
+factor|element, aspect, cause
+golden|gold, shining, gilded
+grant|award, funding, allow
+lawyer|attorney, advocate, solicitor
+mistake|error, fault, blunder
+platform|stage, podium, base
+pool|pond, swimming pool
+schedule|timetable, plan, programme
+scientific|technical, systematic, research-based
+squad|team, unit, group
+perform|carry out, do, act
+leg|limb
+angry|furious, mad, annoyed
+candidate|applicant, contender, nominee
+comfortable|cosy, relaxed, easy
+everywhere|all over, all around
+fox|
+hole|gap, opening, pit
+holiday|vacation, break, leave
+internal|inside, inner, domestic
+laugh|giggle, chuckle
+liberal|open-minded, tolerant, generous
+lunch|midday meal
+milk|
+pack|package, bundle, packet
+payment|payout, fee, settlement
+relatively|comparatively, fairly, quite
+sector|area, field, part
+snow|
+storm|tempest, gale, hurricane
+strike|walkout, hit, attack
+weak|feeble, frail, fragile
+actor|performer, player
+advance|move forward, progress, develop
+chain|series, sequence, link
+chapter|section, part
+cook|prepare food, chef
+cute|sweet, adorable, pretty
+equal|same, equivalent, identical
+fake|false, counterfeit, imitation
+finance|funding, money matters, fund
+journey|trip, voyage, travel
+kitchen|cookhouse
+maintain|keep, preserve, sustain
+numerous|many, countless, several
+quiet|silent, calm, peaceful
+specifically|particularly, especially, exactly
+split|divide, separate, break
+twenty|
+thousand|
+fill|load, pack, stuff
+aircraft|aeroplane, plane, airplane
+argument|quarrel, dispute, reasoning
+conflict|clash, dispute, struggle
+corporate|business, company
+determined|resolute, committed, firm
+escape|flee, run away, get away
+faster|quicker, speedier
+fault|blame, mistake, error
+friendly|kind, amiable, warm
+phase|stage, step, period
+properly|correctly, appropriately, rightly
+pure|clean, unmixed, genuine
+revenue|income, earnings, receipts
+smile|grin, beam
+strange|odd, weird, unusual
+temperature|heat, warmth
+truck|lorry, van
+basically|essentially, fundamentally, mainly
+besides|also, in addition, apart from
+bird|
+blame|accuse, hold responsible, criticise
+bowl|dish, basin
+chicken|hen
+coverage|reporting, scope, protection
+display|show, exhibit, present
+experienced|skilled, expert, seasoned
+false|untrue, wrong, fake
+funding|finance, money, support
+incredible|unbelievable, amazing, astonishing
+meat|flesh
+ministry|department, office
+mode|way, method, manner
+neck|nape, throat
+remaining|left, leftover, other
+shirt|top, blouse
+slowly|gradually, unhurriedly
+stadium|arena, ground
+surgery|operation
+vision|sight, eyesight, view
+worried|anxious, concerned, nervous
+zero|nothing, nil, none
+champion|winner, victor, hero
+cream|
+editor|
+giant|huge, enormous, colossal
+jail|prison, cell
+mayor|city head
+minor|small, slight, unimportant
+opposite|reverse, contrary, facing
+orange|
+selection|choice, range, pick
+signal|sign, indication, gesture
+stream|brook, flow, current
+struggle|fight, effort, battle
+suicide|
+theme|subject, topic, idea
+tiny|small, minute, little
+typically|usually, normally, generally
+unfortunately|sadly, regrettably, unluckily
+usual|normal, typical, regular
+fail|be unsuccessful, collapse, lose
+alcohol|liquor, spirits
+assembly|gathering, meeting, parliament
+breakfast|morning meal
+bright|shining, brilliant, clever
+combination|mixture, blend, mix
+conservative|traditional, cautious, orthodox
+draft|outline, sketch, version
+essential|vital, necessary, crucial
+guilty|culpable, responsible, at fault
+largely|mainly, mostly, chiefly
+medium|average, middle, means
+perfectly|flawlessly, completely, ideally
+recommend|suggest, advise, propose
+seek|search for, look for, pursue
+solo|alone, single, individual
+ticket|pass, permit
+unable|incapable, powerless
+upset|distressed, hurt, troubled
+wing|
+bomb|explosive, shell
+extreme|severe, intense, utmost
+hang|suspend, dangle
+info|information, details
+mainly|chiefly, mostly, largely
+maximum|highest, greatest, top
+newspaper|paper, daily, journal
+offering|offer, gift, donation
+painting|picture, artwork, canvas
+republic|state, nation
+reserve|book, keep, save
+row|line, queue, series
+salt|
+scared|afraid, frightened, fearful

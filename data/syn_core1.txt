@@ -1,0 +1,702 @@
+# Hand-checked synonyms: word|syn1, syn2, ...  (an empty list means "no good synonym": no Test 2 question)
+# The synonyms follow the Bangla meaning given for the word.
+one|single
+like|enjoy, love, be fond of
+time|occasion, moment, period
+get|obtain, receive, gain
+new|fresh, recent, modern
+people|persons, individuals, humans
+also|too, as well, besides
+good|fine, nice, excellent
+first|initial, earliest, opening
+know|understand, recognise, be aware of
+see|watch, notice, observe
+two|pair, couple
+make|create, build, produce
+think|consider, believe, reflect
+back|behind, rear
+want|wish, desire, need
+go|move, travel, leave
+well|properly, nicely, thoroughly
+said|stated, told, mentioned
+way|method, means, route
+much|a lot, plenty, greatly
+even|still, yet
+may|might, could
+need|require, want, necessity
+really|truly, actually, genuinely
+right|correct, true, proper
+work|job, labour, task
+year|twelve months
+day|date
+made|created, built, produced
+still|yet, even now, nevertheless
+take|carry, grab, accept
+many|numerous, several, lots of
+never|not ever, at no time
+life|existence, living, lifetime
+say|tell, state, speak
+world|earth, globe, planet
+great|wonderful, excellent, huge
+last|final, previous, latest
+best|finest, greatest, top
+love|affection, adore, care
+man|male, gentleman, person
+home|house, residence, dwelling
+long|lengthy, extended, prolonged
+look|see, watch, glance
+something|anything, a thing
+use|utilise, employ, apply
+every|each, all
+come|arrive, approach, reach
+part|portion, section, piece
+state|nation, condition, declare
+three|trio
+around|about, approximately, nearby
+always|forever, constantly, all the time
+better|superior, finer, improved
+find|discover, locate, detect
+help|assist, support, aid
+high|tall, lofty, elevated
+little|small, tiny, few
+old|aged, elderly, ancient
+another|other, one more, different
+thing|object, item, article
+game|match, sport, play
+give|provide, offer, hand
+house|home, residence, building
+place|location, spot, site
+school|academy, institute
+next|following, subsequent, coming
+end|finish, close, conclusion
+must|have to, should, need to
+show|display, present, exhibit
+big|large, huge, great
+feel|sense, experience, touch
+sure|certain, confident, positive
+team|group, squad, side
+ever|at any time, always
+family|relatives, household, kin
+keep|retain, hold, maintain
+might|may, could, power
+please|kindly, satisfy, delight
+put|place, set, lay
+money|cash, funds, currency
+free|independent, unpaid, complimentary
+second|next, another, moment
+someone|somebody, a person
+away|off, absent, distant
+left|departed, remaining
+number|figure, digit, quantity
+city|town, metropolis
+lot|many, plenty, a great deal
+name|title, label, call
+night|evening, darkness
+play|game, perform, act
+company|firm, business, companionship
+let|allow, permit
+real|actual, genuine, true
+different|unlike, distinct, various
+set|group, place, establish
+however|but, though, nevertheless
+god|creator, the Almighty, deity
+government|administration, authority, state
+group|team, band, collection
+public|people, community, open
+top|peak, summit, highest
+business|trade, commerce, company
+care|attention, concern, look after
+start|begin, launch, commence
+system|method, structure, arrangement
+week|seven days
+already|by now, previously, before
+anything|whatever, any item
+case|instance, example, lawsuit
+nothing|zero, none, not anything
+person|individual, human, someone
+today|this day, nowadays
+change|alter, modify, shift
+enough|sufficient, adequate, ample
+everything|all, the whole lot
+full|complete, filled, entire
+live|reside, dwell, alive
+point|dot, issue, aspect
+read|study, look at, interpret
+yet|still, so far, but
+tell|inform, say, explain
+bad|poor, terrible, harmful
+four|quartet
+hard|difficult, tough, firm
+mean|signify, imply, intend
+support|help, assist, back
+music|melody, songs, tune
+power|strength, energy, authority
+stop|halt, end, cease
+water|liquid, H2O
+call|phone, shout, name
+believe|trust, accept, think
+head|leader, chief, mind
+national|countrywide, state, domestic
+small|little, tiny, minor
+white|pale, snowy
+far|distant, remote, a long way
+job|work, occupation, post
+side|edge, part, aspect
+though|although, even though, however
+try|attempt, endeavour, test
+yes|yeah, certainly, of course
+actually|really, in fact, truly
+later|afterwards, subsequently, after
+less|fewer, smaller, lower
+line|row, queue, stroke
+order|command, sequence, arrangement
+party|celebration, function, political group
+run|sprint, race, operate
+service|assistance, help, duty
+country|nation, state, land
+open|unlock, unclosed, accessible
+season|period, time of year
+thank|appreciate, be grateful
+general|common, overall, broad
+area|region, zone, field
+black|dark, jet
+law|rule, act, legislation
+together|jointly, collectively, side by side
+war|conflict, battle, fighting
+whole|entire, complete, total
+car|vehicle, automobile
+face|countenance, front, confront
+five|
+kind|type, sort, caring
+maybe|perhaps, possibly
+president|head of state, leader, chairperson
+story|tale, account, narrative
+course|programme, route, direction
+health|fitness, well-being, condition
+hope|wish, expect, aspiration
+important|significant, essential, crucial
+least|minimum, smallest, fewest
+news|report, information, update
+within|inside, in
+able|capable, competent, skilled
+book|volume, publication, text
+early|soon, initial, ahead of time
+information|data, facts, knowledge
+local|nearby, regional, native
+post|mail, send, position
+thanks|gratitude, appreciation
+video|film, clip, recording
+young|youthful, junior, little
+ago|before, earlier, back
+social|communal, public, collective
+talk|speak, chat, discuss
+court|tribunal, law court
+fact|truth, reality, detail
+half|fifty percent, part
+hand|palm, help
+level|stage, degree, standard
+mind|brain, intellect, thought
+often|frequently, regularly, usually
+single|one, sole, individual
+guy|man, fellow, boy
+become|grow, turn into, get
+body|physique, figure, frame
+control|manage, direct, regulate
+death|passing, demise, end
+food|meal, diet, nourishment
+office|workplace, bureau, agency
+pay|salary, wages, settle
+problem|difficulty, trouble, issue
+south|southern
+true|correct, real, accurate
+almost|nearly, about, practically
+history|past, record, chronicle
+large|big, huge, vast
+research|study, investigation, inquiry
+room|chamber, space
+several|some, a few, various
+university|college, academy
+win|triumph, succeed, gain
+wrong|incorrect, mistaken, false
+along|beside, together with, through
+girl|young woman, lass
+matter|subject, issue, substance
+pretty|beautiful, lovely, fairly
+remember|recall, recollect, keep in mind
+friend|companion, mate, ally
+air|atmosphere, wind, breeze
+hit|strike, beat, knock
+nice|pleasant, good, kind
+probably|likely, perhaps, presumably
+understand|comprehend, grasp, realise
+class|category, grade, lesson
+close|shut, near, nearby
+idea|concept, thought, notion
+international|global, worldwide
+past|history, former, previous
+possible|feasible, likely, achievable
+cause|reason, source, bring about
+due|owed, payable, expected
+happy|glad, cheerful, joyful
+human|person, individual, humane
+move|shift, transfer, relocate
+question|query, inquiry, doubt
+series|sequence, set, chain
+wait|stay, await, hold on
+woman|lady, female
+ask|inquire, question, request
+community|society, public, neighbourhood
+data|information, facts, figures
+late|delayed, tardy, overdue
+leave|depart, go away, holiday
+north|northern
+special|particular, unique, exceptional
+watch|observe, view, look at
+either|any one, one or the other
+future|tomorrow, time to come, coming
+light|brightness, lamp, lightweight
+low|short, small, reduced
+million|
+morning|dawn, daybreak, a.m.
+police|law enforcement, officers
+short|brief, small, little
+stay|remain, live, wait
+age|era, period, years
+buy|purchase, acquire, get
+deal|handle, cope with, agreement
+rather|instead, preferably, quite
+reason|cause, motive, grounds
+red|crimson, scarlet
+report|account, statement, record
+soon|shortly, quickly, before long
+third|
+turn|rotate, spin, chance
+check|examine, inspect, verify
+development|growth, progress, advancement
+form|shape, structure, document
+heart|core, centre, feelings
+child|kid, infant, youngster
+act|deed, law, perform
+fire|flame, blaze
+fun|enjoyment, amusement, pleasure
+major|main, chief, principal
+media|press, news, mass communication
+phone|telephone, mobile, call
+art|craft, skill, painting
+behind|after, at the back of
+building|structure, construction, edifice
+easy|simple, effortless, uncomplicated
+market|bazaar, trade, marketplace
+near|close, nearby, adjacent
+plan|scheme, strategy, programme
+political|governmental, civic
+quite|fairly, rather, completely
+six|
+west|western
+available|obtainable, accessible, free
+education|schooling, learning, teaching
+final|last, closing, ultimate
+former|previous, earlier, ex-
+front|face, forefront, beginning
+list|record, catalogue, register
+ready|prepared, set, willing
+sometimes|occasionally, at times, now and then
+son|boy, child
+street|road, avenue, lane
+bring|carry, fetch, take
+college|institute, school, university
+current|present, existing, flow
+example|instance, sample, illustration
+experience|practice, knowledge, encounter
+meet|encounter, see, gather
+program|programme, schedule, plan
+type|kind, sort, category
+baby|infant, newborn, child
+chance|opportunity, possibility, luck
+father|dad, parent
+march|parade, procession, walk
+process|procedure, method, system
+song|tune, melody, track
+study|learning, research, examine
+word|term, expression
+month|
+across|over, through, from side to side
+action|act, step, deed
+clear|obvious, plain, transparent
+outside|outdoors, exterior, out
+self|oneself, identity, ego
+board|committee, council, panel
+cost|price, expense, charge
+cut|slice, trim, reduce
+field|ground, area, sector
+instead|alternatively, rather, in place of
+main|chief, principal, primary
+moment|instant, second, minute
+mother|mum, mom, parent
+road|street, route, highway
+town|city, municipality
+hear|listen, catch, learn
+department|division, section, branch
+energy|power, strength, vigour
+fight|battle, struggle, combat
+fine|good, well, penalty
+force|power, strength, compel
+issue|problem, matter, subject
+price|cost, rate, charge
+rest|relaxation, break, remainder
+space|room, area, universe
+summer|hot season
+term|duration, period, word
+wife|spouse, partner
+beautiful|lovely, pretty, attractive
+date|day, appointment
+land|ground, earth, territory
+miss|fail to catch, lose, long for
+project|plan, scheme, undertaking
+sex|gender
+site|location, place, spot
+strong|powerful, sturdy, tough
+include|contain, involve, cover
+account|record, report, bank account
+especially|particularly, mainly, specifically
+period|time, era, duration
+position|location, post, situation
+record|document, file, register
+similar|alike, like, comparable
+total|whole, entire, sum
+club|association, society, group
+common|ordinary, usual, shared
+film|movie, picture, cinema
+lead|guide, head, direct
+likely|probable, expected, possible
+military|armed forces, army, martial
+perfect|flawless, ideal, excellent
+personal|private, individual, own
+security|safety, protection
+share|divide, distribute, portion
+player|participant, competitor, athlete
+hold|grip, keep, contain
+happen|occur, take place, arise
+center|centre, middle, hub
+county|district, region, province
+couple|pair, duo, two
+dead|deceased, lifeless, gone
+industry|manufacturing, business, production
+inside|within, interior, indoors
+online|on the internet, digital
+private|personal, confidential, non-government
+return|come back, go back, give back
+sense|feeling, perception, meaning
+star|celebrity, sun, celestial body
+test|examination, exam, trial
+view|scene, sight, opinion
+hour|sixty minutes
+member|participant, associate, fellow
+result|outcome, consequence, effect
+break|smash, crack, pause
+event|occasion, incident, happening
+higher|greater, superior, upper
+middle|centre, midpoint, core
+present|current, gift, attending
+sorry|apologetic, regretful, sad
+training|instruction, coaching, education
+wish|desire, want, hope
+answer|reply, response, solution
+boy|lad, youngster, son
+design|plan, pattern, layout
+finally|at last, eventually, ultimately
+gold|
+guess|estimate, assume, suppose
+interest|curiosity, attention, concern
+king|monarch, ruler, sovereign
+learn|study, master, find out
+policy|plan, strategy, rule
+society|community, the public, civilisation
+alone|solitary, lonely, by oneself
+average|mean, typical, ordinary
+bank|financial institution, riverbank
+certain|sure, definite, particular
+church|chapel, cathedral
+east|eastern
+hot|warm, heated, boiling
+longer|lengthier, extended
+medical|clinical, health-related
+movie|film, picture, cinema
+original|first, initial, authentic
+park|garden, playground
+press|push, squeeze, the media
+role|part, function, job
+worth|value, merit, deserving of
+bill|invoice, account, draft law
+cool|chilly, cold, great
+director|manager, head, executive
+exactly|precisely, just, accurately
+meeting|gathering, assembly, session
+provide|supply, give, offer
+relationship|connection, link, bond
+sound|noise, tone
+source|origin, cause, root
+usually|normally, generally, typically
+value|worth, price, importance
+follow|go after, pursue, obey
+evidence|proof, sign, testimony
+official|officer, formal, authorised
+production|manufacture, output, creation
+rate|ratio, speed, level
+reading|study, perusal
+round|circular, spherical, stage
+save|rescue, protect, keep
+stand|rise, endure, tolerate
+stuff|things, items, belongings
+tax|duty, levy, charge
+whatever|anything, no matter what
+amount|quantity, sum, volume
+blue|azure, navy
+drive|steer, operate, ride
+eat|consume, dine, have
+fall|drop, decline, autumn
+fast|quick, rapid, speedy
+federal|national, central
+feeling|emotion, sense, sensation
+green|leafy, environmental
+league|association, alliance, group
+management|administration, control, running
+match|game, contest, fit
+model|example, pattern, design
+picture|image, photo, drawing
+size|dimension, magnitude, scale
+step|stage, move, phase
+trust|faith, belief, confidence
+central|middle, main, core
+forward|ahead, onward, front
+key|main, vital, crucial
+mom|mother, mum
+page|sheet, leaf
+range|variety, scope, extent
+review|examination, assessment, evaluation
+science|knowledge, research
+trade|commerce, business, exchange
+various|different, diverse, several
+send|dispatch, transmit, mail
+attention|focus, concentration, notice
+brother|sibling
+character|personality, nature, role
+chief|head, leader, main
+cup|mug, trophy
+football|soccer
+hate|detest, dislike, loathe
+lower|reduce, decrease, lesser
+natural|normal, organic, wild
+property|possessions, belongings, estate
+quality|standard, grade, feature
+style|manner, fashion, design
+vote|ballot, elect, choose
+amazing|astonishing, incredible, wonderful
+august|majestic, grand, dignified
+blood|
+complete|whole, total, finish
+dog|hound, puppy
+economic|financial, commercial, fiscal
+hell|underworld, misery
+language|tongue, speech
+lord|master, ruler, God
+oil|petroleum, fuel
+related|connected, linked, associated
+serious|grave, severe, solemn
+stage|phase, step, platform
+title|name, heading, caption
+kill|murder, slay, destroy
+add|include, increase, attach
+article|essay, piece, item
+attack|assault, strike, raid
+born|delivered, created, brought into life
+decision|choice, judgement, verdict
+enjoy|like, love, appreciate
+entire|whole, complete, total
+perhaps|maybe, possibly
+poor|needy, impoverished, deprived
+release|free, set free, launch
+situation|condition, circumstances, position
+technology|technical knowledge, machinery, tech
+website|site, web page
+lose|misplace, fail, be defeated
+seem|appear, look
+choice|option, selection, preference
+code|cipher, rules, system
+continue|carry on, keep on, proceed
+council|committee, board, assembly
+cover|wrap, lid, protect
+currently|now, at present, presently
+door|entrance, gate, doorway
+election|vote, ballot, poll
+financial|economic, monetary, fiscal
+foreign|overseas, alien, external
+hair|locks
+increase|growth, rise, expand
+legal|lawful, legitimate, judicial
+pick|choose, select, collect
+race|ethnicity, competition, run
+seven|
+sign|signal, symbol, sign one's name
+simple|easy, plain, uncomplicated
+simply|merely, just, easily
+staff|employees, workers, personnel
+super|excellent, great, extremely
+union|association, alliance, league
+walk|stroll, march, wander
+die|pass away, perish, expire
+bed|bunk, cot
+career|profession, occupation, vocation
+crazy|mad, insane, wild
+daily|everyday, per day
+daughter|girl, child
+difficult|hard, tough, challenging
+figure|number, shape, form
+hospital|clinic, medical centre
+loss|damage, defeat, deficit
+modern|contemporary, current, up-to-date
+paper|document, newspaper, sheet
+popular|well-liked, famous, common
+safe|secure, protected, harmless
+version|edition, form, variant
+voice|speech, tone
+writing|text, composition, script
+army|military, troops, forces
+earth|world, globe, soil
+forget|overlook, neglect, fail to remember
+goal|aim, target, objective
+huge|enormous, massive, vast
+internet|the web, online
+listen|hear, pay attention
+practice|exercise, training, rehearsal
+sea|ocean, waters
+sir|mister, gentleman
+success|achievement, victory, triumph
+base|foundation, basis, bottom
+access|entry, admission, approach
+deep|profound, bottomless
+mark|score, sign, stain
+missing|lost, absent, lacking
+offer|proposal, bid, suggest
+professional|expert, skilled, qualified
+risk|danger, hazard, threat
+sleep|rest, nap, slumber
+table|chart, board, desk
+ten|
+truth|fact, reality, honesty
+build|construct, make, create
+ball|sphere, globe
+box|container, case, carton
+card|ticket, pass
+dark|dim, gloomy, black
+district|area, region, zone
+mine|pit, quarry
+minister|secretary, official, cabinet member
+note|message, letter, notice
+percent|percentage, out of a hundred
+piece|part, portion, bit
+recent|new, latest, current
+straight|direct, upright, level
+visit|call on, see, trip
+wall|barrier, partition, fence
+write|record, compose, note
+culture|tradition, customs, civilisation
+growth|increase, rise, expansion
+officer|official, authority
+pain|ache, hurt, suffering
+respect|honour, esteem, regard
+response|reply, answer, reaction
+river|stream, waterway
+rock|stone, boulder
+speak|talk, say, express
+specific|particular, exact, definite
+standard|norm, level, criterion
+tonight|this evening, this night
+student|pupil, learner, scholar
+eye|vision, sight
+create|make, produce, build
+album|record, collection
+century|hundred years
+charge|fee, cost, accusation
+cold|chilly, cool, freezing
+effect|result, impact, outcome
+eight|
+except|apart from, excluding, but
+funny|humorous, amusing, comic
+network|system, web, grid
+peace|calm, harmony, tranquillity
+recently|lately, newly, not long ago
+store|shop, keep, save
+tomorrow|the next day, the future
+track|path, route, trail
+weight|heaviness, mass, load
+allow|permit, let, enable
+addition|extra, supplement, increase
+ahead|in front, forward, before
+association|society, organisation, union
+beat|defeat, hit, conquer
+brown|tan, chocolate
+capital|metropolis, main city, funds
+committee|board, council, panel
+conference|meeting, convention, seminar
+difference|contrast, distinction, gap
+double|twice, twofold, dual
+expect|anticipate, hope, predict
+gas|fuel, vapour
+island|isle, islet
+normal|usual, standard, ordinary
+population|people, inhabitants, residents
+potential|possibility, capacity, possible
+pressure|stress, force, strain
+radio|wireless, broadcast
+station|stop, terminal, depot
+text|words, writing, script
+treatment|therapy, care, cure
+western|occidental, west
+beginning|start, opening, origin
+campaign|drive, movement, effort
+certainly|definitely, surely, undoubtedly
+completely|totally, fully, entirely
+content|contents, subject matter, satisfied
+credit|loan, praise, recognition
+cross|go across, pass, traverse
+despite|in spite of, notwithstanding, regardless of
+female|woman, feminine
+focus|attention, centre, concentrate
+husband|spouse, partner
+ice|frost, frozen water
+individual|person, single, separate
+interesting|fascinating, engaging, absorbing
+join|connect, unite, become a member
+message|note, communication, letter
+nearly|almost, roughly, practically
+particular|specific, special, certain
+previous|earlier, prior, former
+quickly|fast, rapidly, speedily
+region|area, zone, district
+section|part, division, segment
+sort|type, kind, arrange
+speed|pace, velocity, rate
+travel|journey, trip, tour
+kid|child, youngster
+consider|think about, regard, contemplate
+sale|selling, deal, transaction
+contact|communication, touch, connect
+drop|fall, decline, droplet
+fair|just, reasonable, festival
+link|connection, tie, bond
+positive|optimistic, good, certain
+throughout|all over, across, during
+tour|trip, journey, visit
+welcome|greet, receive, accept
+minute|moment, instant
+absolutely|completely, totally, definitely
+additional|extra, further, more
+beyond|past, outside, further than
+earlier|before, previously, sooner
+extra|additional, more, spare
+immediately|at once, instantly, right away
+nature|environment, character, wildlife
+quick|fast, rapid, swift
+sell|trade, market, vend
+significant|important, considerable, notable
